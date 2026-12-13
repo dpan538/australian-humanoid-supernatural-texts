@@ -1,0 +1,226 @@
+/* Both layouts share a release. Match the existing 720px switch. */
+@media(max-width:720px){main.desktop-shell{display:none!important}}
+@media(min-width:721px){main.mobile-archive-shell{display:none!important}}
+[hidden]{display:none!important}
+/* Shared timeline. The native range owns all pointer and keyboard input.
+   The visual handle moves smoothly between the integer calendar stops. */
+.map-time{
+ --elapsed:100%;--line:rgba(203,220,216,.34);--track:var(--blue);--knob:var(--ink);
+ --handle:12px;--axis-size:12px;
+ display:grid;grid-template-columns:32px auto minmax(0,1fr) auto;
+ gap:12px;align-items:center;min-width:0;height:48px;
+ color:var(--ink);font-size:var(--axis-size);line-height:1;font-variant-numeric:tabular-nums;
+ user-select:none;-webkit-user-select:none;
+}
+.desktop-shell .map-time{
+ position:absolute;left:max(234px,23%);right:34%;bottom:5.5%;z-index:4;
+}
+/* Keep the axis visible when the readout would otherwise size the grid row.
+   At wide aspect ratios Tasmania is closer to the centre of the viewBox. */
+@media(min-width:1041px){
+ .desktop-shell .map-view{grid-template-rows:minmax(0,1fr)}
+ .desktop-shell .map-canvas{container-type:size}
+ .desktop-shell .map-time{right:max(34%,calc(50% - 19cqh))}
+ .desktop-shell .map-readout{transform:translateY(clamp(0px,calc(42svh - 316px),52px))}
+ .desktop-shell .map-health-note :is(small,em){font-size:clamp(11px,.83vw,14px);white-space:nowrap}
+ .desktop-shell .map-health-note{grid-template-columns:1fr auto}
+ .desktop-shell .map-health-note span{font-size:clamp(12px,1vw,15px)}
+ .desktop-shell .map-source-legend-row{grid-template-columns:18px minmax(0,1fr) 4ch}
+ .desktop-shell .map-source-legend-row small{text-align:right}
+}
+@media(min-width:1041px) and (max-height:845px){
+ .desktop-shell .map-source-block{top:8px;font-size:12px;gap:2px;max-width:none}
+ .desktop-shell .map-readout{gap:6px;transform:translateY(16px)}
+ .desktop-shell .readout-block{min-height:100px;gap:4px;padding:12px}
+ .desktop-shell .readout-number{font-size:2.85rem}
+ .desktop-shell .state-mini{min-height:46px;padding:5px 7px}
+ .desktop-shell .map-source-legend{gap:4px}
+ .desktop-shell .map-source-legend-row :is(b,small){font-size:12px}
+ .desktop-shell .map-health-note{padding:7px 12px}
+}
+:root[data-theme="light"] .desktop-shell .map-time{left:max(256px,23%)}
+:root[data-theme="light"] .map-time{--line:#b3c3c9;--track:#1d5f8a;--knob:#14313d}
+.map-time-limit{opacity:.76}
+.map-time .map-time-play{
+ display:grid;place-items:center;cursor:pointer;min-width:0;width:100%;height:40px;
+ background:none;color:inherit;border:0;padding:0;opacity:.8;box-shadow:none;
+}
+.map-time-play svg{display:block}
+.map-time-play path{display:none}
+.map-time-play[data-action=play] .play,.map-time-play[data-action=pause] .pause,
+.map-time-play[data-action=replay] .replay{display:block}
+.map-time .map-time-play:hover,.map-time .map-time-play:focus-visible{color:var(--track);opacity:1}
+.map-time-rail{position:relative;display:flex;align-items:center;height:100%;min-width:0}
+.map-time-scale{
+ position:absolute;inset-inline:calc(var(--handle)/2);height:1px;top:50%;
+ background:var(--line);pointer-events:none;
+}
+.map-time-scale i{display:block;height:1px;width:var(--elapsed);background:var(--track)}
+.map-time-scale b{
+ position:absolute;left:var(--elapsed);bottom:13px;transform:translateX(-50%);color:var(--track);
+ white-space:nowrap;font:inherit;font-weight:600;letter-spacing:.03em;
+}
+.map-time-scale::after{
+ content:"";position:absolute;width:var(--handle);height:var(--handle);left:var(--elapsed);
+ top:50%;transform:translate(-50%,-50%);border-radius:50%!important;
+ background:var(--knob);box-shadow:0 0 0 3px color-mix(in srgb,var(--track) 13%,transparent);
+ transition:box-shadow 140ms ease-out;
+}
+.map-time-rail:is(:hover,:focus-within) .map-time-scale::after{
+ box-shadow:0 0 0 2px var(--track),0 0 0 6px color-mix(in srgb,var(--track) 20%,transparent);
+}
+.map-time input[type=range]{
+ appearance:none;-webkit-appearance:none;opacity:0;cursor:grab;touch-action:pan-y;
+ position:absolute;inset:0;margin:0;border:0;padding:0;width:100%;height:100%;
+ min-width:0;background:none;color:inherit;
+}
+.map-time input[type=range]:active{cursor:grabbing}
+.map-time input[type=range]::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:var(--handle);height:42px;
+}
+.map-time input[type=range]::-moz-range-thumb{width:var(--handle);height:42px;border:0}
+@media (min-width:721px) and (max-width:1180px){
+ .desktop-shell .map-time{left:max(186px,24%);gap:8px;--axis-size:11px;grid-template-columns:26px auto minmax(0,1fr) auto}
+ :root[data-theme="light"] .desktop-shell .map-time{left:max(204px,24%)}
+}
+@media (min-width:721px) and (max-width:1040px){
+ .desktop-shell .map-time{bottom:3.5%}
+ .desktop-shell .map-source-block{top:5px;right:12px;gap:1px;font-size:10px;width:auto;max-width:none}
+}
+.map-flag-plane .record-flag-dot{opacity:1;transform:scale(1)}
+.map-flag-plane .record-flag-dot:focus-visible{outline:1px solid currentColor}
+.enhanced .record-flag-layer:not(.ready),.map-cohort.is-future{display:none}
+.map-site-halos{pointer-events:none;fill:none;stroke:var(--blue);stroke-opacity:.54;stroke-width:1.1}
+.map-site-halos circle{vector-effect:non-scaling-stroke}
+:root[data-theme="light"] .map-site-halos{stroke:#1d5f8a}
+@media (max-width:720px){
+ :root .mobile-map-dashboard-card .map-time{
+  --handle:14px;--axis-size:11px;--track:var(--m-map-shape);--knob:var(--m-map-card-ink);
+  --line:rgba(23,32,22,.3);margin:3px 18px 1px 9px;gap:10px;grid-template-columns:38px auto minmax(0,1fr) auto;
+  color:var(--m-map-card-ink);font-weight:600;
+ }
+ .mobile-map-view.has-records .mobile-map-dot-field{display:none}
+ .mobile-map-canvas .map-points,.mobile-map-canvas .map-points .record-flag-dot{
+  pointer-events:none;stroke:none;cursor:default;
+ }
+ .mobile-map-canvas .map-points .record-flag-dot{opacity:.85;r:4px}
+ .mobile-map-canvas .map-points .map-site-halos{stroke:var(--m-paper);stroke-opacity:.65;stroke-width:.8}
+ .mobile-map-region-bars button.is-empty i{height:0}
+}
+.map-cues,.map-cues *{pointer-events:none!important}
+.map-cues{fill:none;stroke-width:1.4}
+.map-cues circle,.map-cues path{vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:no-preference){
+ /* Only arriving year batches animate. The permanent coordinates never move. */
+ .map-cues>g{animation:cue-life 570ms linear both}
+ .map-cohort.arriving{animation:point-lock .24s ease-out both}
+ :root[data-theme=light] .map-cohort.arriving{animation:point-land .32s ease-out both}
+ .map-cues .rain path{fill:var(--flag-tone,#216acb);animation:drop-fall .26s cubic-bezier(.4,0,.85,.55) both}
+ .map-cues .rain circle{stroke:var(--flag-tone,#216acb);animation:drop-wake .35s .22s cubic-bezier(.13,.61,.35,1) both}
+ .map-cues .locate{stroke:#adf0ff;stroke-width:1.3}
+ .map-cues .locate path{animation:pin-lock .48s ease-out both}
+ .map-cues .locate circle{animation:pin-signal .54s ease-out both;stroke:#6ee6b1}
+ @keyframes cue-life{0%,86%{opacity:1}to{opacity:0}}
+ @keyframes point-lock{from{opacity:.24}to{opacity:1}}
+ @keyframes point-land{0%,53%{opacity:.05}to{opacity:1}}
+ @keyframes drop-fall{
+  from{transform:translateY(-43px) scale(.82,.98);opacity:0}
+  26%{opacity:1}82%{transform:translateY(-1px) scale(1.29,1.4);opacity:1}
+  to{transform:scale(1.7,.38);opacity:0}
+ }
+ @keyframes drop-wake{from{r:2px;opacity:.94}to{r:16px;opacity:0}}
+ @keyframes pin-lock{from{transform:scale(1.45);opacity:0}30%,55%{transform:scale(.8);opacity:1}to{transform:scale(.65);opacity:0}}
+ @keyframes pin-signal{from{r:4px;opacity:1}to{r:13px;opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-annual-flip-inner,.mobile-map-signal-track,.mobile-expand-icon{transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Keep the finished SVG colour when the entrance animation releases its layer. */
+.dashboard-view :is(.source-ribbon-segment,.source-donut-segment,.source-donut-slice,.source-profile-cell,.record-timeline-bar[data-animate],.state-coverage-mark,.precision-dot){opacity:1}
+.dashboard-view .dashboard-expand-control:focus:not(:focus-visible){outline:none}
+.dashboard-view .record-timeline-bar[data-animate]{transform-box:fill-box;transform-origin:bottom}
+.mobile-record-fields dd{overflow-wrap:anywhere}
+
+
+/* The terminal frame and dock keep their positions. Only the contents change
+   plane. Navigation remains a normal link with native history and scroll. */
+/* The opt-in is inline in <head>, before the first navigation snapshot. */
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){
+ mix-blend-mode:normal;animation:none;
+}
+@media(prefers-reduced-motion:no-preference){
+ :root{--arrive:20px;--leave:-12px}
+ :root:has(body[data-route=map]){--arrive:-20px;--leave:12px}
+ @keyframes route-out{to{opacity:0;transform:translate3d(var(--leave),0,0)}}
+ @keyframes route-in{from{opacity:0;transform:translate3d(var(--arrive),0,0)}to{opacity:1;transform:none}}
+ @keyframes route-fade{from{opacity:0}to{opacity:1}}
+ @keyframes panel-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+ ::view-transition-new(root){animation:route-fade 290ms ease-out both}
+ ::view-transition-group(archive-panel){animation-duration:380ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+ ::view-transition-image-pair(archive-panel){isolation:isolate;overflow:clip}
+ ::view-transition-old(archive-panel){
+  animation:route-out 185ms ease-in both;mix-blend-mode:normal;
+ }
+ ::view-transition-new(archive-panel){
+  animation:route-in 365ms 55ms cubic-bezier(.22,1,.36,1) both;mix-blend-mode:normal;
+ }
+ @media(min-width:721px){
+  .terminal-stage>.view-area{view-transition-name:archive-panel}
+  .enhanced:not(.page-transition) .terminal-stage>.view-area{animation:panel-in 370ms cubic-bezier(.22,1,.36,1)}
+  .figure-dictionary-browser,.map-readout{animation:panel-in 420ms 65ms cubic-bezier(.22,1,.36,1) backwards}
+  .figure-dictionary-grid>.figure-dictionary-results{animation:panel-in 495ms 120ms cubic-bezier(.22,1,.36,1) backwards}
+  .map-time{animation:route-fade 380ms 120ms ease-out backwards}
+ }
+ @media(max-width:720px){
+  .mobile-archive-page,.mobile-figures-page{animation:panel-in 370ms cubic-bezier(.22,1,.36,1) backwards}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+
+/* Keep navigation's two named surfaces out of the theme transition. */
+:root[data-wipe] .terminal-stage>.view-area{view-transition-name:none}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-wipe]::view-transition-group(root){animation:none}
+ :root[data-wipe]::view-transition-old(root),:root[data-wipe]::view-transition-new(root){
+  animation:none;mix-blend-mode:normal
+ }
+ /* Both editions use one snapshot pair. Feather the edge so dense
+    labels change together without a hard line or a blank frame. */
+ :root[data-wipe=light]::view-transition-new(root),:root[data-wipe=dark]::view-transition-old(root){
+  mask-image:linear-gradient(100deg,#000 36%,transparent 64%);
+  mask-size:300% 100%;mask-repeat:no-repeat;
+  animation:paper-sweep 390ms cubic-bezier(.33,.04,.28,1) both
+ }
+ :root[data-wipe=dark]::view-transition-old(root){
+  z-index:3;animation-direction:reverse;animation-timing-function:cubic-bezier(.72,0,.67,.96)
+ }
+ @keyframes paper-sweep{from{mask-position:100% 0}to{mask-position:0 0}}
+ @supports not (mask-image:linear-gradient(black,transparent)){
+  @keyframes paper-sweep{from{opacity:0}to{opacity:1}}
+ }
+ :root.resuming .terminal-stage>.view-area,
+ :root.resuming :is(.mobile-archive-page,.mobile-figures-page,.figure-dictionary-browser,.figure-dictionary-grid>.figure-dictionary-results,.map-readout,.map-time){
+  animation:none!important
+ }
+}
+:root[data-wipe] body *{transition-duration:0s!important;transition-delay:0s!important}
+:root:not([data-theme=light]) .dashboard-index{display:contents}
+
+.map-view .map-terrain-key{pointer-events:auto}
+.map-view button.map-terrain-key-row{
+ background:none;cursor:pointer;padding:0;border:0;font:inherit;text-align:left;
+ color:inherit;opacity:1;line-height:1;text-transform:inherit
+}
+:root:not([data-theme=light]) .map-view button.map-terrain-key-row{animation:none;opacity:.92}
+:root:not([data-theme=light]) .map-view .terrain-surface-layer.is-reading{opacity:1;animation:none}
+.map-view .map-terrain-key-row:is(.is-reading,:focus-visible){outline:1px solid currentColor;outline-offset:2px}
+:root .map-view .terrain-surface-layer.is-reading .terrain-surface{opacity:.78!important}
+:root .map-view .terrain-surface-layer.is-reading .terrain-pattern-symbol{fill:var(--read-accent);font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+ .map-view .terrain-surface{transition:opacity 160ms ease-out}
+}
