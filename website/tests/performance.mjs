@@ -21,7 +21,7 @@ try {
       // the route's main data elements are in the DOM, separately.
       const selectors=width===390?
        {'/':'.mobile-map-region-bars button:last-child','/density':'.mobile-density-overview-card',
-        '/dashboard':'.mobile-dashboard-analysis-grid article','/source':'.mobile-source-visual-grid','/figures':'.mobile-figure-directory-card'}:
+        '/dashboard':'.mobile-dashboard-analysis-grid article','/source':'.phone-lab [data-example] output, .mobile-source-visual-grid','/figures':'.mobile-figure-directory-card'}:
        {'/':'.record-flag-layer circle:last-child','/density':'.density-chart-path',
         '/dashboard':'.pair-islands .pair-mark','/source':'.source-registry-row','/figures':'.figure-dictionary-results'};
       const sample=()=>{

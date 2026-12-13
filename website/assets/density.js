@@ -1,40 +1,3 @@
-// Rust supplies the same counts to the two display modes. Only aggregated
-// period counts reach the browser, including a separate undated column.
-function crossAnalysis(panel,one,all,fmt){
- const view=one('[data-cross-view]',panel);
- if(!view)return;
- const period=one('[data-cross-band]',panel),unit=one('[data-cross-unit]',panel);
- const fields=all('[data-sample]',panel);
- const table=one('.cluster-sources',panel);
- function update(){
-  const original=view.value==='figure';
-  one('.cross-original',panel).hidden=!original;
-  one('.cross-model',panel).hidden=period.hidden=unit.hidden=original;
-  if(original)return;
-  const value=s=>Number(s.split(' ')[period.selectedIndex]);
-  let analysed=0,publicCount=0;
-  const totals=fields.map(field=>{
-   const total=value(field.dataset.sample),base=value(field.dataset.base);
-   analysed+=total;publicCount+=base;
-   field.textContent=fmt(total)+' / '+fmt(base);
-   return total;
-  });
-  for(const cell of all('td',table)){
-   const n=value(cell.dataset.series),base=totals[cell.cellIndex-1];
-   const pct=base?100*n/base:0;
-   const share=pct>0&&pct<.1?'<0.1%':pct.toFixed(1)+'%';
-   cell.textContent=!base?'—':unit.selectedIndex?share:fmt(n);
-   cell.setAttribute('aria-label',base?fmt(n)+' of '+fmt(base)+' analysed, '+share:'No analysed texts');
-   cell.style.setProperty('--intensity',Math.sqrt(pct/100)*100+'%');
-   cell.classList.toggle('high-share',pct>=40);
-   cell.classList.toggle('no-base',!base);
-  }
-  one('.cross-summary',panel).textContent='MiniLM · '+fmt(analysed)+' of '+fmt(publicCount)+' records analysed';
- }
- one('.cross-tools',panel).addEventListener('change',update);
- update();
-}
-
 function linkMarks(pair,all){
  const marks=all('[data-key]',pair);
  let pinned=null;
@@ -92,8 +55,7 @@ function frequency(panel,one,all){
  });
 }
 
-export function start({one,all,fmt}){
+export function start({one,all}){
  frequency(one('#chart-2 .frequency'),one,all);
- crossAnalysis(one('#chart-5'),one,all,fmt);
  for(const pair of all('[data-link-chart]'))linkMarks(pair,all);
 }

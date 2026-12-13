@@ -98,21 +98,6 @@ function expand(card,open){
  if(motion)transitions.set(panel,motion);
  if(open)all('.mobile-card-stats>div,.mobile-card-note',panel).forEach((item,i)=>animate(item,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],520,48*i));
 }
-function chart(tab,scroll=true){
- const panel=tab.closest('.density-chart-panel');
- if(!panel)return;
- const already=tab.matches('[aria-selected=true]')&&!document.getElementById(tab.getAttribute('aria-controls')).hidden;
- for(const b of all('[data-tab]',panel)){
-  const active=b===tab;
-  b.classList.toggle('is-active',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;
-  document.getElementById(b.getAttribute('aria-controls')).hidden=!active;
- }
- const active=one('[role="tabpanel"]:not([hidden])',panel);
- if(!already&&(!resuming||scroll))revealChart(active);
- if(scroll&&!mobile.matches&&active.getBoundingClientRect().bottom>panel.closest('.density-view').getBoundingClientRect().bottom){
-  panel.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
- }
-}
 function revealChart(panel){
  if(!panel||reduced.matches)return;
  for(const line of all('.density-chart-path',panel)){
@@ -254,7 +239,6 @@ document.addEventListener('click',e=>{
  if(b.matches('.mobile-top-search'))openDialog('search',b);
  if(b.dataset.recordId)openDialog('records/'+b.dataset.recordId,b);
  if(b.dataset.figure)openDialog('figures/'+b.dataset.figure,b);
- if(b.matches('[data-tab]'))chart(b);
  if(b.matches('.mobile-annual-flip')){
   const flipped=b.closest('section').classList.toggle('is-flipped');
   b.setAttribute('aria-pressed',String(flipped));
@@ -285,44 +269,12 @@ document.addEventListener('keydown',e=>{
  if(t.matches('[role="button"]:not(button)')&&['Enter',' '].includes(e.key)){
   e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));
  }
- if(t.matches('[data-tab]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-  e.preventDefault();
-  const tabs=all('[data-tab]',t.parentElement);
-  const i=e.key==='Home'?0:e.key==='End'?tabs.length-1:(tabs.indexOf(t)+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;
-  tabs[i].focus();chart(tabs[i]);
- }
 });
 mobile.addEventListener('change',()=>closeDialog(false));
 reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>a.cancel())});
 if(route==='density'){
- // Place the server-rendered charts before loading the extra plot interactions.
- const desktop=one('.desktop-shell .density-chart-panel');
- const phone=one('.mobile-comparisons');
- const tabs=all('[data-tab]',desktop),aux=one('.density-aux-grid',desktop.parentElement);
- let first=true;
- const place=()=>{
-  const panel=mobile.matches?phone:desktop;
-  (mobile.matches?one('.phone-aux'):desktop.parentElement).append(aux);
-  for(const tab of tabs){
-   one('[role=tablist]',panel).append(tab);
-   panel.append(document.getElementById(tab.getAttribute('aria-controls')));
-  }
-  chart(first&&mobile.matches?tabs.at(-1):one('[aria-selected=true]',panel)||tabs[0],false);
-  first=false;
- };
- if(mobile.matches)place();
- mobile.addEventListener('change',place);
- const openFigures=()=>{
-  if(location.hash==='#clusters'){
-   chart(tabs.at(-1),false);
-  }else if(location.hash==='#figures')chart(tabs[2],false);
-  else return;
-  tabs[0].closest('.density-chart-panel').scrollIntoView({block:'start',behavior:'instant'});
- };
- window.addEventListener('hashchange',openFigures);
- if(location.hash)document.fonts.ready.then(()=>requestAnimationFrame(openFigures));
- import('./density.js').then(m=>m.start({one,all,fmt}));
- for(const b of all('[data-tab]'))b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;
+ document.addEventListener('densitychange',e=>revealChart(e.target));
+ import('./density.js').then(m=>m.start({one,all}));
  if(!resuming)revealChart(one(mobile.matches?'.mobile-annual-face-front':'[role="tabpanel"]:not([hidden])'));
 }
 if(route==='map')import('./map.js').then(m=>{mapDialog=m.start({one,all,fmt,animate,mobile,reduced})}).catch(error=>{

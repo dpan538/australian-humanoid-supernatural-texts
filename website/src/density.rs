@@ -518,6 +518,11 @@ pub fn render(c: &Catalog, studies: &Studies) -> Result<String> {
     }
     .render()?;
     let mut body = terminal("density", "AusFigures density explorer", &desktop, &mobile)?;
+    body.push_str(concat!(
+        "<script>",
+        include_str!("../templates/density-reader.js"),
+        "</script>"
+    ));
     if !topics.is_empty() {
         write!(
             body,

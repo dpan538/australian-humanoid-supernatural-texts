@@ -68,15 +68,48 @@ try {
  await row.locator('summary').first().tap();
  await row.locator('[data-inspect]').tap();
  await noOverflow();
- // The basic comparison must work even when the chart enhancements are late.
+ // Hold every external module until the reader has already used the chart.
  let release;
  const pending=new Promise(resolve=>{release=resolve});
- await p.route('**/assets/density.js',async r=>{await pending;await r.continue()});
- await p.goto('/density',{waitUntil:'domcontentloaded'});
- assert.equal(await q('.mobile-density-view .phone-volume>div').count(),7);
+ const delayed=new Set();
+ const defer=async route=>{
+  delayed.add(new URL(route.request().url()).pathname);
+  await pending;
+  await route.continue();
+ };
+ await p.route('**/assets/*.js',defer);
  const tabs=q('.mobile-comparisons [data-tab]');
- assert.equal(await tabs.count(),6);
- release();
+ const unit=q('[data-cross-unit]'),band=q('[data-cross-band]');
+ try{
+  await p.goto('/density',{waitUntil:'commit'});
+  await tabs.first().waitFor();
+  assert.equal(await q('.mobile-density-view .phone-volume>div').count(),7);
+  assert.equal(await tabs.count(),6);
+  assert.match(await q('.cross-summary').innerText(),/MiniLM/);
+  await q('[data-tab="2"]').tap();
+  await q('#chart-2').waitFor();
+  await tabs.last().tap();
+  await band.selectOption({index:5});
+  await unit.selectOption({index:1});
+  assert.match(await q('.cluster-sources td:not(.no-base)').first().innerText(),/%$/);
+  assert(delayed.has('/assets/site.js'));
+  await noOverflow();
+ }finally{release()}
+ await p.waitForLoadState('load');
+ await p.unroute('**/assets/*.js',defer);
+ await p.reload();
+ assert.equal(await band.evaluate(el=>el.selectedIndex),5);
+ assert.equal(await unit.evaluate(el=>el.selectedIndex),1);
+ const grid=q('.cross-model .matrix-scroll');
+ const pinned=await grid.evaluate(el=>{
+  const row=el.querySelector('tbody th'),col=el.querySelector('thead th:last-child');
+  const left=row.getBoundingClientRect().left,top=col.getBoundingClientRect().top;
+  el.scrollTo(el.scrollWidth,el.scrollHeight);
+  return el.scrollLeft>0&&Math.abs(row.getBoundingClientRect().left-left)<4
+    &&Math.abs(col.getBoundingClientRect().top-top)<4;
+ });
+ assert(pinned,'Keep row and column labels in sight');
+ console.log('Comparison and filters available before external scripts, selections restored after reload');
  for(const tab of await tabs.all()){
   await tab.tap();
   assert.equal(await tab.getAttribute('aria-selected'),'true');

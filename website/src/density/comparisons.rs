@@ -244,8 +244,8 @@ pub(super) fn cross(
     for band in bands {
         write!(out, "<option>{}</option>", esc(band.s("label")))?;
     }
-    out.push_str(r#"</select><select aria-label="Cell values" data-cross-unit><option>Records</option><option>Share within source</option></select></div>
-    <div class="cross-model"><p aria-live="polite" class="cross-summary"></p><div class="matrix-scroll" tabindex="0" role="region" aria-label="Cluster and source comparison">
+    out.push_str(r#"</select><select aria-label="Cell values" data-cross-unit><option>Records</option><option aria-label="Share within source">Share (%)</option></select></div>
+    <div class="cross-model"><p aria-live="polite" class="cross-summary"></p><div class="matrix-scroll" tabindex="0" role="region" aria-label="Cluster and source comparison" aria-describedby="source-reading">
     <table class="cluster-sources"><thead><tr><th scope="col">Text clusters<small>Analysed / public</small></th>"#);
     let mut totals = vec![vec![0; bands.len()]; sources.len()];
     let mut cells = vec![totals.clone(); studies.groups.len()];
@@ -304,7 +304,7 @@ pub(super) fn cross(
     }
     write!(
         out,
-        r#"</tbody></table></div><p class="cross-note">Stronger colour = larger share within a source. A dash means no analysed texts.</p></div>
+        r#"</tbody></table></div><p class="cross-note" id="source-reading">Colour and percentages show the share of analysed texts within each source. A dash means no texts were analysed.</p></div>
     <div class="cross-original" hidden><p>Public records by figure and period. Totals include undated records.</p><div class="matrix-scroll" tabindex="0" role="region" aria-label="Figure by period heatmap">{original}</div></div>"#
     )?;
     Ok(out)
