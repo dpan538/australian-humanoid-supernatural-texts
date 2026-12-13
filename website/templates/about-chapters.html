@@ -1,0 +1,104 @@
+<div class="edition-chapters">
+<details class="edition-section"><summary id="{{ prefix }}about-boundary-title"><span>01</span>What the archive covers</summary><div class="edition-chapter"><p>The Figures dictionary groups {{ indexed }} public records under {{ figures }} labels. Each record has an identifiable label and meets the criteria for public search. The register covers {{ types }} source types.</p><p>The Dashboard compares {{ dated }} dated records across {{ periods }} periods. The {{ undated }} undated records count towards the archive total.</p><div class="about-method-layout"><ol class="about-method-sequence"><li class="about-method-card"><span class="about-method-index">01</span>
+<div><b>SCOPE</b><h3>Australia only</h3><p>Every record ties to an Australian public source, an Australian public metadata entry, or a narrative documented in a public Australian text.</p></div></li><li class="about-method-card"><span class="about-method-index">02</span>
+<div><b>EVIDENCE BASIS</b><h3>Public records and public metadata</h3><p>Inclusion means a public source or public metadata record exists and can be cited, reviewed, or linked — not that the account it describes is true.</p></div></li><li class="about-method-card"><span class="about-method-index">03</span>
+<div><b>TYPED FOR REVIEW</b><h3>Coded on five axes</h3><p>Narrative role, source family, publicness, date, and location evidence are tracked separately, so any one record can be checked or revised without touching the others.</p></div></li><li class="about-method-card"><span class="about-method-index">04</span>
+<div><b>MAP RULE</b><h3>At most one flag per record</h3><p>The timeline plots {{ mapped_dated }} records by publication year. ALL adds {{ mapped_undated }} undated records. Each point marks a reviewed location associated with a text.</p></div></li></ol>
+<aside class="archive-limits" aria-labelledby="{{ prefix }}archive-limit-title">
+<h3 id="{{ prefix }}archive-limit-title">What the archive cannot provide</h3>
+<ol>
+<li>Proof that any supernatural entity exists</li>
+<li>A complete census of Australian folklore</li>
+<li>A habitat or population map</li>
+<li>An authoritative Indigenous knowledge repository</li>
+<li>Permission to reproduce restricted cultural material</li>
+<li>A tourism or haunted-place directory</li>
+</ol></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-method-title"><span>02</span>Record types and research method</summary><div class="edition-chapter"><h3>How the text comparison works</h3><p>We compare titles and public excerpts. TF-IDF retrieves candidates that share words or phrases. MiniLM estimates similarity in context. The model leaves out sensitive records, records flagged for Indigenous knowledge, metadata alone and excerpts with fewer than six usable terms.</p><p>Source names, register IDs and web domains must differ for cross-source recommendations. Different hosts can still carry copies of the same work. Check dates, provenance and the original passage before interpreting a match.</p><p><a href="/source#matches">Compare MiniLM and TF-IDF ↗</a> · <a href="/data/methods.json">Read the analysis parameters ↗</a></p></div><div class="edition-chapter"><p>Each record goes through a review of its source, location and publication details.</p><div class="about-method-layout"><ol class="about-method-sequence"><li class="about-method-card"><span class="about-method-index">01</span>
+<div><b>DISCOVERY</b><h3>Find a public trace</h3><p>Search public archives, libraries, newspapers, digitised books, institutional repositories, and community-controlled public sources. Tourism pages and unsourced aggregators may point toward a source, but are never treated as primary evidence on their own.</p></div></li><li class="about-method-card"><span class="about-method-index">02</span>
+<div><b>ADMISSION</b><h3>Preserve provenance</h3><p>A record is admitted only when a public source or public metadata entry can be cited. Its source organisation, publication context, date, record type, and public-accessibility status stay visible so the record can be checked or revised later.</p></div></li><li class="about-method-card"><span class="about-method-index">03</span>
+<div><b>CLASSIFICATION</b><h3>Keep research layers separate</h3><p>The label used in the original source, the analytical narrative type, the source family, the time period, and the location's role in the narrative (event site, apparition site, source institution, or cultural region) are coded independently. A shared category never implies that culturally distinct beings, traditions, or claims are equivalent.</p></div></li><li class="about-method-card"><span class="about-method-index">04</span>
+<div><b>LOCATION REVIEW</b><h3>Map only reviewed evidence</h3><p>A record receives a display flag only when it has verifiable location evidence. Narrative geography, alleged event geography, source location, and broad regional association are tracked separately and are never shown as a habitat or as proof.</p></div></li></ol>
+<aside aria-label="Academic rigour checks" class="about-rigour-panel">
+<header><span>ACADEMIC RIGOUR</span><strong>04 CHECKS</strong></header>
+<div class="about-rigour-list">
+<article><span>01</span>
+<div><b>PROVENANCE</b><p>Source, public role, record type, and citation path stay inspectable.</p></div></article>
+<article><span>02</span>
+<div><b>LAYER SEPARATION</b><p>Mapped records form a subset of public records. The dictionary and the map each apply their own eligibility checks.</p></div></article>
+<article><span>03</span>
+<div><b>ETHICS</b><p>Culturally specific and sensitive material can be contextualised, summarised, or suppressed.</p></div></article>
+<article><span>04</span>
+<div><b>REVISION</b><p>The corpus is an auditable research display, not a complete or peer-reviewed authority.</p></div></article></div></aside></div>
+<div aria-label="Record type distribution" class="about-typology">
+<header><span>RECORD TYPOLOGY</span><small>accepted public records by research classification</small></header>
+<div class="about-typology-grid">{{ rows|safe }}</div></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-model-title"><span>03</span>Names and classifications</summary><div class="edition-chapter"><p>The archive separates what a source literally says from how it is analytically classified. Four normalized layers carry that separation end to end.</p><div class="about-method-layout"><ol class="about-method-sequence"><li class="about-method-card"><span class="about-method-index">01</span>
+<div><b>CONCEPT</b><h3>An analytical class, not a species</h3><p>entity_concepts group related figures for analysis. The schema enforces the boundary directly: every concept carries a fixed field reading “Analytical organization concept only; not a biological species.”</p></div></li><li class="about-method-card"><span class="about-method-index">02</span>
+<div><b>LABEL</b><h3>The name as printed</h3><p>entity_labels preserve the literal wording a source used. A label does not need to be resolved to a concept before it can be stored.</p></div></li><li class="about-method-card"><span class="about-method-index">03</span>
+<div><b>SOURCE CHAIN</b><h3>How a record reached this page</h3><p>narrative_source_links tie a narrative to its sources through one of eighteen tracked relationship types — first attestation, syndicated reprint, later retelling, tourism retelling — so discovery and evidentiary weight stay distinguishable.</p></div></li><li class="about-method-card"><span class="about-method-index">04</span>
+<div><b>LOCATION ROLE</b><h3>Where geography does and doesn't count</h3><p>narrative_locations tags each place with a role. Only narrative-internal roles, such as an alleged event or apparition location, are eligible for a map flag; a source's collection address or a broad cultural region is not.</p></div></li></ol>
+<aside aria-label="Object model notes" class="about-rigour-panel">
+<header><span>OBJECT MODEL</span><strong>3 NOTES</strong></header>
+<div class="about-rigour-list">
+<article><span>01</span>
+<div><b>CLASS VS. INSTANCE</b><p>A concept is a class; a label is the literal value one source used.</p></div></article>
+<article><span>02</span>
+<div><b>OPTIONAL SUBTYPE</b><p>encounter_events exist only where a narrative has a bounded event — most narrative units have none.</p></div></article>
+<article><span>03</span>
+<div><b>PARTIAL COVERAGE</b><p>Not every legacy record has been promoted into this model yet. Record Typology below still reflects the fuller legacy classification where V2 coverage is incomplete.</p></div></article></div></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-source-standards-title"><span>04</span>Source standards</summary><div class="edition-chapter"><p>Five tiers describe the strength of a source. A separate review determines whether an item qualifies for inclusion.</p><div class="about-method-layout"><ol class="about-method-sequence"><li class="about-method-card"><span class="about-method-index">A</span>
+<div><b>TIER A</b><h3>Primary or near-primary public source</h3><p>Trove newspapers and magazines, NLA digitised items, original public books, diaries, and memoirs, Internet Archive public-domain texts.</p></div></li><li class="about-method-card"><span class="about-method-index">B</span>
+<div><b>TIER B</b><h3>Public institutional or community-controlled source</h3><p>AIATSIS public material, state libraries and archives, public museums and galleries, heritage authorities.</p></div></li><li class="about-method-card"><span class="about-method-index">C</span>
+<div><b>TIER C</b><h3>Public circulation and reputable retelling</h3><p>ABC, SBS, reputable journalism, local-history organisations.</p></div></li><li class="about-method-card"><span class="about-method-index">D</span>
+<div><b>TIER D</b><h3>Scholarly secondary study</h3><p>Accepted when accessible content carries substantive relevant material — metadata alone is a pointer, not evidence.</p></div></li><li class="about-method-card"><span class="about-method-index">E</span>
+<div><b>TIER E</b><h3>Discovery-only or specialist aggregator</h3><p>Accepted only when a stable page carries substantive narrative and the source's mediation stays visible on the record.</p></div></li></ol>
+<aside aria-label="Admission ladder" class="about-rigour-panel">
+<header><span>ADMISSION LADDER</span><strong>4 STAGES</strong></header>
+<div class="about-rigour-list">
+<article><span>01</span>
+<div><b>ACCEPTED</b><p>Stable citation, public access, and substantive evidence support a public record.</p></div></article>
+<article><span>02</span>
+<div><b>SECONDARY / CONTEXT</b><p>Clearly labelled as commentary or retelling — never presented as first-hand proof.</p></div></article>
+<article><span>03</span>
+<div><b>DISCOVERY-ONLY</b><p>Tourism pages, Wikipedia, and paranormal aggregators can point to a lead. They are not evidence on their own.</p></div></article>
+<article><span>04</span>
+<div><b>EXCLUDED</b><p>Secret/sacred material, non-public content, and unsupported anonymous claims are not collected.</p></div></article></div></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-ethics-title"><span>05</span>Ethics and cultural access</summary><div class="edition-chapter"><p>These rules govern every record before it is admitted, not only ones that look sensitive on the surface.</p><div class="about-method-layout">
+<div class="about-prose"><p>Public discoverability does not by itself authorise reproduction. A public catalogue record is a signal that something exists, not permission to extract restricted cultural knowledge from it. Restricted, secret/sacred, unpublished, or community-controlled material is not collected. Where a source uses its own community's terminology, that terminology and its original context are preserved rather than rewritten.</p><p>Every narrative record carries a display state, set at review time: shown in full with a neutral summary and short excerpt; shown as a neutral summary only, with sensitive substance not reproduced; shown as source metadata only, with no narrative content; or withheld entirely from public display. This state is a review decision, not a default — sensitivity is assessed per record, not assumed from a source's origin.</p><p>Some concepts are not merely handled with caution — they are excluded from the archive outright. Where a narrative concept functions as sacred or creation knowledge rather than a locally circulating legend, it falls outside this project's scope entirely and is not catalogued, labelled, or cross-referenced here.</p><p>A smaller set of traditional narrative concepts carry an elevated sensitivity setting by default, set before any individual record is reviewed. This does not suppress them from the archive, but it raises the bar for what can be shown in full and keeps source-community terminology intact rather than replaced with an analytical label.</p></div>
+<aside aria-label="Display states" class="about-rigour-panel">
+<header><span>DISPLAY STATES</span><strong>4 STATES</strong></header>
+<div class="about-rigour-list">
+<article><span>01</span>
+<div><b>FULL</b><p>Neutral summary and short excerpt shown.</p></div></article>
+<article><span>02</span>
+<div><b>SUMMARY ONLY</b><p>Neutral summary and metadata shown; sensitive substance is not reproduced.</p></div></article>
+<article><span>03</span>
+<div><b>METADATA ONLY</b><p>Source metadata shown; no narrative content.</p></div></article>
+<article><span>04</span>
+<div><b>SUPPRESSED</b><p>Withheld entirely from the public export.</p></div></article></div></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-contribution-title"><span>06</span>Research aims</summary><div class="edition-chapter"><div class="about-method-layout"><ol class="about-method-sequence"><li class="about-method-card"><span class="about-method-index">01</span>
+<div><b>NARRATIVE-FIRST</b><h3>Built around narratives, not sightings</h3><p>The base object is a documented narrative, not a bounded encounter — see Data Model above. Most cryptid-style catalogues default to the opposite, which quietly treats every record as a claimed event.</p></div></li><li class="about-method-card"><span class="about-method-index">02</span>
+<div><b>EXCLUSION AS POLICY</b><h3>Exclusion, not just caution</h3><p>This project doesn't only flag sensitive concepts for careful handling — for some, it declines to catalogue them at all. See Ethics &amp; Cultural Sensitivity above.</p></div></li><li class="about-method-card"><span class="about-method-index">03</span>
+<div><b>EXPORT-DERIVED NUMBERS</b><h3>Every count traces to one file</h3><p>Figures, the map and the Dashboard draw their counts from the same public export. The {{ orgs }} source entries include separate collections from the same institution. Source compares their record counts, mapping rates and regional distributions.</p></div></li></ol>
+<aside aria-label="Research thread" class="about-rigour-panel">
+<header><span>RESEARCH THREAD</span><strong>2 NOTES</strong></header>
+<div class="about-rigour-list">
+<article><span>01</span>
+<div><b>TEXT COMPARISON</b><p>TF-IDF identifies shared wording in public titles and excerpts. MiniLM reranks cross-source matches with overlapping words. Peak-year comparisons also include records from the same source. Spherical k-means groups similar texts across the archive and separately within larger figure entries. Labels show distinctive words. Source mix and editorial summaries can shape these patterns. Similarity cannot establish copying or independent testimony.</p></div></article>
+<article><span>02</span>
+<div><b>IN PROGRESS</b><p>These three points are the empirical basis for a methods paper in development, on how archives like this one should separate discovery from evidence.</p></div></article></div></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-reference-title"><span>07</span>Glossary and data version</summary><div class="edition-chapter"><p>Every count on this page is read from the export below, not typed in by hand.</p><div class="about-method-layout"><dl aria-label="Glossary of terms used on this page" class="about-glossary-list">
+<div><dt>narrative_unit</dt><dd>The archive's core research object: one documented narrative, legend, or account.</dd></div>
+<div><dt>source_item</dt><dd>One cited public source — a newspaper article, book, catalogue entry, or page.</dd></div>
+<div><dt>source_tier</dt><dd>A–E grading of how strong a source is as evidence (see Source Standards).</dd></div>
+<div><dt>display_mode</dt><dd>How much of a record is shown publicly: full, summary only, metadata only, or suppressed.</dd></div>
+<div><dt>location_role</dt><dd>What a place means to a narrative — an event site, a source's address, and a cultural region are not treated the same.</dd></div>
+<div><dt>lead</dt><dd>An unresolved pointer to a possible source, not yet an accepted record.</dd></div>
+<div><dt>publicness</dt><dd>Whether a source is publicly accessible and citable, tracked independently of how strong it is as evidence.</dd></div></dl>
+<aside aria-label="Data version" class="about-rigour-panel">
+<header><span>DATA VERSION</span><strong>LIVE EXPORT</strong></header><dl class="about-glossary-list">
+<div><dt>EXPORT CONTRACT</dt><dd>{{ version }}</dd></div>
+<div><dt>EXPORT GENERATED</dt><dd>{{ date }}</dd></div></dl></aside></div></div></details>
+<details class="edition-section"><summary id="{{ prefix }}about-citation-title"><span>08</span>How to cite the archive</summary><div class="edition-chapter"><p>Use one project citation for the aggregation and coding layer. When discussing an individual record, also cite its permanent AusFigures URL and the original public source shown on that record page.</p><div class="citation-samples">{{ citations|safe }}</div><p class="about-citation-note">No DOI is assigned to this live export. Original-source rights, access conditions, and culturally specific context continue to apply.</p></div></details>
+</div>
