@@ -1,0 +1,17 @@
+<div class="source-view mobile-source-view">
+<section class="source-terminal">
+<header class="source-terminal-header">
+<div class="source-header-title"><span>{{ entries }} SOURCES · {{ records }} RECORDS</span><h2>Source analysis</h2>
+<nav class="phone-jumps" aria-label="Source analysis sections"><a href="#matches">Text matches</a><a href="#distribution">Distribution</a><a href="#families">Families</a></nav></div></header>
+<div class="phone-lab"></div>
+<section class="phone-volume families" id="families" aria-label="Source families">
+<header><h2>Source families</h2><p>{{ top }} leads the register with {{ largest }} records.</p>
+<div><span>Family</span><b>Records</b><b>Sources</b></div></header>
+{{ bars|safe }}
+</section>
+<details class="phone-notes"><summary>{{ details }}</summary>
+<div class="mobile-source-list-group"><h3>Source families</h3>{{ lists[0]|safe }}<h3>Public roles</h3>{{ lists[1]|safe }}</div></details>
+<details class="phone-notes"><summary>Source register · {{ entries }}</summary>
+<input type="search" aria-label="Filter registered sources" placeholder="Filter by source name" class="phone-find">
+<div class="phone-register">{{ lists[2]|safe }}</div><p class="phone-empty" hidden>No source matches this name.</p>
+</details></section></div>

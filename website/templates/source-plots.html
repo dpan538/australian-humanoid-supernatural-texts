@@ -1,0 +1,56 @@
+<section class="field-lab" aria-label="Source analysis">
+<div class="lab-layout">
+<div class="lab-index">
+<header class="lab-top"><div><small>PUBLIC SOURCE FIELD / 02</small><h2>Source distribution</h2></div>
+<div class="lab-picker">
+<button type="button" data-delta="-1" aria-label="Previous source">‹</button>
+<div class="lab-select"><select aria-label="Compare registered source">{{ options|safe }}</select>
+<svg aria-hidden="true" focusable="false" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></div>
+<button type="button" data-delta="1" aria-label="Next source">›</button>
+</div></header>
+<div class="lab-selection" aria-live="polite"><b data-selected-name></b><span data-selected-info></span></div>
+<div class="lab-modes" role="group" aria-label="Choose a source chart">
+<button type="button" aria-pressed="true" data-plot="cumulative"><span>Concentration</span><b></b></button>
+<button type="button" aria-pressed="false" data-plot="mapping"><span>Mapping rate</span><b></b></button>
+<button type="button" aria-pressed="false" data-plot="regional"><span>Regional profile</span><b></b></button>
+</div></div>
+<div class="lab-panels">
+<article data-plot-view="cumulative" class="is-shown">
+<header><b>01</b> Concentration</header>
+<div class="lab-result" data-cumulative><strong></strong><span></span></div>
+<p>Cumulative share of the archive, ranked by public record count.</p>
+<div class="lab-key"><span class="lab-a">━ Public</span><span class="lab-b">┄ Mapped</span></div>
+<svg class="lab-curve" viewBox="0 0 360 258" role="img" aria-label="Cumulative share of public and mapped records by source rank. Both series follow public record rank.">
+{{ curves|safe }}
+<line class="lab-guide" y1="20" y2="216"/>
+<circle class="lab-cursor lab-a" r="4.5"/><circle class="lab-cursor lab-b" r="4.5"/>
+</svg>
+<footer><span>Top {{ first }} sources supply {{ share }} of the archive. {{ singles }} sources have one record each.</span></footer>
+</article>
+<article data-plot-view="mapping">
+<header><b>02</b> Mapping rate</header>
+<div class="lab-result" data-mapping><strong></strong><span></span></div>
+<p>Share mapped within this source. Larger circles group overlapping sources.</p>
+<div class="lab-key"><span class="lab-a">○ Under 5 records</span><span class="lab-b">┄ {{ rate }} overall</span></div>
+<svg class="lab-scatter" viewBox="0 0 360 258" role="img" aria-label="Source record count on a logarithmic scale and mapped share. Choose a source above or select a dot.">
+{{ scatter|safe }}<circle class="lab-target" r="9"/>
+</svg>
+<footer><span data-coincidence></span></footer>
+</article>
+<article data-plot-view="regional">
+<header><b>03</b> Regional profile</header>
+<div class="lab-result" data-regional><strong></strong><span></span></div>
+<p>Each region’s share of mapped records compared with the archive map.</p>
+<div class="lab-key"><span class="lab-a">● Source</span><span class="lab-b">◇ Archive</span></div>
+<svg class="lab-regions" viewBox="0 0 360 258" role="img" aria-label="Selected source and archive shares of mapped records in eight states and territories">
+{{ regions|safe }}
+</svg>
+<footer><span data-exclusion></span></footer>
+</article>
+</div>
+<div class="lab-family-key">{{ families|safe }}</div>
+</div>
+<div class="lab-foot"><span>Rank and volume use log scales. Select a source to update all three charts.</span><button type="button" data-registry>↑ REGISTER</button></div>
+{{ parallels|safe }}
+<script type="application/json" class="lab-values">{{ values|safe }}</script>
+</section>
