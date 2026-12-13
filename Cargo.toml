@@ -1,0 +1,11 @@
+[workspace]
+members = ["website"]
+resolver = "3"
+
+# Keep local rebuilds small, including on machines shared with the text corpus.
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+strip = true

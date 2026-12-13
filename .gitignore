@@ -20,5 +20,11 @@ test-results/
 tsconfig.tsbuildinfo
 *.tsbuildinfo
 *.db
+*.duckdb
+*.duckdb.wal
+/data/interim/research_query_matrix/duckdb-harvest/
 *.sqlite-*
 public/data/frontend-interactive.json
+/target/
+/website/dist/
+/website/.work/
