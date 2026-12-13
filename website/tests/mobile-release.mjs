@@ -58,6 +58,7 @@ try {
  await checkMode('light');
  await p.goto('/source');
  await q('.phone-lab .text-pairs').waitFor();
+ await q('.phone-lab [data-example] output').first().waitFor();
  assert.equal(await q('.phone-lab [data-example] output:visible').count(),20);
  const find=q('.phone-find');
  assert.equal(await q('.phone-entry').count(),199);
@@ -67,16 +68,22 @@ try {
  await row.locator('summary').first().tap();
  await row.locator('[data-inspect]').tap();
  await noOverflow();
- await p.goto('/density');
+ // The basic comparison must work even when the chart enhancements are late.
+ let release;
+ const pending=new Promise(resolve=>{release=resolve});
+ await p.route('**/assets/density.js',async r=>{await pending;await r.continue()});
+ await p.goto('/density',{waitUntil:'domcontentloaded'});
  assert.equal(await q('.mobile-density-view .phone-volume>div').count(),7);
  const tabs=q('.mobile-comparisons [data-tab]');
  assert.equal(await tabs.count(),6);
+ release();
  for(const tab of await tabs.all()){
   await tab.tap();
   assert.equal(await tab.getAttribute('aria-selected'),'true');
   await noOverflow();
  }
  await p.goto('/dashboard');
+ await q('.phone-console .dashboard-console').waitFor({state:'attached'});
  await q('.phone-console>summary').tap();
  for(const mode of ['locations','sources','records']){
   await q('.phone-console [data-mode='+mode+']:visible').first().tap();

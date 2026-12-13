@@ -92,34 +92,8 @@ function frequency(panel,one,all){
  });
 }
 
-export function start({one,all,fmt,chart,mobile}){
+export function start({one,all,fmt}){
  frequency(one('#chart-2 .frequency'),one,all);
  crossAnalysis(one('#chart-5'),one,all,fmt);
  for(const pair of all('[data-link-chart]'))linkMarks(pair,all);
- // Move, rather than copy, all six charts below the phone overview.
- const desktop=one('.desktop-shell .density-chart-panel');
- const phone=one('.mobile-comparisons');
- const tabs=all('[data-tab]',desktop),aux=one('.density-aux-grid',desktop.parentElement);
- let first=true;
- const place=()=>{
-  const panel=mobile.matches?phone:desktop;
-  (mobile.matches?one('.phone-aux'):desktop.parentElement).append(aux);
-  for(const tab of tabs){
-   one('[role=tablist]',panel).append(tab);
-   panel.append(document.getElementById(tab.getAttribute('aria-controls')));
-  }
-  chart(first&&mobile.matches?tabs.at(-1):one('[aria-selected=true]',panel)||tabs[0],false);
-  first=false;
- };
- if(mobile.matches)place();
- mobile.addEventListener('change',place);
- const openFigures=()=>{
-  if(location.hash==='#clusters'){
-   chart(tabs.at(-1),false);
-  }else if(location.hash==='#figures')chart(tabs[2],false);
-  else return;
-  tabs[0].closest('.density-chart-panel').scrollIntoView({block:'start',behavior:'instant'});
- };
- window.addEventListener('hashchange',openFigures);
- if(location.hash)document.fonts.ready.then(()=>requestAnimationFrame(openFigures));
 }

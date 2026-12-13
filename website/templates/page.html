@@ -32,6 +32,11 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/0c8c4ded07fff55c-s.p.2tcyrya9o07vu.woff2">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{{ structured|safe }}</script>
+{% if route == "density" || route == "source" || route == "dashboard" || route == "map" %}
+<link rel="modulepreload" href="/assets/{{ route }}.js">
+{% else if route == "figures" %}
+<link rel="modulepreload" href="/assets/dictionary.js">
+{% endif %}
 <script type="module" src="/assets/site.js"></script>
 </head>
 <body data-route="{{ route }}">{{ body|safe }}</body>

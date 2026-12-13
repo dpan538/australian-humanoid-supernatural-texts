@@ -97,15 +97,6 @@ export function start({one,all,animate,mobile,reduced}){
 // activation pins it in the register. A coincident mark cycles its members.
 function linkPlots({one,all,root,select,mobile,reduced,applyFilter}){
  const lab=one('.field-lab'),desktop=one('.desktop-shell .source-view'),phone=one('.mobile-source-view');
- const mount=()=>{
-  const cases=one('.text-pairs',lab);
-  (mobile.matches?one('.phone-lab',phone):desktop).append(lab);
-  if(cases){
-   if(mobile.matches)lab.prepend(cases);
-   else lab.append(cases);
-  }
- };
- mount();mobile.addEventListener('change',mount);
  const find=one('.phone-find',phone);
  const entries=all('.phone-entry',phone);
  find.addEventListener('input',()=>{

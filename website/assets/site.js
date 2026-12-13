@@ -295,7 +295,33 @@ document.addEventListener('keydown',e=>{
 mobile.addEventListener('change',()=>closeDialog(false));
 reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>a.cancel())});
 if(route==='density'){
- import('./density.js').then(m=>m.start({one,all,fmt,chart,mobile}));
+ // Place the server-rendered charts before loading the extra plot interactions.
+ const desktop=one('.desktop-shell .density-chart-panel');
+ const phone=one('.mobile-comparisons');
+ const tabs=all('[data-tab]',desktop),aux=one('.density-aux-grid',desktop.parentElement);
+ let first=true;
+ const place=()=>{
+  const panel=mobile.matches?phone:desktop;
+  (mobile.matches?one('.phone-aux'):desktop.parentElement).append(aux);
+  for(const tab of tabs){
+   one('[role=tablist]',panel).append(tab);
+   panel.append(document.getElementById(tab.getAttribute('aria-controls')));
+  }
+  chart(first&&mobile.matches?tabs.at(-1):one('[aria-selected=true]',panel)||tabs[0],false);
+  first=false;
+ };
+ if(mobile.matches)place();
+ mobile.addEventListener('change',place);
+ const openFigures=()=>{
+  if(location.hash==='#clusters'){
+   chart(tabs.at(-1),false);
+  }else if(location.hash==='#figures')chart(tabs[2],false);
+  else return;
+  tabs[0].closest('.density-chart-panel').scrollIntoView({block:'start',behavior:'instant'});
+ };
+ window.addEventListener('hashchange',openFigures);
+ if(location.hash)document.fonts.ready.then(()=>requestAnimationFrame(openFigures));
+ import('./density.js').then(m=>m.start({one,all,fmt}));
  for(const b of all('[data-tab]'))b.tabIndex=b.getAttribute('aria-selected')==='true'?0:-1;
  if(!resuming)revealChart(one(mobile.matches?'.mobile-annual-face-front':'[role="tabpanel"]:not([hidden])'));
 }
@@ -326,7 +352,19 @@ document.addEventListener('click',async event=>{
  copy.resetTimer=setTimeout(()=>copy.textContent='COPY',2000);
 });
 
-if(route==='source')import('./source.js').then(m=>m.start({one,all,animate,mobile,reduced}));
+if(route==='source'){
+ const lab=one('.field-lab'),desktop=one('.desktop-shell .source-view'),phone=one('.mobile-source-view');
+ const mount=()=>{
+  const cases=one('.text-pairs',lab);
+  (mobile.matches?one('.phone-lab',phone):desktop).append(lab);
+  if(cases){
+   if(mobile.matches)lab.prepend(cases);
+   else lab.append(cases);
+  }
+ };
+ mount();mobile.addEventListener('change',mount);
+ import('./source.js').then(m=>m.start({one,all,animate,mobile,reduced}));
+}
 if(route==='figures')import('./dictionary.js').then(m=>m.start({one,all,animate}));
 if(route==='dashboard')import('./dashboard.js').then(m=>m.start({one,all,animate,mobile,reduced,resuming}));
 
