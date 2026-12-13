@@ -32,10 +32,13 @@ for(const aboutView of all('.about-edition,.mobile-about-copy')){
   aboutView.scrollTop=saved.y;
   document.fonts.ready.then(()=>{aboutView.scrollTop=saved.y});
  }
- window.addEventListener('pagehide',()=>{
+ const remember=()=>{
   const open=chapters.flatMap((el,i)=>el.open?[i]:[]);
   history.replaceState({...history.state,[key]:{open,y:aboutView.scrollTop}},'');
- });
+ };
+ // A reload can snapshot the history entry before pagehide.
+ aboutView.addEventListener('toggle',remember,true);
+ window.addEventListener('pagehide',remember);
 }
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return;
