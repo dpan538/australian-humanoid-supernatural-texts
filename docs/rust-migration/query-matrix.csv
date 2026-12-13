@@ -1,0 +1,18 @@
+query_id,seed,seed_ids,n_seed_rows,variants,context_any,window_chars,external_route,matched_docs_before_grouping
+theatre,federici,1176|3997|2703|2704|2705,11,federici,princess theatre|melbourne|faust|actor,180,theatre archives / radio,1
+creek,fisher's ghost,1976|2010|2011|2012|2014,17,fisher's ghost|ghost of fisher,campbelltown|creek|farley|frederick,180,council history / letters,23
+white-lady,lady in white,4126|4127,2,lady in white|white lady|woman in white,haunted|ghost|vanished|apparition|cemetery,180,local history / oral history,13
+black-lady,lady in black,4127,1,lady in black|woman in black,haunted|ghost|vanished|apparition|cemetery,180,local history / press,1
+hairy,hairy man,664|666|673|684|692,24,hairy man|hairy men|hairyman|hairy giant,bush|creek|footprints|tracks|australia|mountain|reported,180,regional press / correspondence,3
+wild,wild man,650|1876|665|667|679,5,wild man|wild men|wood devil,scrub|creek|bush|footprints|ranges|legend,180,regional press / memoir,8
+yowie,yowie,853|854|636|1059|637,1061,yowie|yowies|yowrie,saw|seen|sighting|witness|tracks|bush|creek,180,non-AYR local press,2
+spectre,spectre,2802|2767|2306|2307|2327,11,spectre|specter|spectral figure,appeared|seen|woman|man|girl|boy|horseman|figure,180,books / periodicals,219
+apparition,apparition,1785|3954|1681|1688|1696,66,apparition|apparitions,appeared|saw|seen|woman|man|girl|boy|lady|horseman,180,press / diaries,669
+phantom,phantom,2109|1866|1867|2022|2023,56,phantom,rider|horseman|woman|lady|stockman|miner|soldier|girl|man,180,fiction / letters,1282
+ghost-site,ghost,1763|1765|1766|1767|1768,494,ghost|ghosts,bridge|gaol|prison|railway|station|inn|hotel|theatre|homestead,180,regional history / heritage,266
+haunting,haunted,1765|2262|2007|2008|1694,163,haunted,woman|lady|girl|boy|stockman|miner|ghost|apparition,180,newspapers / radio,779
+fairy,fairy,1701|1702|1703|1733|1735,163,fairy|fairies,little man|little woman|tiny figure|danced|appeared|fairy folk,180,children’s periodicals / folklore,78
+witch,witch,1774|1775|1776|1777|3728,101,witch|witches,legend|bewitched|appeared|vanished|folklore|apparition,180,fiction / folklore,26
+unlabelled-form,white figure,2290,1,white figure|tall figure|figure of a woman,vanished|disappeared|faded|apparition|ghostly,180,letters / diaries,22
+unlabelled-sound,footsteps,3375|3577|1664|1855|2179,11,footsteps,apparition|ghostly|no one there|invisible|spectre|ghost,180,interviews / memoir,40
+unlabelled-motion,vanished,1873|2069|3925|2629|2759,9,vanished|disappeared,figure in white|white figure|spectral|apparition|ghostly figure,180,letters / regional press,49

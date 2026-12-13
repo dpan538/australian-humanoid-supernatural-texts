@@ -1,0 +1,16 @@
+{
+  "original_files_unchanged": true,
+  "delta_sha256": "207a37df787f08b3cf7f3325425320f85b87ced6c499b681889524214e3ead44",
+  "public": 7226,
+  "mapped": 3192,
+  "new": 2961,
+  "new_mapped": 1599,
+  "new_unmapped": 1362,
+  "gazetteer_entries_checked": 560,
+  "cga_pilot_rows_checked": 7,
+  "original_undated": 39,
+  "new_undated": 24,
+  "migration_ready": true,
+  "remaining_mapped": 0,
+  "remaining_records": 1304
+}
