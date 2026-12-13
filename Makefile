@@ -1,6 +1,26 @@
 PYTHON ?= python3
 PYTHON_ENV ?= PYTHONDONTWRITEBYTECODE=1
 DB ?= data/processed/australian_humanoid_figures.sqlite
+.DEFAULT_GOAL := frontend-build
+CARGO_JOBS ?= 2
+RUST_BUILD := cargo build --locked --release -j $(CARGO_JOBS)
+
+.PHONY: site site-check site-serve site-baseline site-test legacy-frontend-build
+site: frontend-build
+
+site-serve:
+	./target/release/archive-web
+
+site-baseline:
+	$(RUST_BUILD)
+	./target/release/archive-build --baseline
+
+site-test:
+	cargo test --locked -j $(CARGO_JOBS) -- --test-threads=1
+
+site-check: site-test
+	cargo test --locked -j $(CARGO_JOBS) --test snapshot -- --ignored --test-threads=1
+	$(PYTHON_ENV) $(PYTHON) docs/rust-migration/check-collection.py --require-mapped website/dist/current/data
 
 .PHONY: init seed queries trove-template trends-template pageviews-template collect-public-round collect-ayr-records plan-public-round-002 audit-round-002 locations validate export export-frontend frontend-audit dedupe test frontend-build snapshot-legacy migrate-v2 promote-accepted-candidates classify-legacy clean-v2 dedupe-v2 audit-v2 collection-baseline route-registry collect-v2-dry-run collect-v2-batch collect-v2-500 collect-v2-3000 export-v2 validate-v2 collection-expansion-migrate source-registry-sync plan-gap-queries probe-sources-dry-run audit-collection-balance audit-unmapped-place-hints release-gate-v2 triage-legacy-map-flags backfill-source-chains-dry-run sample-gap-probe-batch probe-gap-batch-dry-run make-review-packet trace-frontend-map reconcile-canonical-counts score-map-evidence score-source-chains score-probe-candidates evaluate-route-yield plan-source-chain-remediation plan-first-real-probe summarize-actionable-rows nonexpert-dashboard machine-evaluate-all machine-map-cleanup-dry-run audit-frontend-source-concentration plan-late-gap-institutional-probe plan-source-chain-replacement-searches score-source-chain-remediation-impact phase5-plan run-first-real-trove-probe noauth-plan-open-probe noauth-sitemap-dry-run noauth-probe-dry-run noauth-probe-execute noauth-pdf-metadata-dry-run noauth-score-candidates noauth-evaluate-yield noauth-discover-missing-routes-dry-run noauth-open-sprint-dry-run noauth-open-sprint-evaluate autoharvest-migrate autoharvest-dry-run autoharvest-start autoharvest-checkpoint autoharvest-watchdog autoharvest-rebalance autoharvest-milestone-audit autoharvest-operator-summary autoharvest-gap-migrate autoharvest-gap-discover-search-forms autoharvest-gap-reclassify-previous autoharvest-gap-build-frontier autoharvest-gap-start autoharvest-gap-checkpoint autoharvest-gap-rebalance autoharvest-gap-pdf-snippets autoharvest-gap-milestone-audit autoharvest-gap-preflight gap-zero-yield-postmortem gap-discover-search-forms gap-build-target-acquisition-plan gap-viability-test gap-target-acquisition-operator gap-target-acquisition-preflight gap-recover-near-misses gap-deepen-pdf-newsletters gap-repair-search-forms gap-public-index-discovery gap-access-platform-mining gap-expand-source-atlas gap-recovery-operator gap-recovery-preflight structured-endpoint-migrate structured-endpoint-discover structured-endpoint-build-queries structured-endpoint-start structured-endpoint-checkpoint structured-endpoint-access-platforms structured-endpoint-milestone-audit no-credential-infeasibility-report structured-endpoint-preflight structured-metrics-audit structured-near-miss-migrate structured-materialize-near-misses structured-debug-adapters structured-enrich-near-misses structured-rebuild-enriched-queries structured-enrichment-operator structured-enrichment-preflight structured-robots-block-audit structured-enrich-existing-metadata structured-repair-atom-atomm structured-enrich-rss-inline structured-discover-detail-alternatives structured-enrich-detail-alternatives structured-robots-aware-rescue public-artifact-baseline public-artifact-check structured-robots-aware-preflight
 
@@ -58,6 +78,10 @@ test:
 	$(PYTHON_ENV) $(PYTHON) scripts/run_tests.py
 
 frontend-build:
+	$(RUST_BUILD)
+	./target/release/archive-build
+
+legacy-frontend-build:
 	npm run build
 
 snapshot-legacy:

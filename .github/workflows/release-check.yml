@@ -12,18 +12,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-
-      - name: Install
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Build
-        run: npm run build
+      - name: Check Rust sources
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked -j 2 --all-targets --all-features -- -D warnings
+      - name: Build and verify the public release
+        run: make site site-check
