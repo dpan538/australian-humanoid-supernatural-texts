@@ -32,7 +32,7 @@ fn normalize(v: &mut Vector) {
 fn dot(a: &Vector, b: &Vector) -> f32 {
     // Independent lanes let LLVM vectorise the inner product.
     let mut acc = [0.; 8];
-    for (l, r) in a.chunks_exact(8).zip(b.chunks_exact(8)) {
+    for (l, r) in a.as_chunks::<8>().0.iter().zip(b.as_chunks::<8>().0) {
         for j in 0..8 {
             acc[j] += l[j] * r[j]
         }
@@ -41,12 +41,11 @@ fn dot(a: &Vector, b: &Vector) -> f32 {
 }
 fn vectors(c: &Catalog) -> Result<Vectors> {
     let raw = std::fs::read(Path::new(ROOT).join("website/data/minilm-v1.bin"))?;
-    ensure!(
-        raw.starts_with(b"AUSML001") && (raw.len() - 8).is_multiple_of(D + 40),
-        "Bad MiniLM index"
-    );
+    ensure!(raw.starts_with(b"AUSML001"), "Bad MiniLM index");
+    let (rows, trailing) = raw[8..].as_chunks::<{ D + 40 }>();
+    ensure!(trailing.is_empty(), "Truncated MiniLM row");
     let mut result = Map::new();
-    for row in raw[8..].chunks_exact(D + 40) {
+    for row in rows {
         let id = i64::from_le_bytes(row[..8].try_into()?);
         let Some(&r) = c.ids.get(&id) else { continue };
         if !r.indexable()
