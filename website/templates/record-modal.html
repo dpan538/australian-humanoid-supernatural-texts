@@ -1,0 +1,18 @@
+<div data-publication="{{ source }}" data-state="{{ region }}" class="record-overlay" role="presentation">
+<div class="record-card-shell">
+<button aria-label="Previous record in {{ region }}" class="record-card-nav record-card-nav-prev" data-record-id="{{ prev }}" type="button">&lt;</button>
+<button aria-label="Next record in {{ region }}" class="record-card-nav record-card-nav-next" data-record-id="{{ next }}" type="button">&gt;</button>
+<article aria-labelledby="record-card-title-{{ id }}" aria-modal="true" class="record-card {{ tone }}" role="dialog">
+<section aria-label="Record metadata" class="record-card-table">
+<div class="record-card-table-top"><span>aus humanoid record</span><span>{{ position }}</span>
+<button aria-label="Close record card" data-close="" type="button">CLOSE</button></div>
+<div class="record-card-grid">
+<div><span>REGION</span><b>{{ location }}</b></div>
+<div><span>SOURCE</span><b>{{ source }}</b></div>
+<div><span>TYPE</span><b>{{ kind }}</b></div>
+<div><span>PUBLICNESS</span><b>{{ publicness }}</b></div>
+<div><span>STATUS</span><b>{{ status }}</b></div></div></section>
+<section class="record-card-title-block">
+<div class="record-card-year">{{ year }}</div><h2 id="record-card-title-{{ id }}">{{ title }}</h2></section>
+<section class="record-card-body"><span class="record-card-body-mark">RECORD NOTE</span><p>{{ body }}</p>
+<footer><span>{{ date }}</span><span>{{ genre }}</span><a href="{{ url }}" rel="noreferrer" target="_blank">OPEN SOURCE</a></footer></section></article></div></div>

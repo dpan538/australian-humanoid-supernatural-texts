@@ -1,0 +1,74 @@
+{
+  "records": {
+    "eyebrow": "RECORD INDEX",
+    "title": "Search-ready public records",
+    "intro": "Browse source-grounded records across hairy and wild-person accounts, ghosts and apparitions, spirit-person narratives, giants and ogres, belief descriptions, encounters, legends, and retellings.",
+    "notice": "Only records that pass the public-page and search-index review gate appear in this index. Accepted records still awaiting indexing or sensitivity review remain outside the sitemap.",
+    "heading": "Records 1–100",
+    "parent": "Records",
+    "tab": "Australian Supernatural Humanoid Public-Text Records | AusFigures"
+  },
+  "periods": {
+    "eyebrow": "TIME INDEX",
+    "title": "Historical periods",
+    "intro": "Period pages organise records by publication or source date. They show changes in the surviving and collected public-text corpus, not changes in the real-world frequency of supernatural events.",
+    "notice": "",
+    "heading": "Browse by source period",
+    "parent": "Periods",
+    "tab": "Periods in Australian Supernatural Humanoid Public Texts | AusFigures"
+  },
+  "places": {
+    "eyebrow": "PLACE INDEX",
+    "title": "States and territories",
+    "intro": "Place pages organise the geography described or associated with public-text records. A location may be a narrative setting, reported place, publication context, or broad association; it is never presented as proof, habitat, or population distribution.",
+    "notice": "",
+    "heading": "Browse narrative geography",
+    "parent": "Places",
+    "tab": "Australian Places in Supernatural Humanoid Public Texts | AusFigures"
+  },
+  "narrative-types": {
+    "eyebrow": "CLASSIFICATION INDEX",
+    "title": "Narrative types",
+    "intro": "This index organises public texts by the form of narrative recorded in the source. It is broader than any single figure label and keeps encounters, apparitions, spirit-person narratives, giants, legends, belief descriptions, and retellings analytically distinct.",
+    "notice": "Narrative type describes how a public source frames material. It does not verify the event, being, belief, or interpretation described.",
+    "heading": "Browse by narrative form",
+    "parent": "Narrative types",
+    "tab": "Supernatural Humanoid Narrative Types | AusFigures"
+  },
+  "data": {
+    "eyebrow": "DATA & COVERAGE",
+    "title": "Public archive data",
+    "intro": "This page separates public record totals from search-index eligibility and from non-record research layers. The distinction prevents metadata-only items, leads, and overlays from being promoted into accepted public records.",
+    "notice": "Search indexing is intentionally limited to the main research tools and selected figure pages. Record details remain available as supporting archive evidence without entering the sitemap.",
+    "heading": "Generated page inventory",
+    "parent": "Data",
+    "tab": "AusFigures Data, Coverage, and Index Policy | AusFigures"
+  },
+  "cite": {
+    "eyebrow": "CITATION & ATTRIBUTION",
+    "title": "Cite AusFigures",
+    "intro": "AusFigures is a source-grounded digital archive. Cite the project for its aggregation and coding, and cite each original public source when discussing an individual record.",
+    "notice": "AusFigures records the existence and context of public texts. It does not verify supernatural claims and is not an official repository of restricted cultural knowledge.",
+    "heading": "Copy a project citation",
+    "parent": "Cite",
+    "tab": "Cite AusFigures | AusFigures"
+  },
+  "year": {
+    "eyebrow": "SOURCE PERIOD",
+    "intro": "This collection groups search-ready public-text records assigned to {name}. Counts reflect source survival, collection coverage, publication patterns, and archive coding rather than real-world supernatural frequency.",
+    "notice": "",
+    "parent": "Periods"
+  },
+  "place": {
+    "eyebrow": "NARRATIVE GEOGRAPHY",
+    "intro": "These public-text records carry a reviewed {name} association. Locations describe narrative or source geography and must not be interpreted as verified supernatural distribution, habitat, frequency, or tourism guidance.",
+    "notice": "Map and place labels identify public-record context, not proof of an event or being.",
+    "parent": "Places"
+  },
+  "narrative": {
+    "eyebrow": "NARRATIVE TYPE",
+    "intro": "{name} are grouped here as a public-text classification across the AusFigures corpus. The category describes source framing and archive coding; it is not a claim that the underlying supernatural account is true.",
+    "notice": "Classification follows the public archive coding layer and may be revised when source context or terminology is reviewed.",
+    "parent": "Narrative types"
+  }
+}

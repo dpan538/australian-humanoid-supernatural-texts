@@ -1,0 +1,42 @@
+<main class="terminal-shell mobile-archive-shell mobile-record-shell"><h1 class="visually-hidden">{{ title }} — AusFigures public-text record</h1>
+<header aria-label="Mobile page controls" class="mobile-topbar">
+<button aria-label="Switch to light mode" aria-pressed="false" class="mobile-top-action mobile-top-theme mobile-theme-button" type="button"><svg aria-hidden="true" class="mobile-nav-icon mobile-theme-icon" data-theme-icon="moon" focusable="false" viewBox="0 0 24 24"><g class="mobile-theme-rays"><path d="M12 2.7v2.2"></path><path d="M12 19.1v2.2"></path><path d="M2.7 12h2.2"></path><path d="M19.1 12h2.2"></path><path d="m5.4 5.4 1.6 1.6"></path><path d="m17 17 1.6 1.6"></path><path d="m18.6 5.4-1.6 1.6"></path><path d="m7 17-1.6 1.6"></path></g><path class="mobile-theme-core" d="M18.2 15.8A7.6 7.6 0 0 1 8.2 5.2 7.7 7.7 0 1 0 18.2 15.8Z"></path></svg><span>Dark</span></button><span aria-hidden="true" class="mobile-top-route">{{ route }}</span>
+<button aria-expanded="false" aria-label="Search the supernatural humanoid dictionary" class="mobile-top-action mobile-top-search" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.4"></circle><path d="m14.4 14.4 4.1 4.1"></path></svg></button></header>
+<section class="mobile-archive-page mobile-record-page">
+<header class="mobile-record-hero"><span>PUBLIC-TEXT RECORD / ARCHIVE</span><h2>{{ title }}</h2>
+<button aria-controls="_R_1av5ubtb_" aria-expanded="false" class="mobile-record-summary" type="button"><span id="_R_1av5ubtb_">{{ description }}</span><small>Read record summary<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m7.5 9.5 4.5 4.5 4.5-4.5"></path></svg></small></button><dl class="mobile-record-primary-stats">
+<div><dt>YEAR</dt><dd>{{ year }}</dd></div>
+<div><dt>PLACE</dt><dd>{{ place }}</dd></div>
+<div><dt>SOURCE</dt><dd>{{ source }}</dd></div></dl></header>
+<div class="mobile-card-deck mobile-record-card-deck">
+<article class="mobile-expand-card" data-card-id="record-fields" data-tone="mint">
+<button aria-controls="_R_ctav5ubtb_" aria-expanded="false" class="mobile-expand-trigger" type="button"><span class="mobile-expand-title"><small>ARCHIVE FIELDS</small><b>Record Context</b></span><strong>Coded public text</strong><i aria-hidden="true" class="mobile-expand-icon"><svg focusable="false" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"></path></svg></i></button>
+<div aria-hidden="true" class="mobile-expand-panel" id="_R_ctav5ubtb_" inert="" role="region" style="height: 0px; opacity: 0;">
+<div class="mobile-expand-content"><dl class="mobile-record-fields">
+<div><dt>RECORD ID</dt><dd>{{ id }}</dd></div>
+<div><dt>FIGURE</dt><dd>{{ figure }}</dd></div>
+<div><dt>NARRATIVE</dt><dd>{{ kind }}</dd></div>
+{% if descriptor.is_empty() %}<div><dt>PRINTED LABEL</dt><dd>{{ printed }}</dd></div>{% else %}<div><dt>DESCRIPTION</dt><dd>{{ descriptor }}</dd></div>
+<div><dt>SOURCE DATE</dt><dd>{{ source_date }}</dd></div>
+<div><dt>DATE BASIS</dt><dd>{{ date_basis }}</dd></div>
+<div><dt>LOCATOR</dt><dd>{{ locator }}</dd></div>
+{% if !coordinates.is_empty() %}<div><dt>MAP EVIDENCE</dt><dd>{{ coordinates }}</dd></div>{% endif %}
+<div><dt>RIGHTS</dt><dd>{{ rights }}</dd></div>{% endif %}
+<div><dt>PUBLICATION</dt><dd>{{ publication }}</dd></div>
+<div><dt>AUTHOR</dt><dd>{{ author }}</dd></div></dl></div></div></article>
+<article class="mobile-expand-card" data-card-id="record-source" data-tone="coral">
+<button aria-controls="_R_ktav5ubtb_" aria-expanded="false" class="mobile-expand-trigger" type="button"><span class="mobile-expand-title"><small>PUBLIC SOURCE</small><b>Source Context</b></span><strong>{{ source }}</strong><i aria-hidden="true" class="mobile-expand-icon"><svg focusable="false" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"></path></svg></i></button>
+<div aria-hidden="true" class="mobile-expand-panel" id="_R_ktav5ubtb_" inert="" role="region" style="height: 0px; opacity: 0;">
+<div class="mobile-expand-content"><blockquote class="mobile-record-excerpt">{{ excerpt }}</blockquote><p class="mobile-record-note">Terminology belongs to the cited public source. Its presence in the archive is not verification of the reported claim.</p><a class="mobile-record-link" href="{{ url }}" rel="noopener noreferrer" target="_blank"><span>Open original public source</span><svg aria-hidden="true" class="mobile-link-arrow" focusable="false" viewBox="0 0 24 24"><path d="M8 16 16 8"></path><path d="M9 8h7v7"></path></svg></a></div></div></article>
+<article class="mobile-expand-card" data-card-id="record-browse" data-tone="yellow">
+<button aria-controls="_R_stav5ubtb_" aria-expanded="false" class="mobile-expand-trigger" type="button"><span class="mobile-expand-title"><small>CONNECTED INDEX</small><b>Browse Archive</b></span><strong>Figure · type · source</strong><i aria-hidden="true" class="mobile-expand-icon"><svg focusable="false" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"></path></svg></i></button>
+<div aria-hidden="true" class="mobile-expand-panel" id="_R_stav5ubtb_" inert="" role="region" style="height: 0px; opacity: 0;">
+<div class="mobile-expand-content">
+<nav aria-label="Browse connected archive fields" class="mobile-record-browse">{{ links|safe }}</nav></div></div></article>
+{{ matches|safe }}<article class="mobile-expand-card" data-card-id="record-related" data-tone="lavender">
+<button aria-controls="_R_14tav5ubtb_" aria-expanded="false" class="mobile-expand-trigger" type="button"><span class="mobile-expand-title"><small>PUBLIC TEXT</small><b>Related Records</b></span><strong>{{ paths }}</strong><i aria-hidden="true" class="mobile-expand-icon"><svg focusable="false" viewBox="0 0 24 24"><path d="m6.5 9 5.5 5.5L17.5 9"></path></svg></i></button>
+<div aria-hidden="true" class="mobile-expand-panel" id="_R_14tav5ubtb_" inert="" role="region" style="height: 0px; opacity: 0;">
+<div class="mobile-expand-content"><ol class="mobile-record-related">{{ related|safe }}</ol></div></div></article></div></section>
+<div aria-label="Mobile archive controls" class="mobile-archive-controls">
+<div class="mobile-archive-expanded">
+<nav aria-label="Mobile archive navigation" class="mobile-archive-nav"><a aria-label="Open About AusFigures" class="mobile-archive-link" data-nav-view="about" href="/about"><svg aria-hidden="true" class="mobile-nav-icon" focusable="false" viewBox="0 0 24 24"><path d="m6.5 18.5 4.7-13h1.6l4.7 13M8.5 13.2h7"></path></svg><span>About AusFigures</span></a><a aria-label="Open map" class="mobile-archive-link" data-nav-view="map" href="/"><svg aria-hidden="true" class="mobile-nav-icon" focusable="false" viewBox="0 0 24 24"><path d="M5.2 7.3 9.5 5.4l5 2 4.3-1.9v11.2l-4.3 1.9-5-2-4.3 1.9z"></path><path d="M9.5 5.4v11.2"></path><path d="M14.5 7.4v11.2"></path></svg><span>map</span></a><a aria-label="Open density" class="mobile-archive-link" data-nav-view="density" href="/density"><svg aria-hidden="true" class="mobile-nav-icon" focusable="false" viewBox="0 0 24 24"><path d="M6 18.2h12"></path><path d="M8 15.8V10"></path><path d="M12 15.8V6.8"></path><path d="M16 15.8v-4.2"></path></svg><span>density</span></a><a aria-label="Open source" class="mobile-archive-link" data-nav-view="source" href="/source"><svg aria-hidden="true" class="mobile-nav-icon" focusable="false" viewBox="0 0 24 24"><path d="M9.6 14.4 14.4 9.6"></path><path d="M8.6 11.1 7.3 12.4a3 3 0 0 0 4.3 4.3l1.3-1.3"></path><path d="M15.4 12.9 16.7 11.6a3 3 0 0 0-4.3-4.3l-1.3 1.3"></path></svg><span>source</span></a><a aria-current="page" aria-label="Open figures dictionary" class="mobile-archive-link is-active" data-nav-view="figures" href="/figures"><svg aria-hidden="true" class="mobile-nav-icon" focusable="false" viewBox="0 0 24 24"><path d="M7.4 3.8h9.8c1 0 1.8.8 1.8 1.8v13.1c0 .9-.7 1.6-1.6 1.6H7.8A2.8 2.8 0 0 1 5 17.5V6.6a2.8 2.8 0 0 1 2.4-2.8Z"></path><path d="M5 17.5c0-1.4 1.1-2.5 2.5-2.5H19M8.9 12.5l2.1-5.7h1.4l2.1 5.7M9.7 10.4h4"></path></svg><span>figures dictionary</span></a></nav></div></div></main>

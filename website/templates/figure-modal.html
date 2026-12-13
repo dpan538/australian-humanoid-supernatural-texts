@@ -1,0 +1,19 @@
+<div class="record-overlay figure-overlay" role="presentation">
+<div class="figure-card-shell">
+<button aria-label="Previous figure" class="record-card-nav record-card-nav-prev figure-card-nav" data-figure="{{ prev }}" type="button">‹</button>
+<button aria-label="Next figure" class="record-card-nav record-card-nav-next figure-card-nav" data-figure="{{ next }}" type="button">›</button>
+<article aria-labelledby="figure-card-title-{{ slug }}" aria-modal="true" class="figure-profile-card" role="dialog">
+<section class="figure-profile-left">
+<div class="figure-profile-kicker"><span>FIGURE PROFILE</span><b>{{ position }}</b></div><p>{{ description }}</p><p class="figure-profile-note">{{ context }}</p><a class="figure-reference-link" href="{{ url }}" rel="noreferrer" target="_blank">OPEN ENCYCLOPAEDIA</a></section>
+<section class="figure-profile-right">
+<div class="figure-profile-topline"><span>ARCHIVE FIGURE</span>
+<button aria-label="Close figure card" data-close="" type="button">CLOSE</button></div><h2 id="figure-card-title-{{ slug }}">{{ name }}</h2>
+<div class="figure-profile-alias">{{ aliases }}</div><dl class="figure-profile-stats">
+<div><dt>Total records</dt><dd>{{ count }}</dd></div>
+<div><dt>Mapped records</dt><dd>{{ mapped }}</dd></div>
+<div><dt>First seen</dt><dd>{{ first }}</dd></div>
+<div><dt>Date span</dt><dd>{{ span }}</dd></div>
+<div><dt>Common region</dt><dd>{{ region }}</dd></div>
+<div><dt>Top source</dt><dd>{{ source }}</dd></div>
+<div><dt>Narrative family</dt><dd>{{ narrative }}</dd></div></dl>
+<div class="figure-profile-reference"><span>REFERENCE</span><b>{{ reference }}</b></div></section></article></div></div>

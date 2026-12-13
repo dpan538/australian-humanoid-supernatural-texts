@@ -1,0 +1,18 @@
+<article class="figure-dictionary-dashboard">
+<header class="figure-dictionary-profile-header">
+<div class="figure-dictionary-profile-route"><span>DICTIONARY ENTRY</span><b>{{ rank }}</b></div>
+<div class="figure-dictionary-profile-identity">
+<div><span>SUPERNATURAL HUMANOID FIGURE</span><h1>{{ name }}</h1><p>{{ names }}</p></div>
+<div class="figure-dictionary-record-total"><span>INDEXED PUBLIC RECORDS</span><strong>{{ count }}</strong><small>{{ share }}</small></div></div></header>
+<section aria-label="{{ name }} summary statistics" class="figure-dictionary-kpi-grid">
+<div><span>LEADING REGION</span><strong>{{ kpis[0] }}</strong><small>{{ kpis[1] }}</small></div>
+<div><span>DOCUMENTED SPAN</span><strong>{{ kpis[2] }}</strong><small>{{ kpis[3] }}</small></div>
+<div><span>MAPPED EVIDENCE</span><strong>{{ kpis[4] }}</strong><small>{{ kpis[5] }}</small></div></section>
+<section class="figure-dictionary-editorial-summary"><span>ARCHIVE SUMMARY</span><p>{{ summary }}</p></section>
+<div class="figure-dictionary-primary-visuals">{{ primary|safe }}</div>{{ secondary|safe }}<div class="figure-dictionary-evidence-grid">
+<section class="figure-dictionary-records">
+<header><h2>SELECTED PUBLIC RECORDS</h2><span>{{ caption }}</span></header><ol>{{ records|safe }}</ol></section>
+<section class="figure-dictionary-related-card">
+<header class="figure-dictionary-viz-header"><h2>RELATED SEARCH PATHS</h2><span>shared categories, sources or regions</span></header>
+<div>{{ related|safe }}</div></section></div>
+<footer class="figure-dictionary-detail-footer"><a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ reference }}</a><a href="/data">DATA &amp; INDEX POLICY</a><a href="/cite">CITATION GUIDE</a></footer></article>

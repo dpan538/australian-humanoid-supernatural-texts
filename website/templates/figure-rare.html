@@ -1,0 +1,15 @@
+<div aria-label="{{ name }} secondary archive statistics" class="figure-dictionary-secondary-visuals is-minority">
+<section class="figure-dictionary-viz-card figure-dictionary-rare-composition">
+<header class="figure-dictionary-viz-header"><h2>ARCHIVE COMPOSITION</h2><span>source constellation / baseline bubbles</span></header>
+<div class="figure-dictionary-composition-views">
+<section class="figure-dictionary-source-constellation"><h3>SOURCE CONSTELLATION</h3>
+<div><svg aria-label="Source constellation; one point per public record" role="img" viewBox="0 0 360 225"><line class="is-axis" x1="24" x2="336" y1="198" y2="198"></line>{{ plots[0]|safe }}</svg><ol>{{ lists[0]|safe }}</ol></div></section>
+<section class="figure-dictionary-narrative-baseline"><h3>NARRATIVE BUBBLE BASELINE</h3>
+<div><svg aria-label="Narrative type baseline bubbles; area encodes record share" role="img" viewBox="0 0 360 230"><line class="is-baseline" x1="24" x2="336" y1="158" y2="158"></line>{{ plots[1]|safe }}</svg><ol>{{ lists[1]|safe }}</ol></div></section></div><small>Every constellation point is a record; bubble area encodes exact narrative share within this archive sample.</small></section>
+<section class="figure-dictionary-viz-card figure-dictionary-record-completeness">
+<header class="figure-dictionary-viz-header"><h2>RECORD COMPLETENESS</h2><span>{{ caption }}</span></header>
+<div class="figure-dictionary-completeness-summary">
+<div><strong>{{ metrics[0] }}</strong><span>{% if *metrics[0] == 1 %}coded decade{% else %}coded decades{% endif %}</span></div>
+<div><strong>{{ metrics[1] }}</strong><span>{% if *metrics[1] == 1 %}source entry{% else %}source entries{% endif %}</span></div>
+<div><strong>{{ metrics[2] }}</strong><span>{% if *metrics[2] == 1 %}coded region{% else %}coded regions{% endif %}</span></div></div>
+<div class="figure-dictionary-completeness-plot">{{ coverage|safe }}</div><small>Metadata completeness, not supernatural prevalence or evidential strength.</small></section></div>
