@@ -1,0 +1,8 @@
+<section aria-label="Record relationships" class="dashboard-track-network dashboard-panel dash-hover-zone is-expanded" data-dashboard-panel="left" data-view="clusters">
+<button aria-expanded="true" aria-label="Collapse relation network" class="dashboard-expand-control dashboard-expand-left" type="button">×</button>
+<header class="dashboard-panel-title dashboard-panel-title-left"><span>Relation network</span>
+ <small>All periods · {{ records }} records</small>
+</header>
+<div class="pair-explorer">{{ profiles|safe }}</div>
+<div class="path-view" hidden>
+<svg aria-label="Archive record relation network" class="network-svg" preserveAspectRatio="xMidYMin meet" role="group" viewBox="0 0 1600 720"><rect class="network-wave-box network-field-box" height="568" width="1456" x="72" y="64"></rect><g class="relation-lane relation-lane-source"><text x="100" y="42">SOURCE</text></g><g class="relation-lane relation-lane-period"><text x="494" y="42">PERIOD</text></g><g class="relation-lane relation-lane-narrative"><text x="895" y="42">NARRATIVE</text></g><g class="relation-lane relation-lane-place"><text x="1296" y="42">PLACE</text></g>{{ graph|safe }}<g class="relation-style-legend"><text x="360" y="684">SOURCE STYLE</text><line class="source-repository" x1="510" x2="560" y1="681" y2="681"></line><text x="572" y="684">repository</text><line class="source-public-domain" x1="750" x2="800" y1="681" y2="681"></line><text x="812" y="684">public-domain</text><line class="source-modern-web" x1="1040" x2="1090" y1="681" y2="681"></line><text x="1102" y="684">modern web</text><line class="source-academic" x1="1280" x2="1330" y1="681" y2="681"></line><text x="1342" y="684">academic</text></g></svg>{{ tracks|safe }}</div></section>
