@@ -1,0 +1,13 @@
+<div class="mobile-dashboard-view">
+<header class="mobile-dashboard-hero"><span>ARCHIVE OVERVIEW</span>
+<div><h2>Public data</h2><strong>{{ total }}</strong></div><p>Accepted public-text records across supernatural humanoid and adjacent figures; counts describe archive coverage, not incidence.</p></header>
+<nav class="phone-jumps" aria-label="Text analysis"><a href="/source#matches">MiniLM &amp; TF-IDF ↗</a><a href="/density#clusters">Text clusters ↗</a></nav>
+<section aria-label="Mobile archive analysis" class="mobile-dashboard-analysis-grid">
+<article aria-label="{{ mapped }} public records have a mapped display location" class="mobile-analysis-card is-concrete"><strong>{{ mapped }}</strong><p>Mapped records</p>
+<div aria-hidden="true" class="mobile-analysis-matrix">{{ matrix|safe }}</div></article>
+<article aria-label="{{ period }} contains {{ period_count }} public records" class="mobile-analysis-card is-sand"><strong>{{ period_count }}</strong><p>{{ period }}</p>
+<div aria-hidden="true" class="mobile-analysis-columns">{{ columns|safe }}</div></article>
+<article aria-label="{{ family_count }} public records belong to the largest source family" class="mobile-analysis-card is-orange"><strong>{{ family_count }}</strong><p>{{ family }}</p>
+<div aria-hidden="true" class="mobile-analysis-rings"><svg viewBox="0 0 120 120"><circle class="ring-track ring-outer" cx="60" cy="60" pathLength="100" r="44"></circle><circle class="ring-value ring-outer" cx="60" cy="60" pathLength="100" r="44" stroke-dasharray="{{ outer }}"></circle><circle class="ring-track ring-inner" cx="60" cy="60" pathLength="100" r="29"></circle><circle class="ring-value ring-inner" cx="60" cy="60" pathLength="100" r="29" stroke-dasharray="{{ inner }}"></circle></svg></div></article>
+<article aria-label="{{ figure }} has {{ figure_count }} public records" class="mobile-analysis-card is-olive"><strong>{{ figure_count }}</strong><p>{{ figure }}</p>
+<div aria-hidden="true" class="mobile-analysis-treemap">{{ treemap|safe }}</div></article></section><div class="phone-fields"><details class="phone-notes phone-console"><summary>Records, mapped locations &amp; sources</summary></details><details class="mobile-pairs"><summary>Relation network</summary></details></div>{{ diversity|safe }}</div>

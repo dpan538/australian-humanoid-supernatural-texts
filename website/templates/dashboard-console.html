@@ -1,0 +1,21 @@
+<section aria-label="Public corpus control console" class="dashboard-console dashboard-panel dashboard-right-scroll dash-hover-zone {{ status }}" data-dashboard-panel="right" data-field-mode="{{ mode }}" data-scope="{{ band }}">
+<div class="dashboard-index">
+<h2 class="paper-only">Dashboard<sup>04</sup></h2>
+<header class="console-header">
+<div class="console-title-cell"><b>{{ heading }}</b></div>
+<div class="console-header-controls">
+<div aria-label="Output density" class="output-switch">
+<button aria-label="Card-ready records" aria-pressed="{{ pressed[0] }}" class="{{ classes[0] }}" data-mode="records" title="Card-ready records" type="button">{{ totals[0] }}</button>
+<button aria-label="Mapped records" aria-pressed="{{ pressed[1] }}" class="{{ classes[1] }}" data-mode="locations" title="Mapped records" type="button">{{ totals[1] }}</button>
+<button aria-label="Source families" aria-pressed="{{ pressed[2] }}" class="{{ classes[2] }}" data-mode="sources" title="Source families" type="button">{{ totals[2] }}</button></div>{{ control|safe }}</div></header>
+<div class="dashboard-right-sticky">
+<div class="console-tabs">
+<button aria-pressed="{{ pressed[0] }}" class="{{ classes[0] }}" data-mode="records" type="button"><span class="terminal-title">RECORDS</span><span class="paper-only">Records</span><b class="paper-only">{{ totals[0] }}</b></button>
+<button aria-pressed="{{ pressed[1] }}" class="{{ classes[1] }}" data-mode="locations" type="button"><span class="terminal-title">GEO FIELD</span><span class="paper-only">Mapped</span><b class="paper-only">{{ totals[1] }}</b></button>
+<button aria-pressed="{{ pressed[2] }}" class="{{ classes[2] }}" data-mode="sources" type="button"><span class="terminal-title">SOURCE FIELD</span><span class="paper-only">Source families</span><b class="paper-only">{{ totals[2] }}</b></button></div>
+<div class="console-sequencer time-cutter"><span class="tiny-label">{{ time_heading }}</span>
+<span class="paper-only period-heading">Periods <small>Public records</small></span><div class="time-cutter-grid">{{ bands|safe }}</div></div></div>
+<button class="paper-only network-jump" type="button">Relation network <span aria-hidden="true">↗</span></button>
+</div>
+<div class="dashboard-field-content" data-field="{{ mode }}">
+<header class="paper-only field-heading"><h2>{{ field_name }}</h2><span>{{ scope_label }}</span></header>{{ field|safe }}</div></section>

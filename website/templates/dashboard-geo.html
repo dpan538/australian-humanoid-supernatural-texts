@@ -1,0 +1,10 @@
+<div class="dashboard-field-view geo-field-view">
+<div class="dashboard-field-row geo-top-row">
+<section class="dashboard-chart-module state-coverage-module">
+<header class="module-heading"><span class="terminal-title">STATE / TERRITORY COVERAGE</span><span class="paper-only">State and territory coverage</span><small class="terminal-title">{{ scope }}</small><small class="paper-only">Public records in grey · Mapped records in blue · Mapping rate at right</small></header><svg aria-label="State and territory mapped coverage for {{ scope }}" class="state-coverage-chart" role="img" viewBox="0 0 760 296">{{ coverage|safe }}</svg></section>
+<section class="dashboard-chart-module precision-module">
+<header class="module-heading"><span class="terminal-title">LOCATION PRECISION PROFILE</span><span class="paper-only">Location precision</span><small>Records by location type</small></header>
+<div class="precision-ladder">{{ precision|safe }}</div></section></div>
+<section class="dashboard-chart-module place-role-module">
+<header class="module-heading"><span class="terminal-title">COVERAGE BY PLACE ROLE</span><span class="paper-only">Place in the narrative</span><small>Dated records by period</small></header>
+<div class="place-role-grid" style="--matrix-cols: 6;">{{ roles|safe }}</div></section><p class="dashboard-field-disclaimer">Mapped points represent documented narrative geography, not verified supernatural distribution.</p></div>

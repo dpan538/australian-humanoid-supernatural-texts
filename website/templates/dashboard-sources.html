@@ -1,0 +1,18 @@
+<div class="dashboard-field-view source-field-view">
+<div class="source-insight-cards"><span class="source-insight-card" data-animate="source-insight"><b>DOMINANT FAMILY</b><strong>{{ dominant }}</strong><small>{{ metric }}</small></span><span class="source-insight-card" data-animate="source-insight"><b>READING NOTE</b><strong>Source dominance changes over time</strong><small>Earlier records lean on repository and public-domain sources; later periods make public web sources more visible.</small></span></div>
+<section class="dashboard-chart-module source-ribbon-module">
+<header class="module-heading"><span>SOURCE COMPOSITION THROUGH TIME</span><small>Each column shows the source mix within one period. All six periods stay visible.</small></header><svg aria-label="Source composition through time" class="source-period-ribbon" role="img" viewBox="0 0 720 220">{{ ribbon|safe }}</svg>
+<div aria-label="Source composition reading notes" class="source-ribbon-notes"><span>Repository/archive records dominate the earlier corpus.</span><span>Modern public web sources become more visible in later periods.</span><span>Public-domain text peaks around the 1890-1929 cutter.</span></div></section>
+{{ diversity|safe }}
+<div class="dashboard-field-row source-bottom-row">
+<section class="dashboard-chart-module source-donut-module" data-animate="source-donut">
+<header class="module-heading"><span>SOURCE MIX</span><small>Share of records by family · {{ scope }}</small></header>
+<div class="source-donut-layout">
+<div class="source-donut-visuals"><svg aria-label="Source family composition donut" class="source-donut source-donut-primary" role="img" viewBox="0 0 240 240">{{ donut|safe }}</svg>{{ recent|safe }}</div>
+<div class="source-donut-companion">
+<div class="paper-only source-legend-labels"><b>Source family</b><b>Records · share</b></div>
+<div class="source-donut-legend">{{ legend|safe }}</div></div></div></section></div>
+<section class="dashboard-chart-module source-ranked-module">
+<header class="module-heading"><span>RANKED SOURCE FAMILIES</span><small>Ranking · {{ scope }}. Each period shows its record count and share of the family’s all-time total.</small></header>
+<div class="ranked-source-bars">
+<div aria-hidden="true" class="source-rank-header"><span>FAMILY</span><span>RECORDS / SHARE</span><span>SIX-PERIOD PROFILE</span></div>{{ ranking|safe }}</div></section></div>

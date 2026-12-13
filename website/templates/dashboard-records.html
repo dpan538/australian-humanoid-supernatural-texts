@@ -1,0 +1,16 @@
+<div class="dashboard-field-view records-field-view">
+<div class="dashboard-field-row records-top-row">
+<section class="dashboard-chart-module record-timeline-module">
+<header class="module-heading"><span class="terminal-title">RECORD TIMELINE</span><small class="terminal-title">Archive records by period, not the real-world frequency of a phenomenon.</small><span class="paper-only">Record timeline</span><small class="paper-only">Counts reflect archive coverage.</small></header><svg aria-label="Record timeline for {{ scope }}" class="record-timeline-chart" role="img" viewBox="0 0 1040 430">{{ timeline|safe }}</svg></section>
+<section class="dashboard-chart-module narrative-matrix-module">
+<header class="module-heading"><span class="terminal-title">NARRATIVE x PERIOD MATRIX</span><small class="terminal-title">Bubble size encodes filtered public-record count.</small>
+<span class="paper-only">Narratives by period</span><small class="paper-only">Public records · {{ scope }}</small></header>
+<div class="narrative-matrix-grid" style="--matrix-cols: 6;">{{ matrix|safe }}</div></section></div>
+<section class="dashboard-chart-module period-detail-module">
+<header class="module-heading"><span class="terminal-title">SELECTED PERIOD DETAIL</span><span class="paper-only">Period detail</span><small>{{ scope }}</small></header>
+<div class="period-detail-grid">
+<div class="mini-control"><span>RECORDS</span><b>{{ n }}</b></div>
+<div class="mini-control"><span>MAPPED %</span><b>{{ share }}</b></div>
+<div class="mini-control"><span>SOURCE TYPES</span><b>{{ families }}</b></div>
+<div aria-label="Top narrative families" class="detail-bars">{{ bars|safe }}</div>
+<div aria-label="Representative records" class="representative-records">{{ records|safe }}</div></div></section></div>
