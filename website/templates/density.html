@@ -1,0 +1,17 @@
+<div class="density-view">
+<header class="density-header">
+<div><span class="terminal-title">TIME DENSITY</span><span class="paper-only">Density<sup>02</sup></span><p>Density shows public-text record distribution and source coverage. It is not a claim about real-world frequency.</p></div><button type="button" class="topic-open" aria-haspopup="dialog">Narrative clusters ↗</button><b>{{ summary }}</b></header>
+<div class="density-bands">{{ bands|safe }}</div>
+<section aria-label="Density charts" class="density-chart-panel">
+<div aria-label="Density chart mode" class="density-chart-switcher" role="tablist">
+<button aria-controls="chart-0" aria-selected="true" class="is-active" data-tab="0" role="tab" type="button">Temporal</button>
+<button aria-controls="chart-1" aria-selected="false" data-tab="1" role="tab" type="button">Distribution</button>
+<button aria-controls="chart-2" aria-selected="false" data-tab="2" role="tab" type="button">Figures</button>
+<button aria-controls="chart-3" aria-selected="false" data-tab="3" role="tab" type="button">Sources</button>
+<button aria-controls="chart-4" aria-selected="false" data-tab="4" role="tab" type="button">Regions</button>
+<button aria-controls="chart-5" aria-selected="false" data-tab="5" role="tab" type="button">Cross-analysis</button></div>{{ charts|safe }}</section>
+<div class="density-aux-grid">
+<section class="density-metric"><span class="tiny-label">LOCATION HEALTH</span>
+<div class="density-metric-bars">{{ metrics|safe }}</div></section>
+<section class="density-figure-rail"><span class="tiny-label">FIGURE MIX</span>
+<div>{{ figures|safe }}</div></section></div></div>
