@@ -198,4 +198,3 @@
  & .record-list-heading strong{text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
 }
 :root[data-theme] .publication-record-list a:focus-visible{outline:2px solid var(--read-ink);outline-offset:-3px}
-
