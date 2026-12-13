@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  frontend:
+  archive:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -18,3 +18,7 @@ jobs:
           cargo clippy --locked -j 2 --all-targets --all-features -- -D warnings
       - name: Build and verify the public release
         run: make site site-check
+      - name: Verify annual totals against the released records
+        run: |
+          python3 -B docs/rust-migration/compare-years.py
+          git diff --exit-code -- docs/rust-migration/annual-comparison.csv
