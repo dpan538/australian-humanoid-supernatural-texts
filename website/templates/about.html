@@ -1,7 +1,8 @@
+{% let access_note = "Public access does not imply permission to reproduce a text. Cultural and access restrictions can limit what appears here." %}
 <main class="terminal-shell mobile-archive-shell mobile-view-about"><h1 class="visually-hidden">About AusFigures</h1>
 <div aria-hidden="true" class="noise-layer"></div>
 <header aria-label="Mobile page controls" class="mobile-topbar">
-<button aria-label="Switch to light mode" aria-pressed="false" class="mobile-top-action mobile-top-theme mobile-theme-button" type="button"><svg aria-hidden="true" class="mobile-nav-icon mobile-theme-icon" data-theme-icon="moon" focusable="false" viewBox="0 0 24 24"><g class="mobile-theme-rays"><path d="M12 2.7v2.2"></path><path d="M12 19.1v2.2"></path><path d="M2.7 12h2.2"></path><path d="M19.1 12h2.2"></path><path d="m5.4 5.4 1.6 1.6"></path><path d="m17 17 1.6 1.6"></path><path d="m18.6 5.4-1.6 1.6"></path><path d="m7 17-1.6 1.6"></path></g><path class="mobile-theme-core" d="M18.2 15.8A7.6 7.6 0 0 1 8.2 5.2 7.7 7.7 0 1 0 18.2 15.8Z"></path></svg><span>Dark</span></button><span aria-hidden="true" class="mobile-top-route">ABOUT</span>
+{% include "mobile-theme.html" %}<span aria-hidden="true" class="mobile-top-route">ABOUT</span>
 <button aria-expanded="false" aria-label="Search the supernatural humanoid dictionary" class="mobile-top-action mobile-top-search" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.4"></circle><path d="m14.4 14.4 4.1 4.1"></path></svg></button></header>
 <section aria-label="AusFigures about mobile view" class="mobile-archive-page">
 <div class="about-view mobile-about-view">
@@ -35,7 +36,6 @@
 <a href="/"><span>Mapped records</span><b>{{ mapped }} ↗</b></a>
 <a href="/source"><span>Source entries</span><b>{{ orgs }} ↗</b></a>
 <a href="/figures"><span>Figure labels</span><b>{{ figures }} ↗</b></a></nav>
-{% let access_note = "Public access does not imply permission to reproduce a text. Cultural and access restrictions can limit what appears here." %}
 <p class="edition-ethics paper-only">{{ access_note }}</p>
 </header>
 <div class="edition-notes">

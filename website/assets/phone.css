@@ -1,0 +1,188 @@
+.pair-menu output{display:none}
+/* Use the pre-paint theme for both glyphs, including restores from history. */
+:root[data-theme=light] .mobile-theme-icon [data-symbol=moon],
+:root[data-theme=dark] .mobile-theme-icon [data-symbol=sun]{display:none}
+.mobile-theme-button{touch-action:manipulation}
+.mobile-theme-button .mobile-theme-icon{pointer-events:none}
+.mobile-theme-button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+/* A common horizontal scale with explicit denominators on small screens. */
+@media(max-width:720px){
+ .phone-volume,.phone-jumps,.phone-lab{min-width:0;width:100%}
+ .phone-volume,.phone-jumps{
+  --series:var(--read-accent);--rule:color-mix(in srgb,currentColor 19%,transparent);
+  color:var(--m-ink);font:500 14px/1.3 Arial,sans-serif;letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;text-transform:none
+ }
+ .phone-jumps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .phone-jumps a{
+  color:var(--series);display:grid;place-items:center;flex:auto;min-height:40px;
+  padding:6px;border:1px solid var(--rule);font-size:13px;text-decoration:none
+ }
+ .phone-jumps a:is(:focus-visible,:active){background:var(--read-tint)}
+ .phone-volume{
+  margin:18px auto 24px;max-width:560px;scroll-margin-top:16px;
+  --cols:6em minmax(20px,1fr) 3.3em 3.7em
+ }
+ .phone-volume.families{--cols:28% minmax(20px,1fr) 4em 3.8em}
+ .phone-volume h2{margin:0 0 10px;font:600 23px/1.1 Arial,sans-serif;letter-spacing:-.05em}
+ .phone-volume p{margin:6px 0 12px;font:400 14px/1.4 Arial,sans-serif}
+ .phone-volume header>div,.phone-volume>div{
+  display:grid;grid-template-columns:var(--cols);align-items:center;gap:5px;
+  min-height:36px;padding-block:6px;border-bottom:1px solid var(--rule)
+ }
+ .phone-volume b{text-align:right;font-weight:600}
+ .phone-volume header b:first-of-type{grid-column:3}
+ .phone-volume header>div{font-size:.87em;min-height:28px}
+ .phone-volume:not(.families) b:last-child{color:var(--series)}
+ .phone-volume i{display:block;height:10px;width:var(--public);background:var(--family,color-mix(in srgb,var(--series) 30%,transparent))}
+ .phone-volume:not(.families) i{width:100%;background:linear-gradient(to right,var(--series) var(--mapped),color-mix(in srgb,var(--series) 25%,transparent) var(--mapped) var(--public),transparent var(--public))}
+ .phone-lab .field-lab{margin:0 auto 18px}
+  :root .phone-lab .field-lab .text-pairs{margin:0 0 24px;padding:12px 0;border:none}
+ :root .phone-lab .field-lab{border:none;padding-top:0;margin-top:0}
+ :root .phone-lab .field-lab :is(.score-mode,.pair-menu button){
+  display:grid;grid-template-columns:minmax(0,1fr) 22% 22%;gap:12px;align-items:center
+ }
+ :root .phone-lab .field-lab .score-mode{margin:8px 0 0}
+ :root .phone-lab .score-mode::before{content:"Rank by";color:var(--read-muted)}
+ :root .phone-lab .field-lab .score-mode button{font-size:14px;min-height:40px}
+ :root .phone-lab .field-lab .pair-menu button :is(i,b){display:none}
+ :root .phone-lab .field-lab .pair-menu output{
+  display:block;line-height:1.55;font-size:13px;font-weight:500;text-align:center;padding-bottom:4px;
+  background:linear-gradient(to right,var(--read-accent) var(--value),var(--read-line) var(--value)) bottom/100% 4px no-repeat
+ }
+ :root .phone-lab .field-lab .pair-menu output:last-child{background-image:linear-gradient(to right,var(--read-focus) var(--value),var(--read-line) var(--value))}
+ :root .phone-lab .field-lab .pair-menu button[aria-pressed=true]{background:var(--read-tint)}
+ .phone-lab :is(.text-pairs,.lab-layout,.semantic-source){scroll-margin-top:12px}
+ .phone-lab .text-pairs>header>p{margin:0;line-height:1.35}
+ .phone-lab .lab-top small{display:none}
+ .mobile-density-view .topic-open{min-height:46px}
+ .mobile-dashboard-view .phone-jumps{margin:12px auto 16px}
+ @media(max-width:370px){.phone-volume{font-size:12px}.phone-volume header>div{font-size:11px}}
+}
+
+@media(max-width:720px){
+ :root .mobile-archive-shell{
+  --page:#131818;--tile:#1d2626;--copy:#f1f4ee;--hint:#c3cecb;--link:#86caff;
+  --hair:#405150;--sea:#7adbb9;--warm:#ffb486;--violet:#c9b6ff;--gold:#ebd18b;
+  --m-ink:var(--copy);--m-bg:var(--page);--m-surface:var(--tile);
+ }
+ :root[data-theme=light] .mobile-archive-shell{
+  --page:#fffefa;--copy:#232c35;--tile:#f7f7f2;--hint:#525d64;--hair:#d5dcdd;
+  --link:#165cba;--sea:#006951;--warm:#9d411d;--violet:#6445a3;--gold:#785600
+ }
+ :root .mobile-archive-shell :is(.mobile-expand-card,.mobile-analysis-card,.mobile-dashboard-hero,.mobile-map-coverage-card,.mobile-figures-intro,.mobile-record-hero,.mobile-about-heading,.mobile-annual-face,.mobile-source-view .source-terminal-header){
+  --tone:var(--link);--m-card-ink:var(--copy);--m-card-bg:var(--tile);
+  color:var(--copy)!important;border:1px solid var(--hair)!important;
+  background:color-mix(in srgb,var(--tone) 7%,var(--tile))!important;
+  box-shadow:none!important;border-radius:12px!important
+ }
+ :root .mobile-archive-shell :is([data-tone=mint],.mobile-analysis-card.is-olive,.mobile-annual-face-back){--tone:var(--sea)}
+ :root .mobile-archive-shell :is([data-tone=coral],.mobile-analysis-card.is-orange){--tone:var(--warm)}
+ :root .mobile-archive-shell :is([data-tone=yellow],[data-tone=lime],.mobile-analysis-card.is-sand){--tone:var(--gold)}
+ :root .mobile-archive-shell [data-tone=lavender]{--tone:var(--violet)}
+ :root .mobile-archive-shell .mobile-expand-card[data-tone]{
+  --m-card-ink:var(--copy);--m-card-bg:var(--tile);border-left:3px solid var(--tone)!important
+ }
+ :root .mobile-archive-shell :is(.mobile-expand-title small,.mobile-expand-trigger>strong,.mobile-analysis-card strong,.mobile-dashboard-hero strong,.mobile-annual-header strong){color:var(--tone)!important}
+ :root .mobile-archive-shell :is(.mobile-expand-title b,.mobile-analysis-card p,.mobile-dashboard-hero p,.mobile-annual-face p,.mobile-record-fields dd,.mobile-card-stats dd){color:var(--copy)!important}
+ :root .mobile-archive-shell :is(.mobile-about-heading,.mobile-dashboard-hero,.mobile-record-hero,.mobile-figures-intro,.mobile-source-view .source-terminal-header){
+  background:none!important;border:none!important;padding:12px 0 16px!important;min-height:auto
+ }
+ :root .mobile-archive-shell :is(.mobile-record-hero,.mobile-dashboard-hero,.mobile-figures-intro,.mobile-about-heading) :is(h1,h2,b){color:var(--link)!important}
+ :root .mobile-archive-shell .mobile-source-view .source-terminal-header{display:block}
+ .phone-jumps{--series:var(--link)}
+ .phone-volume{--series:var(--link)}
+ .phone-volume.families i{background:color-mix(in srgb,var(--family) 80%,var(--copy));min-width:1px}
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes){
+  display:block;min-width:0;width:100%;color:var(--copy);font:400 15px/1.48 Arial,sans-serif;
+  text-transform:none;letter-spacing:-.01em;overflow-wrap:anywhere
+ }
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes) summary{
+  display:flex;gap:10px;align-items:baseline;cursor:pointer;min-height:48px;
+  border-top:1px solid var(--hair);padding:14px 0;font-weight:550;font-size:17px;line-height:1.25
+ }
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes) summary::-webkit-details-marker{display:none}
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes) summary::after{content:'+';color:var(--link);margin-left:auto}
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes)[open]>summary::after,
+ :root .mobile-archive-shell :is(.mobile-about-copy,.phone-notes) [open]>summary::after{content:'−'}
+ .phone-entry summary span{flex:1;font-size:15px}
+ .phone-entry summary b,.mobile-about-copy summary span{font:500 14px/1 Arial;color:var(--link)}
+ :root .phone-entry .source-inspector{
+  display:block;min-height:0;height:auto;overflow:visible;background:var(--tile);
+  border:none;color:var(--copy);padding:14px;text-transform:none
+ }
+ .phone-entry .source-inspector :is(header,.source-inspector-line){display:none}
+ :root .phone-entry .source-inspector-grid{display:grid;grid-template-columns:100%;gap:10px}
+ :root .phone-entry .source-inspector-grid span{display:block;white-space:normal;min-width:0}
+ :root .phone-entry .source-inspector-grid :is(i,a,b){display:block;color:inherit;white-space:normal;font:400 14px/1.4 Arial;overflow-wrap:anywhere}
+ :root .phone-entry .source-inspector-grid b{color:var(--hint);font-size:11px}
+ .phone-find,.phone-entry button{width:100%;margin:5px 0 12px;padding:12px;font:inherit;border:1px solid var(--hair);background:var(--tile);color:var(--copy)}
+ .phone-entry button{color:var(--link)}
+ :root .mobile-about-copy .edition-chapter :is(ol,ul,dl,li,aside,article,section,div,header,footer,p,h3,h4,dd,dt,pre){
+  display:block;min-height:0;max-height:none;width:auto;min-width:0;height:auto;overflow:visible;
+  position:static;background:none;color:inherit;border:0;margin:0;padding:0;box-shadow:none;
+  text-transform:none;font:inherit;white-space:normal;letter-spacing:inherit
+ }
+ :root .mobile-about-copy .edition-chapter{padding-bottom:18px}
+ :root .mobile-about-copy .edition-chapter :is(p,dd,li,article,section,aside){margin:0 0 12px}
+ :root .mobile-about-copy .edition-chapter :is(h3,dt,header,b){font-weight:600;color:var(--link);margin:14px 0 4px}
+ :root .mobile-about-copy .edition-chapter :is(pre,article,li,aside){background:var(--tile);padding:12px;border-radius:6px}
+ :root .mobile-about-copy .edition-chapter pre{white-space:pre-wrap;font-size:14px}
+ :root .mobile-about-copy .edition-chapter button{color:var(--link);background:none;border:1px solid var(--hair);padding:9px}
+ :root .mobile-about-copy .edition-chapter a{color:var(--link);text-decoration:underline}
+ :root .mobile-about-copy .edition-chapter .about-method-index{display:none}
+ :root .mobile-archive-shell .mobile-comparisons .density-chart-switcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ :root .mobile-archive-shell .mobile-comparisons .density-chart-switcher button{font:500 13px/1.2 Arial,sans-serif;min-height:42px;padding:4px;white-space:normal}
+ .mobile-comparisons :is(#chart-0,#chart-1){overflow:auto;height:auto;max-height:none}
+ .mobile-comparisons :is(#chart-0,#chart-1)>*{min-width:540px}
+ :root .phone-fields .dashboard-view,:root .phone-fields .dashboard-view .dashboard-console,
+ :root .phone-fields .dashboard-view .dashboard-track-network{
+  display:block!important;position:static!important;min-width:0;max-width:100%;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:0!important;margin:0!important;visibility:visible;opacity:1!important;overflow:auto;transform:none;pointer-events:auto
+ }
+ :root .phone-fields .dashboard-view .dashboard-track-network:not([data-view=paths]),
+ :root .phone-fields :is(.dashboard-expand-control,.dashboard-panel-title,.network-jump,.console-header,.dashboard-index>h2,.console-tabs b,.time-cutter-count span,.period-heading){display:none!important}
+ :root .mobile-archive-shell .mobile-dashboard-view .mobile-pairs:not([hidden]) [data-lens=paths]{display:inline-block}
+ :root .phone-fields .mobile-pairs .path-view{display:block;width:100%;overflow:auto}
+ :root .phone-fields .mobile-pairs .path-view svg{width:720px;max-width:none;height:auto}
+ :root .phone-fields .mobile-pairs :is(.route-tools,.route-summary){display:grid;position:sticky;left:0;width:100%;gap:8px;color:var(--fg);padding:10px 2px}
+ .phone-fields .route-tools select{display:block;width:100%;font-size:16px}
+ :root .phone-fields .dashboard-view :is(.dashboard-index,.dashboard-right-sticky,.time-cutter){display:block;position:static;margin:0;padding:0;border:none;min-width:0;background:none}
+ :root .phone-fields .dashboard-view :is(.console-tabs,.time-cutter-grid){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:12px}
+ :root .phone-fields .dashboard-view :is(.console-tabs,.time-cutter-grid)>button{display:block;white-space:normal;min-width:0;width:100%;height:auto;min-height:44px;font:500 13px/1.25 Arial;letter-spacing:0;background:var(--tile);color:var(--copy);border:1px solid var(--hair);padding:7px 2px}
+ :root .phone-fields .dashboard-view .time-cutter :is(.time-cutter-number,.tiny-label){display:none}
+ :root .phone-fields .dashboard-view .time-cutter button :is(em,small){display:block;font:inherit;color:inherit}
+ :root .phone-fields .dashboard-view :is(.console-tabs,.time-cutter-grid)>button[aria-pressed=true]{background:var(--link);color:var(--page)}
+ :root .phone-fields .dashboard-view .dashboard-field-content{display:block;overflow-x:auto;max-width:100%;background:var(--page);padding-bottom:16px}
+ :root .phone-fields .dashboard-field-content>*{min-width:640px}
+ :root .phone-fields .dashboard-console{--dashboard-panel-width:650px!important}
+}
+@media(max-width:720px){
+ .phone-years{padding:16px 0;color:var(--copy)}
+ .phone-years .about-scope-period-bars{display:flex;height:60px;align-items:end;gap:4px;margin:12px 0}
+ .phone-years .about-scope-period-bars em{flex:1;background:var(--link);height:max(2px,calc(var(--about-period-share) * 100%))}
+ .phone-years a{color:var(--link)}
+ .phone-aux .density-aux-grid{display:grid;grid-template-columns:100%;height:auto;overflow:auto;color:var(--copy)}
+ .phone-aux .density-aux-grid>section{height:auto;min-width:300px}
+}
+
+@media(max-width:720px){
+ :root .mobile-archive-shell :is(.mobile-density-view .density-header,.mobile-map-heading,.mobile-figures-intro-stats div,.mobile-record-hero dl>div){
+  background:var(--tile)!important;border:1px solid var(--hair)!important;color:var(--copy)!important
+ }
+ :root .mobile-archive-shell :is(.mobile-density-view .density-header,.mobile-figures-intro,.mobile-record-hero,.mobile-map-heading,.mobile-record-summary,.mobile-figures-summary-toggle) :is(p,b,span,small,dt,dd,strong){
+  color:var(--copy)!important
+ }
+ :root .mobile-archive-shell :is(.density-header-title strong,.mobile-figures-intro-heading strong,.mobile-map-heading b,.mobile-record-hero h2,.mobile-figures-summary-action){
+  color:var(--link)!important
+ }
+ :root .mobile-archive-shell .mobile-map-heading{background:none!important;border:0!important}
+ :root .mobile-archive-shell .mobile-annual-face-front .density-line-public{stroke:var(--warm)!important}
+ :root .mobile-archive-shell .mobile-annual-face-front .density-area-public{fill:var(--warm)!important;opacity:.16}
+ :root .mobile-archive-shell .mobile-annual-face-front .density-peak-dot{fill:var(--warm);stroke:var(--copy)}
+ :root .mobile-archive-shell .mobile-annual-face-front .mobile-annual-axis *{color:var(--copy)}
+ :root .phone-fields .mobile-pairs .network-links{color:var(--key);background:none;border:1px solid var(--key);padding:10px}
+ :root .mobile-archive-shell .mobile-figures-intro-stats div{border-radius:10px}
+ :root .phone-fields .mobile-pairs .path-view svg{min-width:720px}
+}

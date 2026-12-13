@@ -16,8 +16,6 @@ function theme(value){
   b.setAttribute('aria-label','Switch to '+(value==='dark'?'light':'dark')+' mode');
   const t=one('b,span',b);
   if(t)t.textContent=b.matches('.theme-mode-control')?value.toUpperCase():value[0].toUpperCase()+value.slice(1);
-  const icon=one('[data-theme-icon]',b);
-  if(icon)icon.dataset.themeIcon=value==='light'?'sun':'moon';
  }
 }
 theme(root.dataset.theme);
@@ -25,10 +23,10 @@ theme(root.dataset.theme);
 // pair even on pages that animate the chart separately during navigation.
 let wipe,fallback,requested=root.dataset.theme;
 const resuming=root.classList.contains('resuming');
-const aboutView=one('.about-edition');
-if(aboutView){
+for(const aboutView of all('.about-edition,.mobile-about-copy')){
+ const key=aboutView.matches('.about-edition')?'aboutView':'phoneChapters';
  const chapters=all('details',aboutView);
- const saved=history.state?.aboutView;
+ const saved=history.state?.[key];
  if(saved){
   chapters.forEach((el,i)=>el.open=saved.open.includes(i));
   aboutView.scrollTop=saved.y;
@@ -36,7 +34,7 @@ if(aboutView){
  }
  window.addEventListener('pagehide',()=>{
   const open=chapters.flatMap((el,i)=>el.open?[i]:[]);
-  history.replaceState({...history.state,aboutView:{open,y:aboutView.scrollTop}},'');
+  history.replaceState({...history.state,[key]:{open,y:aboutView.scrollTop}},'');
  });
 }
 window.addEventListener('pageshow',event=>{
