@@ -12,7 +12,7 @@
 ## Read the evidence
 
 - [About](https://ausfigures.com/about) covers scope, cultural access and research limits.
-- [Source analysis](https://ausfigures.com/source#matches) compares wording and context across publishers.
+- [Source analysis](https://ausfigures.com/source#matches) compares MiniLM context scores with TF-IDF wording overlap across sources. Matches are leads for close reading.
 - [Density](https://ausfigures.com/density#clusters) compares text clusters, periods and sources.
 - [Dashboard](https://ausfigures.com/dashboard) connects categories through shared records.
 - [Map](https://ausfigures.com/) shows reviewed display locations.
