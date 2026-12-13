@@ -1,0 +1,26 @@
+{
+  "release_id": "ausfigures-207a37df787f",
+  "algorithm": "SHA-256",
+  "before": {
+    "release-counts.json": "5a1ad733e8bc583d70b8e59bfe230292c0301988b35544b0b9ab81922cd3a721",
+    "release-count-contract.json": "ca9f748be4bcd83f3dd2a4bb06c3367dc16d00ee8361906d9b29fa4e6e75d8dd",
+    "release-cards.json": "4c1b74cf9df5dfe283d1714bc8eaab3bfeae594472955d8475a14d92fdb98275",
+    "release-charts.json": "bc5265312496119cb06aba8665200367f0665894822b26eccdf86b09c4210804",
+    "snapshot.json": "ed6ce0b90b57eb83314a9a7e899cef8185540594ef44a3b492bc9ae9c3dccf9e",
+    "frontend-data.json": "2051499bf014046d03615e96ac443cf4688550a8df8b5f356d2cc9335009cdcd",
+    "annual.json": "defa10ecd7a0fdbed4a7855cae4760866cf461a11be087c67b328bcf1db647fc",
+    "density": "f097689cd75ec162ee830c4fb48966f322ca0476f4cb75c5888e217cc9eb672d",
+    "lines": "efd1fa49a7273e6b96a5fd3b0b0fb542de9b48d6653072d14e0ae2412c23f981"
+  },
+  "after": {
+    "release-counts.json": "5a1ad733e8bc583d70b8e59bfe230292c0301988b35544b0b9ab81922cd3a721",
+    "release-count-contract.json": "ca9f748be4bcd83f3dd2a4bb06c3367dc16d00ee8361906d9b29fa4e6e75d8dd",
+    "release-cards.json": "4c1b74cf9df5dfe283d1714bc8eaab3bfeae594472955d8475a14d92fdb98275",
+    "release-charts.json": "bc5265312496119cb06aba8665200367f0665894822b26eccdf86b09c4210804",
+    "snapshot.json": "ed6ce0b90b57eb83314a9a7e899cef8185540594ef44a3b492bc9ae9c3dccf9e",
+    "frontend-data.json": "2051499bf014046d03615e96ac443cf4688550a8df8b5f356d2cc9335009cdcd",
+    "annual.json": "defa10ecd7a0fdbed4a7855cae4760866cf461a11be087c67b328bcf1db647fc",
+    "density": "f097689cd75ec162ee830c4fb48966f322ca0476f4cb75c5888e217cc9eb672d",
+    "lines": "efd1fa49a7273e6b96a5fd3b0b0fb542de9b48d6653072d14e0ae2412c23f981"
+  }
+}
