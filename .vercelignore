@@ -2,6 +2,14 @@
 .vercel/
 node_modules/
 .next/
+target/
+website/.work/
+website/dist/
+website/tests/
+research/
+outputs/
+artifacts/
+paper/
 out/
 coverage/
 playwright-report/

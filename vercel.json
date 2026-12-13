@@ -1,5 +1,6 @@
 {
-  "framework": "nextjs",
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'Cargo installs the locked Rust dependencies during the build'",
+  "buildCommand": "bash website/tools/vercel-build.sh"
 }
