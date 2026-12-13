@@ -210,8 +210,8 @@ export function start({one,all,animate,mobile,reduced,resuming}){
  });
  // Keep the six-column reference visible when the time cutter filters a panel.
  function readPeriod(panel,id){
-  const table=one('.diversity',panel);
-  const current=panel.dataset.scope||one('[data-compare][aria-pressed=true]',panel)?.dataset.compare;
+  const table=panel===phone?one(':scope > .diversity',phone):one('.diversity',panel);
+  const current=panel.dataset.scope||(table&&one('[data-compare][aria-pressed=true]',table)?.dataset.compare);
   const active=id||current;
   for(const cell of all('[data-cluster-band]',panel)){
    cell.classList.toggle('is-current',cell.dataset.clusterBand===current);
@@ -229,6 +229,7 @@ export function start({one,all,animate,mobile,reduced,resuming}){
  for(const scope of [root,phone]){
   for(const event of ['focusin','pointerover','focusout','pointerout']){
    scope.addEventListener(event,e=>{
+    if(scope===phone&&root.contains(e.target))return;
     const panel=scope===phone?phone:right;
     const from=e.target.closest?.('[data-period-key],[data-band]');
     if(!from||!panel.contains(from))return;
@@ -239,9 +240,10 @@ export function start({one,all,animate,mobile,reduced,resuming}){
   }
  }
  phone.addEventListener('click',e=>{
+  if(root.contains(e.target))return;
   const id=e.target.closest('[data-period-key]')?.dataset.periodKey;
   if(!id)return;
-  for(const b of all('[data-compare]',phone))b.setAttribute('aria-pressed',String(b.dataset.compare===id));
+  for(const b of all(':scope > .diversity [data-compare]',phone))b.setAttribute('aria-pressed',String(b.dataset.compare===id));
   readPeriod(phone,id);
  });
  // The heatmap is one tab stop. Skip empty cells when moving by column or row.
