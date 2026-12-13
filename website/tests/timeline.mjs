@@ -9,7 +9,11 @@ try{
  await c.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
  await c.addInitScript(()=>{
   window.motion=[];
-  document.addEventListener('animationstart',e=>window.motion.push(e.animationName),true);
+  window.firstFrame=[];
+  document.addEventListener('animationstart',e=>{
+   window.motion.push(e.animationName);
+   if(e.animationName==='panel-in')window.firstFrame.push(Number(getComputedStyle(e.target).opacity));
+  },true);
   window.addEventListener('pagereveal',e=>{
    if(e.viewTransition)e.viewTransition.ready.then(()=>{
     window.motion.push(...document.getAnimations().map(a=>a.animationName).filter(Boolean));
@@ -68,12 +72,19 @@ try{
   await p.waitForTimeout(650);
   const names=await p.evaluate(()=>[...new Set(window.motion)].filter(x=>/^(panel-in|route-)/.test(x)));
   console.log(path,names);
-  assert(names.includes('route-in')||names.includes('panel-in'));
-  if(await p.evaluate(()=>document.documentElement.classList.contains('page-transition'))&&p.viewportSize().width>720)
-   assert(names.includes('route-in')&&names.includes('route-out'));
+  const transitioned=await p.evaluate(()=>document.documentElement.classList.contains('page-transition'));
+  if(transitioned){
+   assert(names.includes('route-fade'),'Expected a cross-document fade');
+   assert(!names.includes('panel-in'),'Do not replay the page entrance inside a transition');
+   if(p.viewportSize().width>720)assert(names.includes('route-in')&&names.includes('route-out'));
+  }else{
+   assert(names.includes('panel-in'));
+   assert.deepEqual(await p.evaluate(()=>window.firstFrame),[1]);
+  }
  };
  await p.goto('/dashboard');
  await p.waitForTimeout(650);
+ assert.deepEqual(await p.evaluate(()=>window.firstFrame),[1],'Content must be opaque on first arrival');
  await navigate('/figures','.view-cycle-button');
  await navigate('/','.view-cycle-button');
  await slider.waitFor();
