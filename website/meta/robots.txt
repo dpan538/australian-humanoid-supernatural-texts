@@ -1,0 +1,10 @@
+# AusFigures public archive. Apply the same policy to search and AI crawlers.
+# Reading guide https://ausfigures.com/llms.txt
+# Snapshot https://ausfigures.com/data/snapshot.json
+User-agent: *
+Allow: /
+Disallow: /parts/
+Disallow: /api/
+Disallow: /search-suggestions
+
+Sitemap: https://ausfigures.com/sitemap.xml

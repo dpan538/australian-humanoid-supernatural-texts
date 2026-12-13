@@ -306,6 +306,29 @@ impl Index {
             .map(|g| json!({"terms":g.label,"ids":g.ids}))
             .collect();
         let report = json!({"encoded":v.len(),"queries":self.reviews.matches.len(),"links":pairs,"groups":groups,"figures":fig_counts});
+        // Publish denominators only. Individual candidate IDs stay in the build audit.
+        let undirected = self
+            .reviews
+            .matches
+            .iter()
+            .flat_map(|(&a, hits)| hits.iter().map(move |h| (a.min(h.id), a.max(h.id))))
+            .collect::<Set<_>>();
+        let methods = json!({
+            "snapshot_date":c.d.generated_at, "manifest":"/data/snapshot.json",
+            "unit":"public record", "year":"publication year", "mapped":"at most one reviewed location per record",
+            "records":c.d.records.len(),"searchable":c.index.len(),"analysed":v.len(),
+            "exclusions":["outside search","sensitive","flagged Indigenous knowledge","metadata only","fewer than six retained excerpt terms"],
+            "input":"title and available excerpt", "encoder":"sentence-transformers/all-MiniLM-L6-v2",
+            "revision":"1110a243fdf4706b3f48f1d95db1a4f5529b4d41","max_tokens":256,"dimensions":D,
+            "lexical":"L2-normalized TF-IDF on unigrams and bigrams", "lexical_cosine_min":0.015,
+            "semantic_cosine_min":{"one_shared_term":0.74,"two_or_more":0.60},
+            "ranking":"0.8 MiniLM + 0.2 TF-IDF, up to three distinct source names per query",
+            "cross_source":"different source IDs, normalized names and host names",
+            "queries_with_matches":self.reviews.matches.len(),"directed_links":pairs.len(),"unique_pairs":undirected.len(),
+            "clustering":"spherical k-means","archive_clusters":groups.len(),
+            "limits":"Exploratory retrieval. Reprints and source concentration affect similarity. Matches cannot establish independent evidence or transmission."
+        });
+        crate::release::write_json(&dir.join("data/methods.json"), &methods)?;
         crate::release::write_json(&dir.join("semantic-audit.json"), &report)?;
         println!(
             "MiniLM: {} encoded, {} queries with matches",

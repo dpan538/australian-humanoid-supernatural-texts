@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030504">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if !index %}<meta name="robots" content="noindex,follow">{% endif %}
+<link rel="alternate" type="text/plain" title="Archive reading guide" href="/llms.txt">
+<link rel="describedby" type="application/json" href="/data/methods.json">
+<link rel="canonical" href="https://ausfigures.com{{ path }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ausfigures.com{{ path }}">
+<meta property="og:image" content="https://ausfigures.com/opengraph-image">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AusFigures Australian public-text archive">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ausfigures.com/twitter-image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" href="/feed.xml" type="application/rss+xml" title="AusFigures">
+<link rel="search" type="application/opensearchdescription+xml" title="AusFigures" href="/opensearch.xml">
+<script>{{ theme|safe }}</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/0c8c4ded07fff55c-s.p.2tcyrya9o07vu.woff2">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{{ structured|safe }}</script>
+<script type="module" src="/assets/site.js"></script>
+</head>
+<body data-route="{{ route }}">{{ body|safe }}</body>
+</html>

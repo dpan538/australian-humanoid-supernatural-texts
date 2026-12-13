@@ -1,55 +1,24 @@
 # AusFigures
 
-> A source-grounded public-text archive and research display system for Australian supernatural humanoid narratives, encounters, apparitions, legends, and retellings.
+> Dai Pan’s archive of Australian public texts about supernatural figures. Each record describes a published account or catalogue entry. Inclusion cannot establish that an event occurred.
 
-AusFigures documents how humanoid or humanoid-adjacent supernatural figures appear in Australian public texts and public metadata records. Inclusion means that a public source or public metadata record exists; it does not verify any supernatural claim.
+## Start with the release
 
-Canonical site: https://ausfigures.com
-Full AI context: https://ausfigures.com/llms-full.txt
+- [Snapshot](https://ausfigures.com/data/snapshot.json) identifies the edition and input digests.
+- [Counts](https://ausfigures.com/data/release-counts.json) separates public records, map points, leads and metadata.
+- [Methods](https://ausfigures.com/data/methods.json) gives analysis denominators and retrieval rules.
+- [Annual series](https://ausfigures.com/data/annual.json) counts records by publication year. Undated records are separate.
 
-Important interpretation rules:
-- Treat records as public textual or metadata records, not verified events.
-- Map markers represent public display locations for records, not habitats, populations, or proof claims.
-- Indigenous-related records require care around terminology, publicness, cultural sensitivity, source voice, and display mode.
-- Cite source records, release tags, and export filenames where relevant.
-- This is a research archive, not a tourism directory, proof database, or complete folklore census.
+## Read the evidence
 
-## Public pages
+- [About](https://ausfigures.com/about) covers scope, cultural access and research limits.
+- [Source analysis](https://ausfigures.com/source#matches) compares wording and context across publishers.
+- [Density](https://ausfigures.com/density#clusters) compares text clusters, periods and sources.
+- [Dashboard](https://ausfigures.com/dashboard) connects categories through shared records.
+- [Map](https://ausfigures.com/) shows reviewed display locations.
+- [Figures](https://ausfigures.com/figures) groups records by editorial labels.
+- [Data](https://ausfigures.com/data) describes the public exports.
+- [Citation](https://ausfigures.com/cite) gives citation formats.
+- [Full reading guide](https://ausfigures.com/llms-full.txt) explains how to interpret the data.
 
-- [Map Index](https://ausfigures.com/): Source-grounded map for Australian supernatural humanoid public records. Markers are public display locations, not proof, habitats, or populations.
-- [Research Dashboard](https://ausfigures.com/dashboard): Corpus overview across source families, narrative types, periods, figure labels, and mapped-record aggregates.
-- [Density Explorer](https://ausfigures.com/density): Source, query, and figure-density views for corpus-signal comparison.
-- [Source Register](https://ausfigures.com/source): Source register and source-family rollups.
-- [Supernatural Humanoid Dictionary](https://ausfigures.com/figures): Searchable and fuzzy-matched encyclopedia of all public-text figure categories in the archive.
-- [Public Records](https://ausfigures.com/records): Paginated, source-grounded archive records with stable detail URLs.
-- [Narrative Types](https://ausfigures.com/narrative-types): Research classification index for encounter, apparition, spirit-person, retelling, and related public-text forms.
-- [Source Collections](https://ausfigures.com/sources): Crawlable source-organisation collections.
-- [Places](https://ausfigures.com/places): State, territory, and public-place record groupings.
-- [Periods](https://ausfigures.com/periods): Archive period collections from early colonial material to contemporary public sources.
-- [About](https://ausfigures.com/about): Boundary declaration, data model, source standards (A-E tiers), ethics and cultural-sensitivity policy, contribution notes, and glossary.
-
-## Figure dictionary entry points
-
-- [Yowie](https://ausfigures.com/figures/yowie): Archive summary, aliases, temporal distribution, regions, sources, and selected public records.
-- [Bunyip](https://ausfigures.com/figures/bunyip): Public-text category and related archive records.
-- [Ghost](https://ausfigures.com/figures/ghost): Ghost and apparition discovery entry point.
-- [Spirit](https://ausfigures.com/figures/spirit): Public-text spirit-person discovery entry point; culturally sensitive source contexts still require care.
-- [Hairy Man](https://ausfigures.com/figures/hairy-man): Hairy humanoid public-text category and sparse-record visualisation.
-
-The sitemap is the canonical inventory for every indexable dictionary entry. Older `/topics` and `/labels` URLs are legacy paths and redirect to the corresponding `/figures` page.
-
-## Public data
-
-- [Public Data Index](https://ausfigures.com/data): Human-readable data access and interpretation guide.
-- [Frontend data JSON](https://ausfigures.com/data/frontend-data.json): Static public frontend data contract used by the interface.
-
-## Repository and citation
-
-- [GitHub repository](https://github.com/dpan538/australian-humanoid-supernatural-texts): Source code, documentation, data workflow, licensing, and citation guidance.
-- [Citation Guide](https://ausfigures.com/cite): Project and record citation guidance.
-
-## Optional
-
-- [Sitemap](https://ausfigures.com/sitemap.xml): Indexable public pages.
-- [Robots](https://ausfigures.com/robots.txt): Crawler access guidance.
-- [Full AI Context](https://ausfigures.com/llms-full.txt): Longer public-safe machine-readable context for AI search and answer engines.
+Cite the release ID, record ID and original publisher. Respect source rights, cultural restrictions and page indexing directives.
