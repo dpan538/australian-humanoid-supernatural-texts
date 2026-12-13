@@ -1,0 +1,30 @@
+<div class="map-view mobile-map-view">
+<header class="mobile-map-heading"><span>PUBLIC MAP</span><b>Public display locations</b></header>
+<article class="mobile-map-dashboard-card">
+<div class="map-canvas mobile-map-canvas">{{ map|safe }}</div>
+{{ timeline|safe }}
+<section aria-label="Regional mapped-record analysis" class="mobile-map-analysis">
+<header class="mobile-map-active">
+<div><span>Australia</span><strong>{{ mapped }}</strong><small>mapped records</small></div>
+<div><b>{{ percentage }}</b><small>mapped of public</small></div></header>
+<div class="mobile-map-signal-carousel" data-active-signal="0">
+<header aria-live="polite" class="mobile-map-signal-swipe-head">
+<div><span>REGION VOLUME</span><b>8 regions</b></div><span aria-hidden="true" class="mobile-map-swipe-cue"><svg viewBox="0 0 32 20"><path d="m8 4-5 6 5 6M24 4l5 6-5 6M4 10h24"></path></svg><small>1/2</small></span></header>
+<div aria-label="Swipe between region volume and time density charts" class="mobile-map-signal-track" data-testid="mobile-map-signal-track" role="region" tabindex="0">
+<section aria-label="Region volume, 1 of 2" aria-roledescription="slide" class="mobile-map-signal-slide" data-map-signal="0" role="group">
+<div aria-label="Mapped record volume by state and territory" class="mobile-map-region-bars">{{ bars|safe }}</div></section>
+<section aria-label="Time density, 2 of 2" aria-roledescription="slide" class="mobile-map-signal-slide" data-map-signal="1" role="group">
+<div aria-label="Archive density across seven research periods" class="mobile-map-period-bars">{{ periods|safe }}</div></section></div>
+<div aria-hidden="true" class="mobile-map-signal-progress"><i></i></div></div><p>Schematic display volumes, not incidence or one marker per record.</p></section></article>
+<section aria-label="Additional map coverage analysis" class="mobile-map-secondary">
+<article class="mobile-map-coverage-card">
+<header><span>LOCATION COVERAGE</span><strong>{{ percentage }}</strong></header>
+<div aria-label="{{ mapped }} mapped records and {{ remainder }} text-only records" class="mobile-map-coverage-band" role="img"><i style="--mapped-share: {{ ratio }}"></i></div><dl>
+<div><dt>MAPPED</dt><dd>{{ mapped }}</dd></div>
+<div><dt>TEXT ONLY</dt><dd>{{ remainder }}</dd></div></dl></article>
+<article class="mobile-map-concentration-card">
+<header><span>REGIONAL CONCENTRATION</span><strong>{{ top_three }}</strong><small>mapped records in the three largest regional fields</small></header>
+<div class="mobile-map-concentration-field">{{ concentration|safe }}</div></article>
+<article class="mobile-map-period-coverage-card">
+<header><span>MAPPED LAYER BY PERIOD</span><strong>{{ peak }}</strong><small>{{ peak_label }}</small></header>
+<div aria-label="Mapped public record volume across seven research periods" class="mobile-map-period-coverage" role="img">{{ coverage|safe }}</div><p>Period volume in the public display layer; figures remain archive counts, not incidence.</p></article></section></div>

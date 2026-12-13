@@ -1,0 +1,6 @@
+{
+  "name": "Highcharts Maps Australia subdivisions GeoJSON",
+  "url": "https://code.highcharts.com/mapdata/countries/au/au-all.geo.json",
+  "checked": "2026-06-19",
+  "note": "Converted to fixed SVG paths for local frontend display; not used as a research source record."
+}

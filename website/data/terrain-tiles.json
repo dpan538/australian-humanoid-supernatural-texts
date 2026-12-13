@@ -1,0 +1,250 @@
+[
+  {
+    "id": "western_plateau",
+    "kind": "plateau",
+    "state": "WA",
+    "latitude": -22,
+    "longitude": 121,
+    "basis": "Western Plateau / arid plateau"
+  },
+  {
+    "id": "western_plateau",
+    "kind": "plateau",
+    "state": "WA",
+    "latitude": -25,
+    "longitude": 126,
+    "basis": "Western Plateau / central desert"
+  },
+  {
+    "id": "yilgarn",
+    "kind": "plateau",
+    "state": "WA",
+    "latitude": -30,
+    "longitude": 120,
+    "basis": "Yilgarn craton / Western Plateau"
+  },
+  {
+    "id": "pilbara",
+    "kind": "upland",
+    "state": "WA",
+    "latitude": -21.5,
+    "longitude": 118.5,
+    "basis": "Pilbara uplands"
+  },
+  {
+    "id": "kimberley",
+    "kind": "upland",
+    "state": "WA",
+    "latitude": -16.2,
+    "longitude": 126.2,
+    "basis": "Kimberley plateau"
+  },
+  {
+    "id": "nullarbor",
+    "kind": "plain",
+    "state": "WA",
+    "latitude": -31,
+    "longitude": 128.5,
+    "basis": "Nullarbor Plain"
+  },
+  {
+    "id": "macdonnell",
+    "kind": "range",
+    "state": "NT",
+    "latitude": -23.7,
+    "longitude": 133.8,
+    "basis": "MacDonnell Ranges"
+  },
+  {
+    "id": "top_end",
+    "kind": "basin",
+    "state": "NT",
+    "latitude": -13.5,
+    "longitude": 132.4,
+    "basis": "Northern Plateau and Basins / Top End"
+  },
+  {
+    "id": "tanami",
+    "kind": "desert",
+    "state": "NT",
+    "latitude": -20,
+    "longitude": 130,
+    "basis": "Tanami Desert"
+  },
+  {
+    "id": "central_lowlands",
+    "kind": "lowland",
+    "state": "NT",
+    "latitude": -25,
+    "longitude": 136,
+    "basis": "Central Lowlands / Lake Eyre drainage"
+  },
+  {
+    "id": "lake_eyre",
+    "kind": "lowland",
+    "state": "SA",
+    "latitude": -28.3,
+    "longitude": 137.3,
+    "basis": "Lake Eyre Basin"
+  },
+  {
+    "id": "flinders",
+    "kind": "range",
+    "state": "SA",
+    "latitude": -31.5,
+    "longitude": 138.6,
+    "basis": "Flinders Ranges / South Australian Highlands"
+  },
+  {
+    "id": "gawler",
+    "kind": "plateau",
+    "state": "SA",
+    "latitude": -32,
+    "longitude": 135,
+    "basis": "Gawler uplands"
+  },
+  {
+    "id": "murraylands",
+    "kind": "lowland",
+    "state": "SA",
+    "latitude": -34.5,
+    "longitude": 140,
+    "basis": "Murray-Darling lowlands"
+  },
+  {
+    "id": "nullarbor_sa",
+    "kind": "plain",
+    "state": "SA",
+    "latitude": -31.5,
+    "longitude": 130.5,
+    "basis": "Nullarbor Plain"
+  },
+  {
+    "id": "cape_york",
+    "kind": "upland",
+    "state": "QLD",
+    "latitude": -13.5,
+    "longitude": 143.2,
+    "basis": "Cape York Peninsula uplands"
+  },
+  {
+    "id": "gulf_country",
+    "kind": "lowland",
+    "state": "QLD",
+    "latitude": -18,
+    "longitude": 141,
+    "basis": "Gulf of Carpentaria lowlands"
+  },
+  {
+    "id": "great_divide_qld",
+    "kind": "range",
+    "state": "QLD",
+    "latitude": -24,
+    "longitude": 150.5,
+    "basis": "Great Dividing Range / eastern highlands"
+  },
+  {
+    "id": "darling_downs",
+    "kind": "lowland",
+    "state": "QLD",
+    "latitude": -27.5,
+    "longitude": 151.5,
+    "basis": "Darling Downs / Brigalow Belt"
+  },
+  {
+    "id": "wet_tropics",
+    "kind": "range",
+    "state": "QLD",
+    "latitude": -17.2,
+    "longitude": 145.7,
+    "basis": "Wet Tropics uplands"
+  },
+  {
+    "id": "great_divide_nsw",
+    "kind": "range",
+    "state": "NSW",
+    "latitude": -31.5,
+    "longitude": 151.2,
+    "basis": "Great Dividing Range / NSW tablelands"
+  },
+  {
+    "id": "blue_mountains",
+    "kind": "range",
+    "state": "NSW",
+    "latitude": -33.6,
+    "longitude": 150.4,
+    "basis": "Blue Mountains / Eastern Highlands"
+  },
+  {
+    "id": "murray_darling_nsw",
+    "kind": "lowland",
+    "state": "NSW",
+    "latitude": -32.5,
+    "longitude": 146,
+    "basis": "Murray-Darling basin"
+  },
+  {
+    "id": "south_eastern_highlands",
+    "kind": "range",
+    "state": "NSW",
+    "latitude": -35.5,
+    "longitude": 148.5,
+    "basis": "South Eastern Highlands"
+  },
+  {
+    "id": "victorian_alps",
+    "kind": "range",
+    "state": "VIC",
+    "latitude": -37,
+    "longitude": 147,
+    "basis": "Victorian Alps / Eastern Highlands"
+  },
+  {
+    "id": "mallee",
+    "kind": "plain",
+    "state": "VIC",
+    "latitude": -35.8,
+    "longitude": 142.8,
+    "basis": "Mallee lowlands"
+  },
+  {
+    "id": "grampians",
+    "kind": "range",
+    "state": "VIC",
+    "latitude": -37.2,
+    "longitude": 142.5,
+    "basis": "Grampians / Western Victorian Highlands"
+  },
+  {
+    "id": "gippsland",
+    "kind": "lowland",
+    "state": "VIC",
+    "latitude": -38.1,
+    "longitude": 147.5,
+    "basis": "Gippsland lowland"
+  },
+  {
+    "id": "tas_central_highlands",
+    "kind": "range",
+    "state": "TAS",
+    "latitude": -42.1,
+    "longitude": 146.4,
+    "basis": "Tasmanian Central Highlands"
+  },
+  {
+    "id": "tas_west",
+    "kind": "range",
+    "state": "TAS",
+    "latitude": -42.5,
+    "longitude": 145.5,
+    "basis": "Tasmanian western mountains"
+  },
+  {
+    "id": "tas_midlands",
+    "kind": "lowland",
+    "state": "TAS",
+    "latitude": -42.4,
+    "longitude": 147.2,
+    "basis": "Tasmanian Midlands"
+  }
+]

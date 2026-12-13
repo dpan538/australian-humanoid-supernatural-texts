@@ -1,0 +1,15 @@
+<div class="map-time" role="group" aria-label="Cumulative mapped records by year" hidden>
+  <button class="map-time-play" type="button" aria-label="Play timeline" data-action="play">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16">
+      <path class="play" d="M5 3.5 16 10 5 16.5Z" fill="currentColor"/>
+      <path class="pause" d="M7 4v12m6-12v12" stroke="currentColor" stroke-width="2.5"/>
+      <path class="replay" d="M3 8a7 7 0 1 1 .8 6M3 3v5h5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+    </svg>
+  </button>
+  <span class="map-time-limit">{{ first }}</span>
+  <div class="map-time-rail">
+    <div class="map-time-scale" aria-hidden="true"><i></i><b>ALL</b></div>
+    <input type="range" min="0" max="{{ end }}" value="{{ end }}" step="1" aria-label="Show mapped records through year" aria-valuetext="All years" autocomplete="off">
+  </div>
+  <span class="map-time-limit">{{ last }}</span>
+</div>
