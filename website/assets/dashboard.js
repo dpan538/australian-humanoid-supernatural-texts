@@ -1,9 +1,9 @@
 // Rust renders complete chart states. This module swaps one panel at a time,
 // synchronises focus/keyboard navigation and animates the rendered geometry.
-export function start({one,all,animate,mobile,reduced,resuming}){
+export function start({one,all,animate,mobile,reduced,resuming,fragment}){
  const root=one('.dashboard-view'),key='aus-archive-dashboard-';
  let left=one('[data-dashboard-panel="left"]',root),right=one('[data-dashboard-panel="right"]',root);
- let layout='balanced',mode='sources',band='all',job,relation='0',locked,tip,marked;
+ let layout='balanced',mode='sources',band='all',job=0,timer,relation='0',locked,tip,marked;
  const read=(name,options,defaultValue)=>{
   try{const value=localStorage.getItem(key+name);return options.includes(value)?value:defaultValue}catch{return defaultValue}
  };
@@ -354,13 +354,15 @@ export function start({one,all,animate,mobile,reduced,resuming}){
  window.addEventListener('resize',clearHint);
  root.addEventListener('focusout',clearHint);root.addEventListener('pointerleave',clearHint);
  let previousScroll=0;
- async function change(next,tab,scope,focus,restore=false){
-  job?.abort();job=new AbortController();
-  const {signal}=job;
+ function change(next,tab,scope,focus,restore=false){
+  clearTimeout(timer);
+  const ticket=++job;
+  const apply=()=>renderSelection(ticket,next,tab,scope,focus,restore);
+  if(restore)apply();else timer=setTimeout(apply,110);
+ }
+ async function renderSelection(ticket,next,tab,scope,focus,restore){
   const get=async path=>{
-   const res=await fetch('/parts/dashboard/'+path,{signal});
-   if(!res.ok)throw Error();
-   const template=document.createElement('template');template.innerHTML=await res.text();
+   const template=document.createElement('template');template.innerHTML=await fragment('dashboard/'+path);
    return template.content.firstElementChild;
   };
   try{
@@ -370,7 +372,8 @@ export function start({one,all,animate,mobile,reduced,resuming}){
     switchLeft?get('network/'+(next==='left-expanded'?'wide':'base')):left,
     switchRight?get(tab+'/'+scope+'/'+(next==='right-expanded'?'wide':'base')):right
    ]);
-   if(signal.aborted)return;
+   if(ticket!==job)return;
+   root.removeAttribute('data-status');
    const changed=layout!==next;
    if(switchLeft&&paper()&&next==='left-expanded')previousScroll=root.scrollTop;
    clearHint();
@@ -396,7 +399,7 @@ export function start({one,all,animate,mobile,reduced,resuming}){
    if(focus)one(focus,root)?.focus({preventScroll:true});
    if(!restore){if(changed)motion(left);if(changed||switchRight)motion(right)}
   }catch(e){
-   if(!signal.aborted)root.setAttribute('data-status','unavailable');
+   if(ticket===job)root.setAttribute('data-status','unavailable');
   }
  }
  explorer.addEventListener('click',e=>{

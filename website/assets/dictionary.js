@@ -1,5 +1,5 @@
 // Search is ranked and rendered by the same Rust model as the directory.
-export function start({one,all,animate}){
+export function start({one,all,animate,fragment}){
  const zone=one('.figure-dictionary-search-zone'),input=one('input',zone);
  const field=one('.figure-dictionary-term-field'),results=one('.figure-dictionary-results');
  const initial=location.pathname.split('/')[2]||one('a.is-active',field)?.pathname.split('/')[2]||'';
@@ -10,7 +10,7 @@ export function start({one,all,animate}){
  popup.setAttribute('role','listbox');popup.setAttribute('aria-label','Highest probability fuzzy matches');
  popup.innerHTML='<header><span>HIGHEST PROBABILITY</span><b>FUZZY MATCH</b></header><ol></ol>';
  clear.type='button';clear.setAttribute('aria-label','Clear figure search');clear.textContent='CLEAR';
- let active=initial,job,timer,page=0;
+ let active=initial,job=0,timer,page=0;
  const focus=on=>{
   zone.classList.toggle('is-focused',on);
   const show=on&&!!one('li',popup);
@@ -43,14 +43,14 @@ export function start({one,all,animate}){
   all('article',list).forEach((el,i)=>animate(el,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],250,i*22));
  }
  async function search(pageIndex=0,scroll=false){
-  job?.abort();job=new AbortController();
-  const {signal}=job,q=input.value.trim();
+  clearTimeout(timer);
+  const ticket=++job,q=input.value.trim();
   const params=new URLSearchParams({page:pageIndex,q,figure:initial});
   try{
-   const res=await fetch('/api/dictionary?'+params,{signal});
+   const res=await fetch('/api/dictionary?'+params);
    if(!res.ok)throw Error();
    const data=await res.json();
-   if(signal.aborted)return;
+   if(ticket!==job)return;
    one('header span',field).textContent=q?'FUZZY MATCH TERMS':'HIGH-FREQUENCY TERMS';
    one('header b',field).textContent=q?'SELECT A MATCH':'DIRECT ACCESS';
    field.lastElementChild.outerHTML=data.total?'<div>'+data.tags+'</div>':data.tags;
@@ -58,27 +58,21 @@ export function start({one,all,animate}){
    focus(zone.contains(document.activeElement));
    if(directory)showPage(data,q,scroll);
    if(active===data.slug||!data.slug)return;
-   const view=await fetch('/parts/dictionary/'+encodeURIComponent(data.slug),{signal});
-   if(!view.ok)throw Error();
-   const html=await view.text();
-   if(signal.aborted)return;
+   const key=encodeURIComponent(data.slug);
+   const [html,body]=await Promise.all([fragment('dictionary/'+key),directory?null:fragment('mobile-figures/'+key)]);
+   if(ticket!==job)return;
    results.innerHTML=html;active=data.slug;
+   if(body)one('.mobile-figures-shell').outerHTML=body;
    animate(results.firstElementChild,[{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'none'}],210);
-   if(!directory){
-    const phone=await fetch('/parts/mobile-figures/'+encodeURIComponent(active),{signal});
-    if(!phone.ok)throw Error();
-    const body=await phone.text();
-    if(!signal.aborted)one('.mobile-figures-shell').outerHTML=body;
-   }
   }catch(e){
-   if(!signal.aborted){one('ol',popup).replaceChildren();focus(false);one('header span',field).textContent='SEARCH UNAVAILABLE'}
+   if(ticket===job){one('ol',popup).replaceChildren();focus(false);one('header span',field).textContent='SEARCH UNAVAILABLE'}
   }
  }
  function update(){
-  job?.abort();clearTimeout(timer);
+  job++;clearTimeout(timer);
   if(input.value)input.after(clear);else clear.remove();
   one('ol',popup).replaceChildren();focus(zone.contains(document.activeElement));
-  timer=setTimeout(search,70);
+  timer=setTimeout(search,220);
  }
  input.addEventListener('input',e=>{if(!e.isComposing)update()});
  input.addEventListener('compositionend',update);
