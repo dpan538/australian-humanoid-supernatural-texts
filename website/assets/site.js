@@ -2,6 +2,21 @@
 const root=document.documentElement, route=document.body.dataset.route;
 const mobile=matchMedia('(max-width:720px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const one=(sel,scope=document)=>scope.querySelector(sel), all=(sel,scope=document)=>[...scope.querySelectorAll(sel)];
+// Share in-flight reads. Consumers check the selection again before painting.
+const fragments=new Map();
+function fragment(path){
+ if(fragments.has(path))return fragments.get(path);
+ const request=fetch('/parts/'+path).then(response=>{
+  if(!response.ok)throw Error('Missing archive fragment');
+  return response.text();
+ }).catch(error=>{
+  if(fragments.get(path)===request)fragments.delete(path);
+  throw error;
+ });
+ if(fragments.size>=12)fragments.delete(fragments.keys().next().value);
+ fragments.set(path,request);
+ return request;
+}
 const format=new Intl.NumberFormat('en-AU');
 const fmt=n=>format.format(n), tones=['mint','coral','sky','lime','lavender','yellow'];
 const ease='cubic-bezier(.22,1,.36,1)';
@@ -148,8 +163,8 @@ function relationReader(card,id,origin){
  const copy=element('section','reader-copy');
  const year=one('.record-card-year',card).textContent;
  const cite=[year==='----'?'Undated':year,card.dataset.publication,card.dataset.state==='archive'?'':card.dataset.state].filter(Boolean);
- const source=one('footer a',card);
- source.textContent='Open source ↗';
+ const source=one('footer a[target]',card)||one('footer a',card);
+ source.textContent=source.target?'Open source ↗':'Full record ↗';
  const excerpt=one('p',card);
  // Skip a leading OCR fragment when a full sentence follows nearby.
  const note=excerpt.textContent;
@@ -179,7 +194,7 @@ async function openDialog(path,opener){
   overlay?.remove();
   overlay=first;
   const search=path==='search';
-  const scope=first.matches('.figure-overlay')?'.density-view':'main';
+  const scope=first.matches('.figure-overlay')?'.density-view':'.terminal-shell';
   (opener.closest(scope)||trigger?.closest(scope)||document.body).append(overlay);
   if(search){
    trigger.setAttribute('aria-expanded','true');
@@ -189,7 +204,7 @@ async function openDialog(path,opener){
    input.addEventListener('input',e=>{if(!e.isComposing)suggest(input)});
   }else{
    const back=opener.matches('.record-card-nav')?one(opener.matches('.record-card-nav-prev')?'.record-card-nav-prev':'.record-card-nav-next',overlay):null;
-   (back||one('[data-close]',overlay))?.focus({preventScroll:true});
+   (back||(opener.matches('.point-switch')&&one('.point-switch',overlay))||one('[data-close]',overlay))?.focus({preventScroll:true});
   }
   animate(one('article,.mobile-search-panel',overlay),[{opacity:0,transform:'translateY(12px) scale(.985)'},{opacity:1,transform:'none'}],320);
  }catch(error){
@@ -204,6 +219,7 @@ function suggest(input){
  clearTimeout(debounce);searchRequest?.abort();
  const q=input.value.trim();
  const job=searchRequest=new AbortController();
+ one('.search-all',overlay).href=q?'/search?q='+encodeURIComponent(q):'/search';
  one('[aria-label="Clear search"]',overlay).hidden=!q;
  one('.mobile-search-meta span',overlay).textContent=q?'BEST FUZZY MATCHES':'HIGH-FREQUENCY FIGURES';
  const list=one('.mobile-search-results',overlay);
@@ -257,11 +273,11 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&(overlay||panelRequest)){e.preventDefault();closeDialog();return}
  if(overlay){
   if(e.key==='Tab'){
-   const items=all('a[href],button:not(:disabled),input',overlay).filter(b=>b.getClientRects().length);
+   const items=all('a[href],button:not(:disabled),input,select',overlay).filter(b=>b.getClientRects().length);
    if((e.shiftKey&&t===items[0])||(!e.shiftKey&&t===items.at(-1))){
     e.preventDefault();items[e.shiftKey?items.length-1:0]?.focus();
    }
-  }else if(!t.matches('input')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+  }else if(!t.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key)){
    e.preventDefault();one('.record-card-nav-'+(e.key==='ArrowLeft'?'prev':'next'),overlay)?.click();
   }
   return;
@@ -277,7 +293,7 @@ if(route==='density'){
  import('./density.js').then(m=>m.start({one,all}));
  if(!resuming)revealChart(one(mobile.matches?'.mobile-annual-face-front':'[role="tabpanel"]:not([hidden])'));
 }
-if(route==='map')import('./map.js').then(m=>{mapDialog=m.start({one,all,fmt,animate,mobile,reduced})}).catch(error=>{
+if(route==='map')import('./map.js').then(m=>{mapDialog=m.start({one,all,fmt,animate,mobile,reduced,openDialog})}).catch(error=>{
  console.error('Map timeline unavailable',error);
  for(const item of all('.map-cohort.is-future'))item.classList.remove('is-future');
  for(const control of all('.map-time'))control.hidden=true;
@@ -317,8 +333,8 @@ if(route==='source'){
  mount();mobile.addEventListener('change',mount);
  import('./source.js').then(m=>m.start({one,all,animate,mobile,reduced}));
 }
-if(route==='figures')import('./dictionary.js').then(m=>m.start({one,all,animate}));
-if(route==='dashboard')import('./dashboard.js').then(m=>m.start({one,all,animate,mobile,reduced,resuming}));
+if(route==='figures')import('./dictionary.js').then(m=>m.start({one,all,animate,fragment}));
+if(route==='dashboard')import('./dashboard.js').then(m=>m.start({one,all,animate,mobile,reduced,resuming,fragment}));
 
 const topicDialog=one('.topic-dialog');
 for(const b of all('.topic-open')){

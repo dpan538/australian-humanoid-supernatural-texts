@@ -1,4 +1,4 @@
-export function start({one,all,fmt,animate,mobile,reduced}){
+export function start({one,all,fmt,animate,mobile,reduced,openDialog}){
  const desktop=one('.desktop-shell .map-view'),small=one('.mobile-map-view');
  const plane=one('.map-flag-plane',desktop),phone=one('svg.australia-map',small);
  const points=one('.map-points',plane),layer=one('.record-flag-layer',points);
@@ -157,9 +157,14 @@ export function start({one,all,fmt,animate,mobile,reduced}){
  }
  for(const type of ['pointerover','focusin'])desktop.addEventListener(type,e=>queue(e.target.closest('[data-state]')));
  for(const type of ['pointerleave','focusout'])desktop.addEventListener(type,()=>queue(null));
+ let overlap=[];
  plane.addEventListener('click',e=>{
   const flag=e.target.closest('[data-record-id]');if(!flag)return;
   pause();
+  // A populated location can have several SVG circles under one pixel.
+  // Leave tab/keyboard selection and chronological previous/next intact.
+  overlap=e.detail?document.elementsFromPoint(e.clientX,e.clientY)
+   .filter(el=>el.matches('circle.record-flag-dot[data-record-id]')&&layer.contains(el)&&!el.closest('.is-future')):[];
   selected=flag;
   for(const k of ['cx','cy'])ring.setAttribute(k,flag.getAttribute(k));
   ring.style.visibility='visible';
@@ -311,6 +316,20 @@ export function start({one,all,fmt,animate,mobile,reduced}){
 
  // Limit adjacent cards to the visible subset without touching any other route.
  return function filterDialog(card,id){
+  if(overlap.length>1&&overlap.some(el=>el.dataset.recordId===id)){
+   const select=document.createElement('select');
+   select.className='point-switch';
+   select.setAttribute('aria-label','Choose an overlapping map record');
+   for(const el of overlap){
+    const key=el.dataset.recordId;
+    select.add(new Option('#'+key+' · '+el.getAttribute('aria-label').replace(/^Open mapped record /,''),key,false,key===id));
+   }
+   const label=document.createElement('label');
+   label.className='map-overlap';
+   label.append(overlap.length+' overlapping records',select);
+   one('.record-card-table',card).after(label);
+   select.addEventListener('change',()=>openDialog('records/'+select.value,select));
+  }
   if(index===end)return;
   const point=one('[data-record-id="'+id+'"]',layer);
   if(!point)return;
