@@ -39,8 +39,13 @@ fn dot(a: &Vector, b: &Vector) -> f32 {
     }
     acc.iter().sum::<f32>().clamp(-1., 1.)
 }
-fn vectors(c: &Catalog) -> Result<Vectors> {
-    let raw = std::fs::read(Path::new(ROOT).join("website/data/minilm-v1.bin"))?;
+fn vectors(c: &Catalog, passages: bool) -> Result<Vectors> {
+    let file = if passages {
+        "excerpt-v1.bin"
+    } else {
+        "minilm-v1.bin"
+    };
+    let raw = std::fs::read(Path::new(ROOT).join("website/data").join(file))?;
     ensure!(raw.starts_with(b"AUSML001"), "Bad MiniLM index");
     let (rows, trailing) = raw[8..].as_chunks::<{ D + 40 }>();
     ensure!(trailing.is_empty(), "Truncated MiniLM row");
@@ -51,7 +56,12 @@ fn vectors(c: &Catalog) -> Result<Vectors> {
         if !r.indexable()
             || !eligible(r)
             || terms(excerpt(r)).len() < 6
-            || Sha256::digest(input(r).as_bytes())[..] != row[8..40]
+            || (if passages {
+                Sha256::digest(excerpt(r).trim().as_bytes())
+            } else {
+                Sha256::digest(input(r).as_bytes())
+            })[..]
+                != row[8..40]
         {
             continue;
         }
@@ -83,6 +93,8 @@ impl Hit {
 #[derive(Default)]
 pub struct Studies {
     matches: Map<i64, Vec<Hit>>,
+    passages: Map<(i64, i64), f32>,
+    pub sensitivity: String,
     pub topics: String,
     pub(crate) groups: Vec<Group>,
     pub figures: Map<String, String>,
@@ -189,7 +201,7 @@ pub(super) struct Index {
 impl Index {
     pub(super) fn new(c: &Catalog) -> Result<Self> {
         Ok(Self {
-            vectors: vectors(c)?,
+            vectors: vectors(c, false)?,
             peaks: Peak::years(c),
             reviews: Studies::default(),
         })
@@ -312,7 +324,36 @@ impl Index {
             .iter()
             .flat_map(|(&a, hits)| hits.iter().map(move |h| (a.min(h.id), a.max(h.id))))
             .collect::<Set<_>>();
+        // Freeze both retrieval and the selected pairs before measuring title
+        // sensitivity. Missing or stale passage vectors leave the pair unscored.
+        let passages = vectors(c, true)?;
+        for &(a, b) in &undirected {
+            if let (Some(x), Some(y)) = (passages.get(&a), passages.get(&b)) {
+                self.reviews.passages.insert((a, b), dot(x, y));
+            }
+        }
+        let scored = self.reviews.passages.len();
+        let below = self
+            .reviews
+            .passages
+            .values()
+            .filter(|&&s| s < 0.60)
+            .count();
+        if scored > 0 {
+            self.reviews.sensitivity = format!(
+                r#"<section class="publication-section" id="title-sensitivity"><h2>How much do titles affect similarity?</h2>
+                <div class="title-audit"><strong>{:.1}%</strong><p>After removing titles, {} of {} tested pairs scored below 0.60 on MiniLM. The archive has {} distinct recommended pairs.</p></div>
+                <p>We held the pairs fixed and encoded each excerpt again. The comparison uses the lowest selection threshold as a reference. It measures sensitivity to titles, not the share of incorrect matches. Check the original passages before drawing conclusions.</p>
+                <div class="publication-link-row"><a href="/data/methods.json">Methods and counts</a><a href="{}/blob/main/docs/methods.md#title-sensitivity">Experiment design</a></div></section>"#,
+                100. * below as f64 / scored as f64,
+                number(below),
+                number(scored),
+                number(undirected.len()),
+                crate::html::REPO
+            );
+        }
         let methods = json!({
+            "title_ablation":{"basis":"fixed unordered recommendations, excerpt only, no reranking","tested":scored,"below_060":below,"unscored":undirected.len()-scored},
             "snapshot_date":c.d.generated_at, "manifest":"/data/snapshot.json",
             "unit":"public record", "year":"publication year", "mapped":"at most one reviewed location per record",
             "records":c.d.records.len(),"searchable":c.index.len(),"analysed":v.len(),
@@ -382,9 +423,12 @@ impl Studies {
             r#"<section class="semantic-record"><header><small>TEXT SIMILARITY / MINILM</small><h2>Across sources</h2></header><p>These titles and excerpts share language or context. Check the passages before inferring a link. Cosines measure similarity, not confidence.</p><div>"#,
         );
         for hit in hits {
+            let sensitivity=self.passages.get(&(id.min(hit.id),id.max(hit.id))).map(|score|format!(
+                r#"<details class="score-check"><summary>Without titles · {score:.3}</summary><p>MiniLM compares the two excerpts alone. The score with titles is {:.3}. This check leaves the recommendation order unchanged.</p></details>"#,hit.semantic
+            )).unwrap_or_default();
             write!(
                 out,
-                r#"<article><b>{}</b>{}{}</article>"#,
+                r#"<article><b>{}</b>{}{}{sensitivity}</article>"#,
                 hit.scores(),
                 card(c.ids[&hit.id]),
                 overlap(c.ids[&id], c.ids[&hit.id])
