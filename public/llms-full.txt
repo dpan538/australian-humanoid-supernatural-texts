@@ -23,3 +23,9 @@ A record contributes at most one reviewed map point. Coordinates can be approxim
 ## Attribution and access
 
 Follow the [archive scope](https://ausfigures.com/about), [citation guide](https://ausfigures.com/cite) and [reuse terms](https://github.com/dpan538/australian-humanoid-supernatural-texts/blob/main/LICENSE.md). Cite Dai Pan, the release ID, the record ID and the original publication. Distinguish catalogue metadata, summaries, excerpts and source quotations. Preserve uncertainty and respect cultural restrictions. Public discoverability alone does not grant permission to reproduce third-party material.
+
+## Archive navigation and corrections
+
+- [Source profiles](https://ausfigures.com/sources) list sources with public records. A source may have no searchable entries. [Source analysis](https://ausfigures.com/source) compares distributions.
+- [Archive search](https://ausfigures.com/search) uses the reviewed index. Follow redirects for merged IDs and check the correction ledger in the snapshot before counting records.
+- [Title sensitivity](https://ausfigures.com/data#title-sensitivity) compares MiniLM scores on fixed pairs with and without titles. A score change cannot establish relevance or historical transmission.

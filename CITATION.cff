@@ -5,8 +5,8 @@ authors:
   - family-names: "Pan"
     given-names: "Dai"
 year: 2026
-date-released: "2026-12-13"
-version: "ausfigures-207a37df787f"
+date-released: "2026-12-14"
+version: "ausfigures-54e66a9ab79e"
 repository-code: "https://github.com/dpan538/australian-humanoid-supernatural-texts"
 url: "https://ausfigures.com"
 abstract: "AusFigures brings together Australian public accounts of supernatural figures. The archive supports comparison by publication date, source and place. A record describes a source and cannot verify a reported event."
