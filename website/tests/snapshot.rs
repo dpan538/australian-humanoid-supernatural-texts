@@ -37,7 +37,17 @@ fn snapshot_contract() -> Result<()> {
         .records()
         .collect::<Result<Vec<_>, _>>()?;
     let mut d: Data = serde_json::from_slice(&fs::read(dir.join("data/frontend-data.json"))?)?;
-    assert_eq!(d.records.len(), BASE_RECORDS + additions.len());
+    let corrections = fs::read(Path::new(ROOT).join("website/data/corrections.json"))?;
+    assert_eq!(manifest["corrections_sha256"], digest(&corrections));
+    assert_eq!(
+        manifest["corrections"],
+        serde_json::from_slice::<Value>(&corrections)?
+    );
+    let edits = manifest.list("corrections");
+    assert_eq!(
+        d.records.len() + edits.len(),
+        BASE_RECORDS + additions.len()
+    );
     assert!(d.map_points.len() >= 2 * BASE_POINTS);
     assert_eq!(manifest["progress"], progress(&d));
     // Verify that an expansion cannot silently rewrite any old record or point.
@@ -51,6 +61,31 @@ fn snapshot_contract() -> Result<()> {
             let by_id: std::collections::BTreeMap<_, _> =
                 current.iter().map(|r| (r.id(), r)).collect();
             for r in old {
+                if edits.iter().any(|e| e.n("merge") == r.id()) {
+                    assert!(!by_id.contains_key(&r.id()));
+                    continue;
+                }
+                if let Some(e) = edits.iter().find(|e| e.n("keep") == r.id()) {
+                    let now = by_id[&r.id()];
+                    assert_eq!(now["title"], e["title"]);
+                    if r.get("url").is_some() && r.get("snippet").is_some() {
+                        assert_eq!(now["original_title"], r["title"]);
+                        assert_eq!(now["url"], e["url"]);
+                        assert_eq!(now["merged_id"], e["merge"]);
+                    }
+                    for key in [
+                        "map_latitude",
+                        "map_longitude",
+                        "latitude",
+                        "longitude",
+                        "state_territory",
+                        "year",
+                        "source_id",
+                    ] {
+                        assert_eq!(now[key], r[key]);
+                    }
+                    continue;
+                }
                 assert_eq!(
                     by_id.get(&r.id()).copied(),
                     Some(r),
@@ -359,5 +394,112 @@ fn semantic_index_is_a_subset_and_clusters_partition_it() -> Result<()> {
         assert!(hits.insert(b) && hits.len() <= 3);
     }
     assert_eq!(seen.len(), audit.n("queries") as usize);
+    let meta: Value = serde_json::from_slice(&fs::read(dir.join("data/methods.json"))?)?;
+    let ablation = &meta["title_ablation"];
+    assert_eq!(
+        ablation.n("tested") + ablation.n("unscored"),
+        meta.n("unique_pairs")
+    );
+    assert!(ablation.n("tested") > 0 && ablation.n("below_060") <= ablation.n("tested"));
+    let experiment: Value = serde_json::from_slice(include_bytes!(
+        "../../docs/rust-migration/title-ablation.json"
+    ))?;
+    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("data/snapshot.json"))?)?;
+    if experiment["snapshot"] == manifest["release_id"] {
+        assert_eq!(experiment["all"]["pairs"], ablation["tested"]);
+        assert_eq!(
+            experiment["all"]["below_060_after_removal"],
+            ablation["below_060"]
+        );
+        for (file, key) in [
+            ("minilm-v1.bin", "index_sha256"),
+            ("excerpt-v1.bin", "excerpt_index_sha256"),
+        ] {
+            assert_eq!(
+                digest(&fs::read(Path::new(ROOT).join("website/data").join(file))?),
+                experiment[key]
+            );
+        }
+    }
+    Ok(())
+}
+
+#[tokio::test]
+#[ignore = "requires a current bundle"]
+async fn navigation_and_identity() -> Result<()> {
+    let dir = dist().join("current");
+    let app = router(&dir)?;
+    for path in [
+        "/",
+        "/about",
+        "/density",
+        "/dashboard",
+        "/source",
+        "/figures",
+        "/figures/yowie",
+        "/records/5531-two-campers-compare-sounds-in-eastern-victoria",
+        "/search",
+        "/sources",
+        "/terms",
+        "/contact",
+        "/privacy",
+    ] {
+        let (status, html) = get(&app, path).await?;
+        assert_eq!(status, 200, "{path}");
+        let page = String::from_utf8(html)?;
+        assert_eq!(page.matches("<main").count(), 1, "{path}");
+        assert_eq!(page.matches("<h1").count(), 1, "{path}");
+        assert!(!page.contains("href=\"\""), "{path}");
+        if path.starts_with("/records/") {
+            assert!(page.contains("/sources/99-yowie-central"));
+            assert!(!page.contains(">2,026<"));
+        }
+    }
+    let db =
+        Connection::open_with_flags(dir.join("site.sqlite"), OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    let missing: i64 = db.query_row(
+        "SELECT COUNT(*) FROM source_paths s LEFT JOIN pages p USING (path) WHERE p.path IS NULL",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(missing, 0);
+    let (_, bytes) = get(&app, "/sources/99-yowie-central").await?;
+    let profile = String::from_utf8(bytes)?;
+    assert!(profile.contains("<h1>Yowie Central</h1>") && profile.contains("/records/5531-"));
+    for (from, to) in [
+        (
+            "/source/99-yowie-central?test=1",
+            "/sources/99-yowie-central?test=1",
+        ),
+        ("/sources/99", "/sources/99-yowie-central"),
+        (
+            "/records/4257-tiwi-islands-prepare-for-cyclone-fina",
+            "/records/4235-monte-cristo-homestead-goes-on-sale-in-junee",
+        ),
+    ] {
+        let res = app
+            .clone()
+            .oneshot(Request::get(from).body(Body::empty())?)
+            .await?;
+        assert_eq!(res.status(), 308);
+        assert_eq!(res.headers()[LOCATION], to);
+    }
+    for path in ["/sources/missing", "/nonexistent"] {
+        let (status, html) = get(&app, path).await?;
+        assert_eq!(status, 404);
+        let page = String::from_utf8(html)?;
+        assert!(
+            page.contains("Page not found")
+                && page.contains("publication-footer")
+                && page.contains("noindex")
+        );
+    }
+    let (_, bytes) = get(&app, "/search?q=yowie%20central").await?;
+    let results = String::from_utf8(bytes)?;
+    assert!(results.contains("/sources/99-yowie-central") && results.contains("/records/5531-"));
+    let (_, bytes) = get(&app, "/search?q=%234257").await?;
+    assert!(String::from_utf8(bytes)?.contains("/records/4235-monte-cristo"));
+    let (_, bytes) = get(&app, "/search?q=%22%3E%3Cscript%3E").await?;
+    assert!(String::from_utf8(bytes)?.contains("&quot;&gt;&lt;script&gt;"));
     Ok(())
 }

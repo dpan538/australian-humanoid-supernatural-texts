@@ -22,3 +22,5 @@ jobs:
         run: |
           python3 -B docs/rust-migration/compare-years.py
           git diff --exit-code -- docs/rust-migration/annual-comparison.csv
+      - name: Check generated landmarks, anchor targets and source links
+        run: python3 -B website/tools/inspect_release.py
