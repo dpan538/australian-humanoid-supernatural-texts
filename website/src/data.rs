@@ -13,6 +13,8 @@ use std::{
 };
 
 pub const FROZEN: &str = "bd2a0f0c9d838e8df5950884333d8d0853cf80c69c34b42f1b7bb32e323c374d";
+pub const CORRECTIONS: &[u8] = include_bytes!("../data/corrections.json");
+
 pub fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
@@ -281,6 +283,61 @@ impl Data {
         Ok(data)
     }
 
+    // Only explicit, source-checked decisions can supersede frozen IDs.
+    // A shared URL by itself is insufficient (anthologies and reprints).
+    fn correct_segments(&mut self) -> Result<()> {
+        let changes: Vec<V> = serde_json::from_slice(CORRECTIONS)?;
+        for row in changes {
+            let (keep, merge) = (row.n("keep"), row.n("merge"));
+            ensure!(
+                keep != merge && row.s("url").starts_with("https://"),
+                "invalid merge"
+            );
+            for id in [keep, merge] {
+                let r = self
+                    .records
+                    .iter()
+                    .find(|r| r.id() == id)
+                    .context("missing segment")?;
+                ensure!(
+                    r["url"] == row["url"]
+                        && r["title"] == row["episode"]
+                        && r.mapped()
+                        && r.indexable(),
+                    "segment mismatch {id}"
+                );
+            }
+            self.records.retain(|r| r.id() != merge);
+            let r = self
+                .records
+                .iter_mut()
+                .find(|r| r.id() == keep)
+                .context("canonical segment")?;
+            r["title"] = row["title"].clone();
+            r["snippet"] = row["snippet"].clone();
+            r["merged_id"] = json!(merge);
+            r["original_title"] = row["episode"].clone();
+            r["location_summary"] = json!("Monte Cristo Homestead, Junee, NSW");
+            r["provenance"] = json!({"source_locator":row["locator"],"review_date":row["date"],"correction":row["reason"]});
+            r["map_evidence_text"] = row["locator"].clone();
+            for layer in [
+                &mut self.map_points,
+                &mut self.locations,
+                &mut self.broad_locations,
+            ] {
+                layer.retain(|p| p.id() != merge);
+                for p in layer.iter_mut().filter(|p| p.id() == keep) {
+                    p["title"] = row["title"].clone();
+                    p["evidence_text"] = row["locator"].clone();
+                }
+            }
+            if self.generated_at[..10] < *row.s("date") {
+                self.generated_at = format!("{}T00:00:00+00:00", row.s("date"));
+            }
+        }
+        Ok(())
+    }
+
     pub fn append(&mut self, path: &Path) -> Result<String> {
         let bytes = fs::read(path)?;
         let mut csv = csv::Reader::from_reader(&bytes[..]);
@@ -318,6 +375,7 @@ impl Data {
         if !newest.is_empty() {
             self.generated_at = format!("{newest}T00:00:00+00:00");
         }
+        self.correct_segments()?;
         self.records
             .sort_by_key(|r| (r.year().unwrap_or(i64::MAX), r.id()));
         self.recount()?;

@@ -2,7 +2,7 @@
 //! its resolved path so it never mixes data, HTML or an index from two builds.
 use crate::{
     BASE_POINTS, BASE_RECORDS, ROOT,
-    data::{Data, FROZEN, Fields, digest},
+    data::{CORRECTIONS, Data, FROZEN, Fields, digest},
 };
 use anyhow::{Context, Result, ensure};
 use serde::Serialize;
@@ -81,6 +81,18 @@ fn write_cards(out: &Path, base: &Path, d: &Data) -> Result<()> {
         "year_or_range":r.year().map(|y|y.to_string()).unwrap_or_else(||"undated".into())
     }));
     list.splice(start..start, added);
+    for r in d.records.iter().filter(|r| r.n("merged_id") > 0) {
+        let keep = r.id().to_string();
+        let merge = r.n("merged_id").to_string();
+        let accepted = |card: &V| card.s("layer_type") == "accepted_public_record";
+        list.retain(|card| !accepted(card) || card.s("canonical_id") != merge);
+        let card = list
+            .iter_mut()
+            .find(|card| accepted(card) && card.s("canonical_id") == keep)
+            .context("canonical release card")?;
+        card["title"] = r["title"].clone();
+        card["subtitle"] = r["original_title"].clone();
+    }
     ensure!(
         list.iter()
             .filter(|c| c.s("layer_type") == "accepted_public_record")
@@ -154,7 +166,12 @@ fn publish_data(out: &Path, base: &Path, d: &Data, id: &str, delta: &str) -> Res
         .filter(|r| r.n("mapped") == 0)
         .map(|r| r.year())
         .collect();
-    let manifest = json!({"release_id":id,"snapshot_date":d.generated_at,"frozen_sha256":FROZEN,
+    let corrections: Vec<V> = if delta.is_empty() {
+        vec![]
+    } else {
+        serde_json::from_slice(CORRECTIONS)?
+    };
+    let manifest = json!({"corrections":corrections,"corrections_sha256":if delta.is_empty(){String::new()}else{digest(CORRECTIONS)},"release_id":id,"snapshot_date":d.generated_at,"frozen_sha256":FROZEN,
         "reviewed_sha256":delta,"progress":progress(d),"undated":d.summary["undated_record_count"],
         "unmapped":n-m,"empty_years":gaps,"empty_mapped_years":map_gaps,
         "indexable":d.records.iter().filter(|r|r.indexable()).count(),
@@ -188,7 +205,10 @@ pub fn build(baseline: bool) -> Result<PathBuf> {
     let id = if baseline {
         "ausfigures-frozen".to_owned()
     } else {
-        format!("ausfigures-{}", &delta[..12])
+        format!(
+            "ausfigures-{}",
+            &digest(format!("{FROZEN}:{delta}:{}", digest(CORRECTIONS)).as_bytes())[..12]
+        )
     };
     let link = if baseline { "baseline" } else { "current" };
     let dist = dist();

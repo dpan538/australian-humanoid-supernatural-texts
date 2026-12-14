@@ -102,7 +102,8 @@ try{
  }
  await validateTable();
  await q('.diversity:visible [data-compare=digital_era]').click();
- assert.match(await q('.diversity:visible p').textContent(),/2,108/);
+ const digitalTotal=all.records.filter(r=>r.date_band==='digital_era').length.toLocaleString('en-AU');
+ assert((await q('.diversity:visible p').textContent()).includes(digitalTotal+' records'));
  console.log('Six periods, full and filtered scopes, buttons, alignment and overflow OK');
  await p.setViewportSize({width:1680,height:962});
  const setView=async mode=>{

@@ -22,6 +22,7 @@ def series(path):
 def main():
     manifest = json.loads((LIVE / "snapshot.json").read_bytes())
     for name, path in [("frozen", OLD / "frontend-data.json"),
+                       ("corrections", ROOT / "website/data/corrections.json"),
                        ("reviewed", ROOT / "website/data/reviewed.csv")]:
         assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[name + "_sha256"]
     old, pts = series(OLD)
