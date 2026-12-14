@@ -3061,7 +3061,7 @@
     background: var(--m-pink);
   }
 
-  .mobile-archive-shell .mobile-about-heading h1 {
+  .mobile-archive-shell .mobile-about-heading :is(h1,.display-title) {
     margin: 0;
     color: inherit;
     font-size: var(--m-type-page-title-size);

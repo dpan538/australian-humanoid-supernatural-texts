@@ -230,7 +230,7 @@
 :root[data-theme=light] .figure-dictionary-grid .figure-dictionary-profile-route b{color:var(--folio-blue)}
 :root[data-theme=light] .figure-dictionary-grid .figure-dictionary-profile-identity{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,26%);gap:4%;align-items:start}
 :root[data-theme=light] .figure-dictionary-grid .figure-dictionary-profile-identity>div:first-child>span{display:none}
-:root[data-theme=light] .figure-dictionary-grid .figure-dictionary-profile-identity h1{
+:root[data-theme=light] .figure-dictionary-grid .figure-dictionary-profile-identity :is(h1,.display-title){
  color:var(--folio-ink)!important;font-size:clamp(44px,6.8vw,120px);line-height:1.02;
  font-weight:500;letter-spacing:-.058em;overflow-wrap:anywhere;margin:0 0 10px -.035em
 }
@@ -382,7 +382,7 @@
  background:none!important;border-color:transparent!important;color:var(--folio-ink)
 }
 :root[data-theme=light] .publication-frame .publication-canvas :is(.publication-stats>div,.publication-light-guide){background:var(--folio-wash)!important}
-:root[data-theme=light] .publication-frame .publication-hero h1{color:var(--folio-blue);letter-spacing:-.05em}
+:root[data-theme=light] .publication-frame .publication-hero :is(h1,.display-title){color:var(--folio-blue);letter-spacing:-.05em}
 :root[data-theme=light] .publication-stats dd{font-weight:500;letter-spacing:-.025em;color:var(--folio-blue)}
 :root[data-theme=light] .publication-frame .publication-section{border-top-color:var(--folio-rule)!important}
 
@@ -410,7 +410,7 @@
   color:var(--folio-ink)!important
  }
  :root[data-theme=light] .mobile-archive-shell :is(.mobile-map-heading,.mobile-dashboard-hero,.mobile-figures-intro,.mobile-record-hero,.mobile-about-heading,.mobile-source-view .source-terminal-header){min-height:0;height:auto;padding:12px 0 18px}
- :root[data-theme=light] .mobile-archive-shell :is(.mobile-map-heading b,.mobile-figures-intro h2,.mobile-source-view .source-header-title h2,.mobile-about-heading h1,.mobile-dashboard-hero h2,.mobile-record-hero h1){
+ :root[data-theme=light] .mobile-archive-shell :is(.mobile-map-heading b,.mobile-figures-intro h2,.mobile-source-view .source-header-title h2,.mobile-about-heading :is(h1,.display-title),.mobile-dashboard-hero h2,.mobile-record-hero h1){
   color:var(--folio-blue)!important;font-size:clamp(36px,10vw,62px);font-weight:500;line-height:1.04;letter-spacing:-.05em
  }
  :root[data-theme=light] .mobile-archive-shell .mobile-map-canvas .state-shape{stroke:#a99573;stroke-width:.8;fill:var(--map-land-fill)}

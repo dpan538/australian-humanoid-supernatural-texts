@@ -6,7 +6,7 @@
  &::before{display:none}
  & .edition-layout{display:grid;grid-template-columns:minmax(0,32fr) minmax(0,61fr);column-gap:7%;align-items:start}
  & .edition-intro{position:sticky;top:0}
- & h1{font:500 clamp(66px,7vw,112px)/1 var(--light-font-display,Arial,sans-serif);letter-spacing:-.066em;color:var(--read-accent);margin:0}
+ & .display-title{font:500 clamp(66px,7vw,112px)/1 var(--light-font-display,Arial,sans-serif);letter-spacing:-.066em;color:var(--read-accent);margin:0}
  & .edition-intro p{font:inherit;margin:1em 0;color:var(--read-muted);max-width:47ch}
  & .edition-intro .edition-lead{font:400 clamp(26px,2.15vw,36px)/1.17 Georgia,serif;letter-spacing:-.03em;margin:1em 0 .65em;color:var(--read-ink)}
  & .edition-intro .edition-ethics{font-size:.9em;line-height:1.45}
@@ -103,8 +103,8 @@
  background:#0f1313;padding:clamp(18px,2.3vw,40px);border:1px solid var(--edge);color:var(--read-ink);
  & .edition-layout{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);column-gap:5%;row-gap:0}
  & .edition-intro,& .edition-notes{display:contents}
- & h1{grid-column:1/-1;color:var(--read-focus);font:500 clamp(14px,1.05vw,18px)/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:.55em}
- & h1:before{content:"";display:inline-block;width:.62em;height:.62em;background:currentColor}
+ & .display-title{grid-column:1/-1;color:var(--read-focus);font:500 clamp(14px,1.05vw,18px)/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:.55em}
+ & .display-title:before{content:"";display:inline-block;width:.62em;height:.62em;background:currentColor}
  & .edition-intro .edition-lead{
   grid-column:1/-1;grid-row:2;align-self:center;width:60%;padding-right:4%;margin:.4em 0;
   font:500 clamp(30px,2.55vw,43px)/1.09 Arial,sans-serif;letter-spacing:-.035em;text-wrap:balance
@@ -220,7 +220,7 @@
  :root:not([data-theme=light]) .mobile-view-about.mobile-archive-shell .mobile-about-view{
   & .mobile-about-heading{padding:10px 0 16px;background:none;min-height:0;color:var(--read-ink)}
   & .mobile-about-heading>span,& .about-status-head span{font:500 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--read-focus)}
-  & .mobile-about-heading h1{font-size:clamp(29px,8vw,42px);font-weight:500}
+  & .mobile-about-heading .display-title{font-size:clamp(29px,8vw,42px);font-weight:500}
   & .mobile-about-heading p{font:400 16px/1.45 Arial,sans-serif;color:var(--read-muted);letter-spacing:0}
   & .edition-link{margin-top:3px}
   & .about-status-grid{grid-template-columns:1fr;gap:0;border:1px solid var(--read-line)}

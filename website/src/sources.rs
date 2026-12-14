@@ -88,7 +88,9 @@ impl Entry<'_> {
     }
     fn inspector(&self) -> String {
         let mut text = format!(
-            r#"<aside class="source-inspector" aria-label="Selected source inspector"><div class="source-inspector-line" aria-hidden="true"></div><header><span>SELECTED SOURCE</span><b>{}</b></header><div class="source-inspector-grid">"#,
+            r#"<aside class="source-inspector" aria-label="Selected source inspector"><div class="source-inspector-line" aria-hidden="true"></div><header><span>SELECTED SOURCE</span><b><a href="/sources/{}-{}">{}</a></b></header><div class="source-inspector-grid">"#,
+            self.id(),
+            crate::catalog::slug(self.name()),
             esc(self.name())
         );
         let lo = self.rows.iter().filter_map(|r| r.year()).min();
@@ -561,12 +563,7 @@ pub fn publish(b: &Bundle, parallels: &str) -> Result<()> {
         r.families.iter().map(|f| f.records).sum::<usize>() == total,
         "source with missing or duplicate id"
     );
-    let page = terminal(
-        "source",
-        "AusFigures source register",
-        &r.desktop(total, parallels)?,
-        &r.mobile()?,
-    )?;
+    let page = terminal("source", &r.desktop(total, parallels)?, &r.mobile()?)?;
     b.primary("/source", "Source Register", &page)?;
     b.page(
         "/about",

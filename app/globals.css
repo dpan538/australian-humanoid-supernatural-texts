@@ -12902,7 +12902,7 @@ body {
   font-size: 9px;
 }
 
-.figure-dictionary-profile-identity h1 {
+.figure-dictionary-profile-identity :is(h1,.display-title) {
   margin: 6px 0 0;
   overflow-wrap: anywhere;
   color: var(--terminal-ink-strong);
@@ -14027,7 +14027,7 @@ body {
 
 .figure-dictionary-record-total strong,
 .figure-dictionary-header-status b,
-.figure-dictionary-profile-identity h1,
+.figure-dictionary-profile-identity :is(h1,.display-title),
 .figure-dictionary-kpi-grid strong {
   color: var(--terminal-ink-strong);
 }
@@ -15920,7 +15920,7 @@ body {
   text-transform: uppercase;
 }
 
-.publication-hero h1 {
+.publication-hero :is(h1,.display-title) {
   max-width: 28ch;
   margin: 0;
   color: var(--ink-strong);
@@ -16289,7 +16289,7 @@ body {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
-:root[data-theme="light"] .publication-hero h1,
+:root[data-theme="light"] .publication-hero :is(h1,.display-title),
 :root[data-theme="light"] .record-list-heading strong,
 :root[data-theme="light"] .publication-collection-grid strong,
 :root[data-theme="light"] .publication-definition-list dd {
@@ -16401,7 +16401,7 @@ body {
     gap: 7px;
   }
 
-  .publication-hero h1 {
+  .publication-hero :is(h1,.display-title) {
     max-width: 100%;
     font-size: clamp(1.72rem, 10vw, 2.6rem);
   }
@@ -17049,7 +17049,7 @@ body {
 :root[data-theme="light"] :where(
   .figure-dictionary-detail-header h1,
   .figure-dictionary-profile-header h1,
-  .publication-hero h1,
+  .publication-hero :is(h1,.display-title),
   .about-title
 ) {
   font-family: var(--light-font-display);
@@ -17706,7 +17706,7 @@ body {
   background: var(--light-paper);
 }
 
-:root[data-theme="light"] .publication-hero h1,
+:root[data-theme="light"] .publication-hero :is(h1,.display-title),
 :root[data-theme="light"] .record-list-heading strong,
 :root[data-theme="light"] .publication-collection-grid strong,
 :root[data-theme="light"] .publication-definition-list dd,
@@ -19575,7 +19575,7 @@ body {
   content: "> ";
 }
 
-:root:not([data-theme="light"]) .publication-hero h1 {
+:root:not([data-theme="light"]) .publication-hero :is(h1,.display-title) {
   max-width: none;
   font-family: var(--font-terminal-display), var(--font-ui-mono);
   font-size: clamp(2.5rem, 4.8vw, 4.6rem);

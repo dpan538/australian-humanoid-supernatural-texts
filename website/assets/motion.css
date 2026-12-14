@@ -1,6 +1,6 @@
 /* Both layouts share a release. Match the existing 720px switch. */
-@media(max-width:720px){main.desktop-shell{display:none!important}}
-@media(min-width:721px){main.mobile-archive-shell{display:none!important}}
+@media(max-width:720px){.desktop-shell{display:none!important}}
+@media(min-width:721px){.mobile-archive-shell{display:none!important}}
 [hidden]{display:none!important}
 /* Shared timeline. The native range owns all pointer and keyboard input.
    The visual handle moves smoothly between the integer calendar stops. */

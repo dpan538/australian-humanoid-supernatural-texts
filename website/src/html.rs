@@ -5,7 +5,7 @@ use serde_json::{Value as V, json};
 use std::fmt::Write;
 pub const ORIGIN: &str = "https://ausfigures.com";
 pub const DESCRIPTION: &str = "Source-grounded public-text archive of Australian supernatural humanoid narratives, encounters, apparitions, legends, and retellings.";
-pub const STATIC_PATHS: [&str; 8] = [
+pub const STATIC_PATHS: [&str; 12] = [
     "/",
     "/dashboard",
     "/density",
@@ -14,6 +14,10 @@ pub const STATIC_PATHS: [&str; 8] = [
     "/figures",
     "/data",
     "/cite",
+    "/sources",
+    "/terms",
+    "/contact",
+    "/privacy",
 ];
 pub const FEATURED: [&str; 4] = [
     "/figures/yowie",
@@ -81,6 +85,7 @@ struct Page<'a> {
     description: &'a str,
     route: &'a str,
     index: bool,
+    split_view: bool,
     body: &'a str,
     structured: String,
     theme: &'a str,
@@ -118,6 +123,7 @@ pub fn page(c: &Catalog, path: &str, title: &str, description: &str, body: &str)
         index,
         route,
         theme: include_str!("../assets/theme.js"),
+        split_view: body.contains("mobile-archive-shell"),
         structured: js_value(&json!({"@context":"https://schema.org","@graph":graph})),
     }
     .render()?)
@@ -143,7 +149,7 @@ pub fn dock(route: &str) -> &'static str {
         _ => include_str!("../templates/dock-records.html"),
     }
 }
-pub fn terminal(route: &str, heading: &str, desktop: &str, mobile: &str) -> Result<String> {
+pub fn terminal(route: &str, desktop: &str, mobile: &str) -> Result<String> {
     let mut out = String::with_capacity(desktop.len() + mobile.len() + 4500);
     let toolbar = Toolbar {
         route: &route.to_uppercase(),
@@ -151,10 +157,9 @@ pub fn terminal(route: &str, heading: &str, desktop: &str, mobile: &str) -> Resu
     .render()?;
     let nav = navigation(route);
     let dock = dock(route);
-    let h = esc(heading);
     write!(
         out,
-        r#"<main class="terminal-shell mobile-archive-shell mobile-view-{route}"><h1 class="visually-hidden">{h}</h1><div class="noise-layer" aria-hidden="true"></div>{toolbar}<section aria-label="AusFigures {route} mobile view" class="mobile-archive-page">{mobile}</section>{nav}</main><main class="terminal-shell desktop-shell"><h1 class="visually-hidden">{h}</h1><div class="noise-layer" aria-hidden="true"></div><div class="terminal-stage"><section aria-label="{route} data view" class="view-area view-area-{route}">{desktop}</section>{dock}</div></main>"#
+        r#"<div class="terminal-shell mobile-archive-shell mobile-view-{route}"><div class="noise-layer" aria-hidden="true"></div>{toolbar}<section aria-label="AusFigures {route} mobile view" class="mobile-archive-page">{mobile}</section>{nav}</div><div class="terminal-shell desktop-shell"><div class="noise-layer" aria-hidden="true"></div><div class="terminal-stage"><section aria-label="{route} data view" class="view-area view-area-{route}">{desktop}</section>{dock}</div></div>"#
     )?;
     Ok(out)
 }

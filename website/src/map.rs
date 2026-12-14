@@ -400,7 +400,7 @@ pub fn render(c: &Catalog) -> Result<String> {
         peak_label: peak.first(&["short_label", "label"], "").to_owned(),
     }
     .render()?;
-    terminal("map", "AusFigures public map", &desktop, &mobile)
+    terminal("map", &desktop, &mobile)
 }
 #[cfg(test)]
 mod tests {

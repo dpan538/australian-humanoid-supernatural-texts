@@ -39,5 +39,5 @@
 {% endif %}
 <script type="module" src="/assets/site.js"></script>
 </head>
-<body data-route="{{ route }}">{{ body|safe }}</body>
+<body data-route="{{ route }}"><main>{% if split_view %}<h1 class="visually-hidden">{{ title }}</h1>{% endif %}{{ body|safe }}</main></body>
 </html>

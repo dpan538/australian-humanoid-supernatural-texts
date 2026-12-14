@@ -269,7 +269,6 @@ pub fn publish(b: &Bundle) -> Result<()> {
                     );
                     let body = terminal(
                         "dashboard",
-                        "AusFigures research dashboard",
                         &layout,
                         &format!("{}{}", mobile(c, &scope)?, b.studies.topics),
                     )?;

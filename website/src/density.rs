@@ -517,7 +517,7 @@ pub fn render(c: &Catalog, studies: &Studies) -> Result<String> {
         cards,
     }
     .render()?;
-    let mut body = terminal("density", "AusFigures density explorer", &desktop, &mobile)?;
+    let mut body = terminal("density", &desktop, &mobile)?;
     body.push_str(concat!(
         "<script>",
         include_str!("../templates/density-reader.js"),
