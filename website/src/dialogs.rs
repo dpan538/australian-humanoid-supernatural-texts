@@ -1,5 +1,5 @@
 use crate::{
-    catalog::{FAMILY_STYLE, NAMES, family, profile, tone},
+    catalog::{FAMILY_STYLE, NAMES, family, human, profile, tone},
     data::Fields,
     density::{breakdown, truncate},
     html::*,
@@ -27,13 +27,13 @@ struct RecordModal<'a> {
     kind: String,
     location: String,
     source: String,
-    publicness: &'a str,
-    status: &'a str,
+    publicness: String,
+    status: String,
     year: String,
     title: String,
     body: String,
     date: &'a str,
-    genre: &'a str,
+    genre: String,
     url: &'a str,
 }
 #[derive(Template)]
@@ -217,8 +217,10 @@ pub fn publish(b: &Bundle) -> Result<()> {
                     r.first(&["source_name", "publication"], "public source"),
                     36,
                 ),
-                publicness: r.first(&["publicness_code", "publicness_level"], "public review"),
-                status: r.first(&["relevance_code"], "needs_review"),
+                publicness: human(
+                    r.first(&["publicness_code", "publicness_level"], "public review"),
+                ),
+                status: human(r.first(&["relevance_code"], "needs_review")),
                 year: r
                     .year()
                     .map(|n| n.to_string())
@@ -234,7 +236,7 @@ pub fn publish(b: &Bundle) -> Result<()> {
                     &["date_published"],
                     r["provenance"].first(&["date_text"], "date unknown"),
                 ),
-                genre: r.first(&["genre", "source_voice"], "source voice pending"),
+                genre: human(r.first(&["genre", "source_voice"], "source voice pending")),
                 url: r.s("url"),
             };
             b.fragment(&format!("/parts/records/{}", r.id()), &modal.render()?)?;

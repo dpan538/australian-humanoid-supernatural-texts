@@ -15,4 +15,4 @@
 <section class="record-card-title-block">
 <div class="record-card-year">{{ year }}</div><h2 id="record-card-title-{{ id }}">{{ title }}</h2></section>
 <section class="record-card-body"><span class="record-card-body-mark">RECORD NOTE</span><p>{{ body }}</p>
-<footer><span>{{ date }}</span><span>{{ genre }}</span><a href="{{ url }}" rel="noreferrer" target="_blank">OPEN SOURCE</a></footer></section></article></div></div>
+<footer><span>{{ date }}</span><span>{{ genre }}</span><a href="/records/{{ id }}">FULL RECORD</a>{% if !url.is_empty() %}<a href="{{ url }}" rel="noreferrer" target="_blank">OPEN SOURCE</a>{% endif %}</footer></section></article></div></div>

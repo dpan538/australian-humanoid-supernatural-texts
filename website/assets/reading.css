@@ -13,7 +13,7 @@
 :root:not([data-theme=light]) :is(.about-subtitle,.about-hero-copy .about-subtitle,.tiny-label,.readout-number,
  .source-section-kicker,.figure-dictionary-profile-route span,.figure-dictionary-editorial-summary>span){color:var(--read-accent)!important}
 :root:not([data-theme=light]) :is(.map-source-block,.map-terrain-key,.map-health-note small,.map-health-note em,.readout-block small,
- .dashboard-view .module-heading small,.track-list-header small,.density-header p,.density-chart-legend,.record-card-body p,
+ .dashboard-view .module-heading small,.track-list-header small,.density-header p,.density-chart-legend,
  .figure-dictionary-profile-identity p,.figure-dictionary-editorial-summary p,.figure-dictionary-kpi-grid small,
  .about-research-board p,.about-hero-copy p,.source-inspector-grid i,.source-display-note,.source-type-cell small,
  .publication-hero p,.publication-caveat,.publication-excerpt,.record-list-meta,.publication-breadcrumbs){color:var(--read-muted);opacity:1}
@@ -198,3 +198,65 @@
  & .record-list-heading strong{text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
 }
 :root[data-theme] .publication-record-list a:focus-visible{outline:2px solid var(--read-ink);outline-offset:-3px}
+
+/* The map and density readers share the same record card. */
+:root:not([data-theme=light]) .record-overlay .record-card{
+ --record-postcard-paper:#171d1d;--record-postcard-ink:#f6faf8;
+ --record-card-line:#45605a;--record-postcard-teal:#154b43;
+ border:1px solid var(--record-card-line);color-scheme:dark;
+}
+:root:not([data-theme=light]) .record-overlay .record-card-body p{color:#e4ece9;opacity:1}
+:root:not([data-theme=light]) .record-overlay .record-card-body footer{background:#202d2b;color:#d4e4df}
+:root:not([data-theme=light]) .record-overlay .record-card-body :is(.record-card-body-mark,a){color:#84e6c6}
+:root:not([data-theme=light]) .record-overlay .record-card-body a:is(:hover,:focus-visible){color:white;text-decoration:underline}
+:root .record-overlay .record-card-grid b{word-break:normal;overflow-wrap:normal;hyphens:auto;line-height:1.35}
+@media(max-width:900px){
+ :root .record-overlay .record-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+}
+
+/* Archive navigation, scoped to generated reading pages. */
+:root .publication-footer,:root .publication-footer nav{flex-wrap:wrap;row-gap:12px}
+:root .publication-shell .publication-footer nav a{padding-block:6px}
+:root .support-page :is(.publication-light-guide,.publication-stats:empty){display:none}
+:root .support-page .publication-section p{max-width:74ch;line-height:1.6;margin-block:1em}
+.source-directory,.archive-matches{padding:0;list-style:none;margin:1.25rem 0}
+.source-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 2em}
+:root .publication-shell :is(.archive-matches,.source-directory) li{min-width:0;border-bottom:1px solid var(--read-line)}
+:root .publication-shell :is(.archive-matches,.source-directory) a{display:grid;gap:.45em;padding:1em .3em;text-decoration:none;overflow-wrap:anywhere;color:var(--read-ink)}
+:root .publication-shell :is(.archive-matches,.source-directory) span{color:var(--read-muted);font-size:.9em;line-height:1.4}
+:root .publication-shell :is(.archive-matches,.source-directory) a:is(:hover,:focus-visible){background:var(--read-tint)}
+:root .publication-shell :is(.archive-matches,.source-directory) a:is(:hover,:focus-visible) strong{color:var(--read-accent);text-decoration:underline}
+.archive-search{display:flex;gap:.4em;margin:1em 0;max-width:54rem}
+.archive-search input,.archive-search button{font:inherit;color:var(--read-ink);padding:.75em;border:1px solid var(--read-line);background:var(--read-panel)}
+.archive-search input{flex:1;min-width:0}
+.archive-search button{background:var(--read-accent);color:var(--read-panel);cursor:pointer}
+.archive-search :focus-visible{outline:2px solid var(--read-accent);outline-offset:2px}
+
+
+.source-inspector header b a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.source-inspector header b a:hover{color:var(--read-accent)}
+.mobile-search-panel .search-all{font-size:13px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.record-card .map-overlap{display:flex;align-items:center;gap:12px;padding:10px 4%;font-size:14px;color:var(--record-postcard-ink);border-bottom:1px solid var(--record-card-line)}
+.map-overlap .point-switch{flex:1;min-width:0;border:1px solid var(--record-card-line);background:var(--record-postcard-paper);color:inherit;font:inherit;padding:8px;cursor:pointer}
+
+
+:root .record-overlay .record-card-grid div{padding:10px 12px;min-width:0}
+:root .record-overlay .record-card-grid span{display:block;margin-bottom:4px}
+:root .record-overlay .record-card-body footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px 16px}
+:root .record-overlay .record-card-body footer::before{grid-column:1/-1}
+:root .record-overlay .record-card-body footer a:first-of-type{margin:0}
+:root .record-overlay .record-card-body footer a{align-self:end}
+:root .record-overlay .record-card-body footer span{overflow-wrap:anywhere}
+:root .score-check{border-top:1px solid var(--read-line);padding-top:.6em;margin-top:.85em;color:var(--read-muted);font:inherit;font-size:14px}
+:root .score-check summary{cursor:pointer;color:var(--read-accent);padding:.5em 0}
+:root .score-check p{font:inherit;line-height:1.55;margin:.4em 0}
+:root #title-sensitivity{padding-bottom:1em}
+:root #title-sensitivity>p{max-width:85ch;line-height:1.55}
+.title-audit{display:flex;align-items:center;gap:clamp(16px,3vw,48px);flex-wrap:wrap;margin:1.2em 14px}
+.title-audit strong{font-size:clamp(42px,5vw,68px);letter-spacing:-.05em;line-height:1;color:var(--read-accent)}
+:root .title-audit p{flex:1 1 32ch;max-width:64ch;line-height:1.5;margin:0}
+:root .publication-shell .archive-inventory div{grid-template-columns:1fr max-content;gap:12px;align-items:baseline}
+:root .archive-inventory dd{text-align:right;font-variant-numeric:tabular-nums}
+:root .support-page .archive-search,:root .support-page .archive-matches,:root .support-page .publication-section h3,.source-directory{margin-inline:14px}
+:root .publication-section:has(.source-directory)>.publication-link-row,:root .support-page .publication-link-row,:root #title-sensitivity .publication-link-row{margin:12px 14px;align-items:center}
+:root .record-overlay .record-card-grid div{align-content:start}
