@@ -54,7 +54,13 @@ try{
  await toggle('light');
  for(const [width,height] of [[768,810],[1280,720],[1440,900],[1680,962]]){
   await p.setViewportSize({width,height});
-  await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+  // Force the new viewport's type selection before awaiting the font set.
+  await q('.atlas-heading').evaluate(async el=>{
+   const style=getComputedStyle(el);
+   await document.fonts.load(style.fontWeight+' '+style.fontSize+' '+style.fontFamily,el.textContent);
+   await document.fonts.ready;
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  });
   assert(await q('.atlas-heading').evaluate(el=>{
    const r=document.createRange();r.selectNodeContents(el);
    const a=r.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();
