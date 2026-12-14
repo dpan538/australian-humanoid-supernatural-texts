@@ -16,6 +16,7 @@ use std::{
     sync::LazyLock,
 };
 
+mod directory;
 const PER_PAGE: usize = 100;
 const PREVIEW: usize = 60;
 pub const ARROW: &str = r#"<svg aria-hidden="true" class="mobile-link-arrow" focusable="false" viewBox="0 0 24 24"><path d="M8 16 16 8"></path><path d="M9 8h7v7"></path></svg>"#;
@@ -38,7 +39,7 @@ struct Frame<'a> {
 #[derive(Template)]
 #[template(path = "publication-data.html")]
 struct Inventory {
-    inventory: [usize; 9],
+    inventory: [usize; 10],
 }
 
 pub fn definition(list: &[(&str, String)]) -> String {
@@ -385,6 +386,8 @@ struct Mobile<'a> {
     date_basis: &'a str,
     source_date: &'a str,
     locator: &'a str,
+    original_title: &'a str,
+    correction: &'a str,
     rights: &'a str,
     coordinates: &'a str,
 }
@@ -477,6 +480,8 @@ fn one_record(b: &Bundle, r: &V, related: &[&V], fig: &V) -> Result<()> {
         date_basis: province.s("date_role"),
         source_date: province.s("date_text"),
         locator: province.s("source_locator"),
+        original_title: r.s("original_title"),
+        correction: province.s("correction"),
         rights: province.s("rights"),
         coordinates: province.s("coordinate_evidence"),
     }
@@ -513,7 +518,9 @@ fn one_record(b: &Bundle, r: &V, related: &[&V], fig: &V) -> Result<()> {
                 human(date_role)
             },
         ),
+        ("Original programme title", r.s("original_title").into()),
         ("Source locator", province.s("source_locator").into()),
+        ("Editorial correction", province.s("correction").into()),
         ("Rights and access", province.s("rights").into()),
         (
             "Figure description",
@@ -579,11 +586,8 @@ fn one_record(b: &Bundle, r: &V, related: &[&V], fig: &V) -> Result<()> {
         &[("/records", "Records"), (&path, &format!("#{id}"))],
         ("PUBLIC-TEXT RECORD", title, &desc),
         &[
-            ("Record ID", number(id)),
-            (
-                "Year",
-                r.year().map(number).unwrap_or_else(|| "Undated".into()),
-            ),
+            ("Record ID", id.to_string()),
+            ("Year", year(r)),
             ("Source", source.into()),
             ("Index status", "Archive detail (not indexed)".into()),
         ],
@@ -640,6 +644,8 @@ pub fn citation(date: &str) -> String {
 pub fn publish(b: &Bundle) -> Result<()> {
     let c = b.catalog;
     let related = Related::from(c);
+    directory::publish(b)?;
+    directory::support(b)?;
     let reviewed = c.index.len();
     let pages = c.d.records.iter().filter(|r| r.page()).count();
     let date = &c.d.generated_at[..10];
@@ -654,6 +660,7 @@ pub fn publish(b: &Bundle) -> Result<()> {
         related.sources.len(),
         c.places.len(),
         c.periods.len(),
+        c.sources.len(),
     ];
     index(
         b,
@@ -664,7 +671,11 @@ pub fn publish(b: &Bundle) -> Result<()> {
             ("Public reviewed records", number(reviewed)),
             ("Review-only record pages", number(pages - reviewed)),
         ],
-        &Inventory { inventory }.render()?,
+        &format!(
+            "{}{}",
+            b.studies.sensitivity,
+            Inventory { inventory }.render()?
+        ),
     )?;
     index(
         b,

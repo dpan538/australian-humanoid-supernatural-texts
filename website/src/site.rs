@@ -169,13 +169,21 @@ pub fn publish(dir: &Path, data: &Data) -> Result<()> {
     db.execute_batch("PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-4096;")?;
     let tx = db.transaction()?;
     tx.execute_batch("CREATE TABLE pages(path TEXT PRIMARY KEY,mime TEXT,etag TEXT,body BLOB) WITHOUT ROWID;
+      CREATE TABLE source_paths(id INTEGER PRIMARY KEY,path TEXT UNIQUE NOT NULL,name TEXT NOT NULL,term TEXT NOT NULL);
       CREATE TABLE record_paths(id INTEGER PRIMARY KEY,path TEXT UNIQUE NOT NULL);
+      CREATE TABLE merged_records(id INTEGER PRIMARY KEY,canonical INTEGER NOT NULL);
       CREATE TABLE records(id INTEGER PRIMARY KEY,year INTEGER,source INTEGER,region TEXT,kind TEXT,period TEXT,figure TEXT,mapped INTEGER,info TEXT);
       CREATE VIRTUAL TABLE search USING fts5(title,label,source,location,snippet,tokenize='unicode61 remove_diacritics 2');")?;
     for r in data.records.iter().filter(|r| r.page()) {
         let path = record_url(r);
         tx.prepare_cached("INSERT INTO record_paths VALUES(?,?)")?
             .execute(params![r.id(), path])?;
+        if r.n("merged_id") > 0 {
+            tx.execute(
+                "INSERT INTO merged_records VALUES(?,?)",
+                params![r.n("merged_id"), r.id()],
+            )?;
+        }
         if !r.indexable() {
             continue;
         }

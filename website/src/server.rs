@@ -29,6 +29,10 @@ use tower_http::{
     services::{ServeDir, ServeFile},
 };
 
+#[path = "search_page.rs"]
+mod search_page;
+use search_page::search_page;
+
 struct Store {
     // Keep the entire bundle alive across releases, including static files.
     _lease: fs::File,
@@ -57,20 +61,29 @@ struct Filter {
     page: usize,
 }
 async fn search(State(st): State<Shared>, Query(f): Query<Filter>) -> ApiResult {
+    let rows = records(st, f).await?;
+    Ok(Json(json!({"more":rows.len()>50,"results":&rows[..rows.len().min(50)]})).into_response())
+}
+async fn records(st: Shared, f: Filter) -> std::result::Result<Vec<V>, StatusCode> {
     if f.q.len() > 256 || f.page > 1000 {
         return Err(StatusCode::BAD_REQUEST);
     }
+    let record_id =
+        f.q.trim()
+            .strip_prefix('#')
+            .and_then(|n| n.parse::<i64>().ok());
     let q = normal(&f.q)
         .split_whitespace()
         .take(12)
         .map(|word| format!("\"{word}\"*"))
         .collect::<Vec<_>>()
         .join(" AND ");
-    let rows = tokio::task::spawn_blocking(move || -> Result<Vec<V>> {
+    tokio::task::spawn_blocking(move || -> Result<Vec<V>> {
         let conn = st.db.lock().map_err(|_| anyhow::anyhow!("index lock"))?;
         let mut stmt = conn.prepare_cached(
             "SELECT info FROM records WHERE
-          (?1='' OR id IN (SELECT rowid FROM search WHERE search MATCH ?1))
+          ((?10 IS NOT NULL AND id=COALESCE((SELECT canonical FROM merged_records WHERE id=?10),?10))
+           OR (?10 IS NULL AND (?1='' OR id IN (SELECT rowid FROM search WHERE search MATCH ?1))))
           AND (?2 IS NULL OR source=?2) AND (?3 IS NULL OR region=?3) AND (?4 IS NULL OR kind=?4)
           AND (?5 IS NULL OR period=?5) AND (?6 IS NULL OR year=?6) AND (?7 IS NULL OR figure=?7)
           AND (?8 IS NULL OR mapped=?8) ORDER BY year DESC,id DESC LIMIT 51 OFFSET ?9",
@@ -85,7 +98,8 @@ async fn search(State(st): State<Shared>, Query(f): Query<Filter>) -> ApiResult 
                 f.year,
                 f.figure,
                 f.mapped,
-                f.page.saturating_sub(1) * 50
+                f.page.saturating_sub(1) * 50,
+                record_id
             ],
             |r| r.get::<_, String>(0),
         )?;
@@ -97,8 +111,7 @@ async fn search(State(st): State<Shared>, Query(f): Query<Filter>) -> ApiResult 
     })
     .await
     .map_err(internal)?
-    .map_err(internal)?;
-    Ok(Json(json!({"more":rows.len()>50,"results":&rows[..rows.len().min(50)]})).into_response())
+    .map_err(internal)
 }
 async fn dictionary(State(st): State<Shared>, Query(f): Query<Filter>) -> ApiResult {
     let initial = f.figure.unwrap_or_default();
@@ -144,7 +157,6 @@ async fn suggestions(State(st): State<Shared>, Query(f): Query<Filter>, uri: Uri
 fn alias(path: &str) -> Option<String> {
     let s = match path {
         "/map" => "/",
-        "/sources" => "/source",
         "/topics/yowie-records" => "/figures/yowie",
         "/topics/bunyip-public-texts" => "/figures/bunyip",
         "/topics/australian-ghosts-apparitions" | "/labels/ghosts" | "/labels/apparition" => {
@@ -153,7 +165,6 @@ fn alias(path: &str) -> Option<String> {
         "/topics/spirit-person-narratives" | "/labels/spirits" => "/figures/spirit",
         "/labels" | "/topics" => "/figures",
         _ if path.starts_with("/topics/") => "/figures",
-        _ if path.starts_with("/sources/") => "/source",
         _ if path.starts_with("/labels/") => {
             return Some(path.replacen("/labels/", "/figures/", 1));
         }
@@ -204,11 +215,31 @@ async fn show(State(st): State<Shared>, h: HeaderMap, u: Uri) -> ApiResult {
     let key = path;
     let data = {
         let conn = st.db.lock().map_err(internal)?;
+        if let Some(slug) = key
+            .strip_prefix("/source/")
+            .or_else(|| key.strip_prefix("/sources/"))
+            .filter(|s| !s.contains('/'))
+        {
+            let path = format!("/sources/{slug}");
+            let dest = conn
+                .query_row(
+                    "SELECT path FROM source_paths WHERE path=?1 OR id=?2",
+                    params![path, slug.parse::<i64>().ok()],
+                    |row| row.get::<_, String>(0),
+                )
+                .optional()
+                .map_err(internal)?;
+            if let Some(dest) = dest
+                && dest != key
+            {
+                return Ok(redirect(&dest));
+            }
+        }
         if let Some(slug) = key.strip_prefix("/records/").filter(|s| !s.contains('/'))
             && let Ok(id) = slug.split('-').next().unwrap_or_default().parse::<i64>()
         {
             let dest = conn
-                .query_row("SELECT path FROM record_paths WHERE id=?1", [id], |row| {
+                .query_row("SELECT path FROM record_paths WHERE id=COALESCE((SELECT canonical FROM merged_records WHERE id=?1),?1)", [id], |row| {
                     row.get::<_, String>(0)
                 })
                 .optional()
@@ -220,33 +251,35 @@ async fn show(State(st): State<Shared>, h: HeaderMap, u: Uri) -> ApiResult {
             }
         }
         conn.query_row(
-            "SELECT mime,etag,body FROM pages WHERE path=?1",
+            "SELECT mime,etag,body,path FROM pages WHERE path IN (?1,'/404') ORDER BY path=?1 DESC LIMIT 1",
             [key],
             |row| {
                 Ok((
                     row.get::<_, String>(0)?,
                     row.get::<_, String>(1)?,
-                    row.get::<_, Vec<u8>>(2)?,
+                    row.get::<_, Vec<u8>>(2)?,row.get::<_,String>(3)?,
                 ))
             },
         )
         .optional()
         .map_err(internal)?
     };
-    let Some((mime, etag, bytes)) = data else {
-        return Ok((StatusCode::NOT_FOUND,axum::response::Html(r#"<!doctype html><html lang="en-AU" data-theme="dark"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Not found | AusFigures</title><link rel="stylesheet" href="/assets/site.css"><main class="terminal-shell"><h1>Record not found</h1><a href="/">Map</a> · <a href="/figures">Figures</a></main></html>"#)).into_response());
-    };
+    let (mime, etag, bytes, actual) = data.ok_or(StatusCode::INTERNAL_SERVER_ERROR)?;
+    if actual == "/search" {
+        return search_page(st, u, bytes).await;
+    }
     let mut res = Response::builder()
         .header(CONTENT_TYPE, mime)
         .header(ETAG, &etag)
         .header(VARY, "Accept-Encoding")
         .header(CACHE_CONTROL, "public, max-age=0, must-revalidate");
-    if h.get_all(IF_NONE_MATCH)
-        .iter()
-        .filter_map(|v| v.to_str().ok())
-        .flat_map(|v| v.split(','))
-        .map(str::trim)
-        .any(|tag| tag == "*" || tag.trim_start_matches("W/") == etag.trim_start_matches("W/"))
+    if actual != "/404"
+        && h.get_all(IF_NONE_MATCH)
+            .iter()
+            .filter_map(|v| v.to_str().ok())
+            .flat_map(|v| v.split(','))
+            .map(str::trim)
+            .any(|tag| tag == "*" || tag.trim_start_matches("W/") == etag.trim_start_matches("W/"))
     {
         return res
             .status(StatusCode::NOT_MODIFIED)
@@ -263,6 +296,9 @@ async fn show(State(st): State<Shared>, h: HeaderMap, u: Uri) -> ApiResult {
             .map_err(internal)?;
         decoded
     };
+    if actual == "/404" {
+        res = res.status(StatusCode::NOT_FOUND);
+    }
     res.body(Body::from(bytes)).map_err(internal)
 }
 

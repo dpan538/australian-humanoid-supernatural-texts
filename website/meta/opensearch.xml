@@ -6,8 +6,8 @@
   <OutputEncoding>UTF-8</OutputEncoding>
   <Image width="16" height="16" type="image/x-icon">https://ausfigures.com/favicon.ico</Image>
   <Image width="192" height="192" type="image/png">https://ausfigures.com/icon-192.png</Image>
-  <Url type="text/html" template="https://ausfigures.com/figures?q={searchTerms}" />
+  <Url type="text/html" template="https://ausfigures.com/search?q={searchTerms}" />
   <Url type="application/x-suggestions+json" template="https://ausfigures.com/search-suggestions?q={searchTerms}" />
   <Url type="application/opensearchdescription+xml" rel="self" template="https://ausfigures.com/opensearch.xml" />
-  <SearchForm>https://ausfigures.com/figures</SearchForm>
+  <SearchForm>https://ausfigures.com/search</SearchForm>
 </OpenSearchDescription>
