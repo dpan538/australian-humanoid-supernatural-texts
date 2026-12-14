@@ -354,8 +354,10 @@ export function start({one,all,animate,mobile,reduced,resuming,fragment}){
  window.addEventListener('resize',clearHint);
  root.addEventListener('focusout',clearHint);root.addEventListener('pointerleave',clearHint);
  let previousScroll=0;
+ let requestedMode=mode,requestedBand=band;
  function change(next,tab,scope,focus,restore=false){
   clearTimeout(timer);
+  requestedMode=tab;requestedBand=scope;
   const ticket=++job;
   const apply=()=>renderSelection(ticket,next,tab,scope,focus,restore);
   if(restore)apply();else timer=setTimeout(apply,110);
@@ -399,7 +401,7 @@ export function start({one,all,animate,mobile,reduced,resuming,fragment}){
    if(focus)one(focus,root)?.focus({preventScroll:true});
    if(!restore){if(changed)motion(left);if(changed||switchRight)motion(right)}
   }catch(e){
-   if(ticket===job)root.setAttribute('data-status','unavailable');
+   if(ticket===job){requestedMode=mode;requestedBand=band;root.setAttribute('data-status','unavailable')}
   }
  }
  explorer.addEventListener('click',e=>{
@@ -428,7 +430,7 @@ export function start({one,all,animate,mobile,reduced,resuming,fragment}){
   const node=fromNode(e);
   if(node)return lock(node);
   const period=e.target.closest('.diversity [data-period-key]')?.dataset.periodKey;
-  if(period)return change(layout,mode,period===band?'all':period,'[data-compare="'+period+'"]');
+  if(period)return change(layout,requestedMode,period===requestedBand?'all':period,'[data-compare="'+period+'"]');
   const b=e.target.closest('button');if(!b)return;
   const t=b.dataset;
   if(b.matches('.network-links')){
@@ -451,9 +453,9 @@ export function start({one,all,animate,mobile,reduced,resuming,fragment}){
   if(t.recordId)return;
   if(t.mode){
    const zone=b.closest('.output-switch')?'.output-switch':'.console-tabs';
-   return change(layout,t.mode,band,zone+' [data-mode="'+t.mode+'"]');
+   return change(layout,t.mode,requestedBand,zone+' [data-mode="'+t.mode+'"]');
   }
-  if(t.band)return change(layout,mode,t.band===band?'all':t.band,'[data-band="'+t.band+'"]');
+  if(t.band)return change(layout,requestedMode,t.band===requestedBand?'all':t.band,'[data-band="'+t.band+'"]');
   if(b.matches('.dashboard-expand-control')){
    const side=b.classList.contains('dashboard-expand-left')?'left':'right';
    const value=side+'-expanded';
@@ -484,6 +486,12 @@ export function start({one,all,animate,mobile,reduced,resuming,fragment}){
  window.addEventListener('hashchange',relationLink);
  if(location.hash==='#relations'&&!mobile.matches)saved[0]='left-expanded';
  if(location.hash==='#relations'&&mobile.matches)requestAnimationFrame(relationLink);
+ document.dispatchEvent(new Event('dashboard-ready'));
+ if(right.dataset.pendingMode||right.dataset.pendingBand){
+  saved[1]=right.dataset.pendingMode||mode;
+  saved[2]=right.dataset.pendingBand||band;
+  delete right.dataset.pendingMode;delete right.dataset.pendingBand;
+ }
  if(saved[0]!==layout||saved[1]!==mode||saved[2]!==band)change(...saved,null,resuming);
  else if(!resuming){motion(left);motion(right)}
 }

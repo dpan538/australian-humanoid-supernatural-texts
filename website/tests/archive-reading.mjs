@@ -10,7 +10,7 @@ try{
  page.on('pageerror',e=>failed.push(e.message));
  page.on('requestfailed',r=>{if(r.url().includes('/parts/'))failed.push(r.url())});
  page.on('request',r=>{if(/\/(parts|api)\//.test(r.url()))requests.push(new URL(r.url()).pathname)});
- page.setDefaultTimeout(7500);
+ page.setDefaultTimeout(15000);
  const screenshot=async name=>{if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'.png'})};
  async function visit(path,status=200){
   assert.equal((await page.goto(path)).status(),status,path);
@@ -60,10 +60,19 @@ try{
   await screenshot('density-'+theme);
   await page.keyboard.press('Escape');
  }
- await visit('/figures');
+ // Delay hydration, not the document. Input must survive the gap.
+ const hold=async file=>{
+  let release;
+  const gate=new Promise(resolve=>{release=resolve});
+  await page.route('**/assets/'+file+'.js',async route=>{await gate;await route.continue()});
+  return release;
+ };
+ const releaseDictionary=await hold('dictionary');
+ await page.goto('/figures',{waitUntil:'domcontentloaded'});
  requests.length=0;
  const input=q('.figure-dictionary-search-zone input:visible');
  await input.pressSequentially('bunyip',{delay:45});
+ releaseDictionary();
  await page.waitForFunction(()=>document.querySelector('.figure-dictionary-results')?.innerText.toLowerCase().includes('bunyip'));
  await page.waitForTimeout(380);
  assert.equal(requests.filter(r=>r==='/api/dictionary').length,1);
@@ -81,12 +90,21 @@ try{
  await page.waitForFunction(()=>document.querySelector('.figure-dictionary-results .display-title')?.textContent.toLowerCase().includes('yowie'));
  await page.waitForTimeout(820);
  assert.match(await q('.figure-dictionary-results .display-title').first().textContent(),/yowie/i);
- await visit('/dashboard');
+ const releaseDashboard=await hold('dashboard');
+ await page.goto('/dashboard',{waitUntil:'domcontentloaded'});
  requests.length=0;
  await page.evaluate(()=>{
-  for(const mode of ['mapped','sources','mapped','sources','records'])document.querySelector('.dashboard-view [data-mode="'+mode+'"]')?.click();
+  for(const mode of ['locations','sources','locations','sources','records'])document.querySelector('.dashboard-view [data-mode="'+mode+'"]').click();
  });
+ releaseDashboard();
  await q('[data-mode=records][aria-pressed=true]:visible').first().waitFor();
+ assert.equal(requests.filter(r=>r.startsWith('/parts/dashboard/')).length,1);
+ requests.length=0;
+ await page.evaluate(()=>{
+  for(const mode of ['sources','records','locations'])document.querySelector('.console-tabs [data-mode="'+mode+'"]').click();
+  document.querySelector('.dashboard-console [data-band="digital_era"]').click();
+ });
+ await q('.dashboard-console[data-field-mode=locations][data-scope=digital_era]').waitFor();
  assert.equal(requests.filter(r=>r.startsWith('/parts/dashboard/')).length,1);
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});

@@ -86,5 +86,7 @@ export function start({one,all,animate,fragment}){
   one('.mobile-figures-summary-action',button).firstChild.textContent=open?'Show less':'Read full archive summary';
  });
  const q=new URL(location.href).searchParams.get('q');
- if(q){input.value=q;update()}
+ // Typing can precede this module on a slow connection.
+ if(!input.value&&q)input.value=q;
+ if(input.value)update();
 }

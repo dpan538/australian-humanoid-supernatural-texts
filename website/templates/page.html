@@ -37,6 +37,24 @@
 {% else if route == "figures" %}
 <link rel="modulepreload" href="/assets/dictionary.js">
 {% endif %}
+{% if route == "dashboard" %}
+<script>
+// Capture choices as soon as the server-rendered buttons can receive input.
+{
+ const remember=event=>{
+  const button=event.target.closest('.dashboard-console button');
+  if(!button)return;
+  const panel=button.closest('.dashboard-console');
+  const {mode,band,compare}=button.dataset;
+  if(mode)panel.dataset.pendingMode=mode;
+  const period=band||compare;
+  if(period)panel.dataset.pendingBand=panel.dataset.pendingBand===period?'all':period;
+ };
+ document.addEventListener('click',remember);
+ document.addEventListener('dashboard-ready',()=>document.removeEventListener('click',remember),{once:true});
+}
+</script>
+{% endif %}
 <script type="module" src="/assets/site.js"></script>
 </head>
 <body data-route="{{ route }}"><main>{% if split_view %}<h1 class="visually-hidden">{{ title }}</h1>{% endif %}{{ body|safe }}</main></body>
