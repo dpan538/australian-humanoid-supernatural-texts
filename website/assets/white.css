@@ -425,9 +425,6 @@
   border-top:1px solid var(--folio-rule)!important
  }
  :root[data-theme=light] .mobile-archive-shell .mobile-expand-card.is-open{border-top:2px solid var(--folio-blue)!important}
- :root[data-theme=light] .mobile-archive-shell .mobile-figures-intro dl{padding:12px 8px;gap:6px;background:var(--folio-blue)}
- :root[data-theme=light] .mobile-archive-shell .mobile-figures-intro dl :is(div,dt,dd){background:transparent!important;color:white!important;padding:0;border:0}
- :root[data-theme=light] .mobile-archive-shell .mobile-figures-intro dl div{min-height:48px}
  :root[data-theme=light] .mobile-archive-shell .mobile-figures-intro-heading strong{font-weight:500;color:var(--folio-sub)}
  :root[data-theme=light] .mobile-archive-shell .mobile-about-heading p,
  :root[data-theme=light] .mobile-archive-shell .mobile-figures-intro p,

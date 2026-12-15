@@ -168,7 +168,7 @@
 }
 
 @media(max-width:720px){
- :root .mobile-archive-shell :is(.mobile-density-view .density-header,.mobile-map-heading,.mobile-figures-intro-stats div,.mobile-record-hero dl>div){
+ :root .mobile-archive-shell :is(.mobile-density-view .density-header,.mobile-map-heading,.mobile-record-hero dl>div){
   background:var(--tile)!important;border:1px solid var(--hair)!important;color:var(--copy)!important
  }
  :root .mobile-archive-shell :is(.mobile-density-view .density-header,.mobile-figures-intro,.mobile-record-hero,.mobile-map-heading,.mobile-record-summary,.mobile-figures-summary-toggle) :is(p,b,span,small,dt,dd,strong){
@@ -183,7 +183,29 @@
  :root .mobile-archive-shell .mobile-annual-face-front .density-peak-dot{fill:var(--warm);stroke:var(--copy)}
  :root .mobile-archive-shell .mobile-annual-face-front .mobile-annual-axis *{color:var(--copy)}
  :root .phone-fields .mobile-pairs .network-links{color:var(--key);background:none;border:1px solid var(--key);padding:10px}
- :root .mobile-archive-shell .mobile-figures-intro-stats div{border-radius:10px}
+ /* One strip, with a wider first column for a full year range. */
+ .mobile-figures-intro dl.mobile-figures-intro-stats{
+  --stat-ink:var(--copy);--stat-value:var(--link);
+  display:flex;flex-wrap:wrap;gap:0;row-gap:12px;padding:14px 0;
+  background:var(--tile);border-radius:10px
+ }
+ :root[data-theme=light] .mobile-figures-intro dl.mobile-figures-intro-stats{
+  --stat-ink:white;--stat-value:white;background:var(--folio-blue);border-radius:0
+ }
+ .mobile-figures-intro .mobile-figures-intro-stats>div:nth-child(n){
+  flex:1 0 max-content;min-height:0;align-content:center;gap:6px;
+  background:none;border-radius:0;padding:0 clamp(8px,3vw,16px)
+ }
+ .mobile-figures-intro .mobile-figures-intro-stats>div+div{
+  border-inline-start:1px solid color-mix(in srgb,var(--stat-ink) 32%,transparent)
+ }
+ :root .mobile-archive-shell .mobile-figures-intro .mobile-figures-intro-stats dt{
+  color:var(--stat-ink)!important;font-size:.6875rem;line-height:1.2;letter-spacing:.045em;font-weight:600
+ }
+ :root .mobile-archive-shell .mobile-figures-intro .mobile-figures-intro-stats dd{
+  color:var(--stat-value)!important;font-size:clamp(.94rem,4.4vw,1.2rem);line-height:1.15;
+  white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.02em
+ }
  :root .phone-fields .mobile-pairs .path-view svg{min-width:720px}
 }
 

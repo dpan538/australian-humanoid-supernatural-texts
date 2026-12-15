@@ -23,16 +23,27 @@ try {
   assert(rect.width>=40&&rect.height>=40,JSON.stringify(rect));
  }
  const noOverflow=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.url());
+ async function checkStats(){
+  const cells=await q('.mobile-figures-intro-stats>div').evaluateAll(nodes=>nodes.map(el=>{
+   const box=el.getBoundingClientRect(),value=el.querySelector('dd');
+   return [box.top,value.getBoundingClientRect().left-box.left,
+     value.scrollWidth-value.clientWidth,getComputedStyle(el).borderTopWidth];
+  }));
+  assert.equal(cells.length,3);
+  assert(cells.every(([y,inset,overflow,border])=>y===cells[0][0]&&inset>=8&&overflow<=1&&border==='0px'),JSON.stringify(cells));
+ }
  const record='/records/3831-medicine-man-in-native-tribes-of-the-northern-territory-of-australia';
  for(const width of [320,390,430,720]) {
   await p.setViewportSize({width,height:844});
-  for(const path of ['/','/density','/dashboard','/source','/about','/figures','/figures/yowie',record]) {
+  for(const path of ['/','/density','/dashboard','/source','/about','/figures','/figures/yowie','/figures/ghost',record]) {
    await p.goto(path);
    await checkMode('dark');
    await noOverflow();
+   if(path.startsWith('/figures/'))await checkStats();
    await control.tap();
    await checkMode('light');
    await noOverflow();
+   if(path.startsWith('/figures/'))await checkStats();
    await control.tap();
    await checkMode('dark');
   }
